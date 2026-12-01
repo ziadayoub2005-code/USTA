@@ -23,4 +23,22 @@
   <data name="Card" xml:space="preserve">
     <value>Card</value>
   </data>
+  <data name="CardEarning" xml:space="preserve">
+    <value>Card earning</value>
+  </data>
+  <data name="CashCommission" xml:space="preserve">
+    <value>Cash commission</value>
+  </data>
+  <data name="CashServiceFee" xml:space="preserve">
+    <value>Cash service fee</value>
+  </data>
+  <data name="TopUp" xml:space="preserve">
+    <value>Top-up</value>
+  </data>
+  <data name="Withdrawal" xml:space="preserve">
+    <value>Withdrawal</value>
+  </data>
+  <data name="ReviewCashPayment" xml:space="preserve">
+    <value>Cash payment review</value>
+  </data>
 </root>

@@ -38,6 +38,12 @@ namespace TechnicianPlatform.BLL.Interfaces
 
         // Payments and reviews
         Task<PagedResult<Payment>> GetPaymentsAsync(int page, int pageSize);
+
+        // Cash payments below the estimated or final price (team decision): the Admin compares them with the
+        // technician's card payments, then marks them reviewed (and may suspend the technician).
+        Task<PagedResult<Payment>> GetCashReviewsAsync(int page, int pageSize);
+        Task<List<Payment>> GetTechnicianPaymentsAsync(int technicianProfileId);
+        Task<ServiceResult> MarkCashPaymentReviewedAsync(int adminId, int paymentId, string? note);
         Task<PagedResult<Review>> GetReviewsAsync(int page, int pageSize);
 
         // Deleted accounts: restore after the owner asked for it

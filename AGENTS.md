@@ -53,6 +53,8 @@ Status of both documents: draft, waiting for team approval. Where this file and 
 - Admin decisions log (team decision): every Admin decision (technician approve / reject / suspend / reactivate, user deactivate / reactivate, edit request approve / reject, complaint response, category save, account restore) is written to `AdminActionLogs` with the Admin's name, the target and the time, in the same save as the decision. Read only, page `/admin/log` with filters by Admin and decision.
 - Ratings (OQ-13, team decision): the technician sees his ratings but cannot reply; the Admin does not hide ratings; an objection goes through a complaint and the Admin decides.
 - Card payment through Stripe Checkout in test mode (team decision, replaces the simulated page). The customer is sent to Stripe's page (`IPaymentGateway` / `StripePaymentGateway`, package `Stripe.net`, currency EGP, amount = final price); card data never reaches Taska. The payment is saved only by the signed webhook `POST /payments/stripe/webhook` (`checkout.session.completed`), once per request (`Payment.StripeSessionId` unique). Locally, run `stripe listen --forward-to https://localhost:7132/payments/stripe/webhook --skip-verify` and put the `whsec_...` it prints in User Secrets as `Stripe:WebhookSecret`. Test card: 4242 4242 4242 4242.
+- Commission and wallets (team decision): every payment carries a 1% service fee paid by the customer and a 1.5% commission taken from the technician (section `Commission` in `appsettings.json`, `CommissionSettings`, rounded to the piaster). Every customer and technician has a wallet (`WalletEntries`, balance = sum of the rows, page `/wallet`). Card: the customer pays final price + 1% on Stripe and the technician's wallet gets final price − 1.5%. Cash: the customer chooses cash, pays by hand, the technician presses "I received the money" and types the amount; then −1% goes on the customer's wallet and −1.5% on the technician's. A negative balance is a debt and is taken from any money already in the wallet: until it is paid (top-up by card through Stripe) the customer cannot send requests and the technician does not appear in search and cannot receive requests (his open requests continue). A customer with a Completed unpaid request cannot send a new one either. Withdrawals go through Stripe Connect (Express account, test mode only; the EGP amount is converted with `Stripe:EgpPerPayoutUnit` because the test platform account is in USD). All money moves inside the site through Stripe.
+- Cash amount review (team decision): a cash amount below the estimated price or the final price is marked `NeedsReview`; Admins see it on `/admin/cashreviews`, compare it with the technician's card payments on `/admin/technicianpayments/{id}`, mark it reviewed (written to the Admin decisions log) and may suspend the technician.
 - No paid external API, no Google Maps API. Location comes from the browser (NFR-06). The request page only links to Google Maps to view a point.
 - Distance between customer and technician is straight-line (Haversine), computed in SQL Server (BR-10).
 - A service request holds the problem as the customer describes it and his browser location; the technician records the final price when he completes the job, and that price is the payment amount (FR-21, FR-29, FR-43).
@@ -82,7 +84,7 @@ Rules:
 - A service never uses `ApplicationDbContext`. It calls repositories. Identity work (passwords, roles) goes through `UserManager`.
 - Business rules (BR-xx) live in the services, never in views or controllers. Write the rule number in a comment next to the code that applies it.
 - Queries (Include, filtering, sorting, paging, search) live in the repositories.
-- Repositories: `IGenericRepository<T>` / `GenericRepository<T>` (GetByIdAsync, GetAllAsync, Add, Update, Delete, SaveChangesAsync) and one specific repository per table that needs its own queries: User, TechnicianProfile, ServiceRequest, ServiceCategory, ProfileEditRequest, TechnicianDocument, Payment, Review, Complaint, ChatMessage, Notification, AdminActionLog (RequestPhoto uses the generic repository). `Add`, `Update` and `Delete` only stage changes; `SaveChangesAsync` writes everything staged in the request. No Unit of Work.
+- Repositories: `IGenericRepository<T>` / `GenericRepository<T>` (GetByIdAsync, GetAllAsync, Add, Update, Delete, SaveChangesAsync) and one specific repository per table that needs its own queries: User, TechnicianProfile, ServiceRequest, ServiceCategory, ProfileEditRequest, TechnicianDocument, Payment, Review, Complaint, ChatMessage, Notification, AdminActionLog, Wallet (RequestPhoto uses the generic repository). `Add`, `Update` and `Delete` only stage changes; `SaveChangesAsync` writes everything staged in the request. No Unit of Work.
 - Paging: `ToPageAsync` in `DAL/Repositories/PageData.cs` (Count, then Skip/Take on the IQueryable). Services turn `PageData<T>` into `PagedResult<T>`. Page size is 10 everywhere.
 - Everything is registered as Scoped in `Program.cs` (settings classes as Singleton).
 - Messages shown to users are plain English sentences that are keys in `Resources/SharedResource.ar.resx`. Do not build messages with string interpolation. Translate `ModelState.AddModelError` messages with `this.Localize(...)`.
@@ -115,9 +117,9 @@ Startup project: `TechnicianPlatform`. Never start the BLL or DAL project; they 
 - Update the database: `Update-Database`
 - Same with the CLI: `dotnet ef migrations add <Name> --project TechnicianPlatform.DAL --startup-project TechnicianPlatform` and `dotnet ef database update --project TechnicianPlatform.DAL --startup-project TechnicianPlatform`
 - Connection string: `ConnectionStrings:DefaultConnection` in `TechnicianPlatform/appsettings.json` (LocalDB `TechnicianServicesPlatform`).
-- Migrations so far: `InitialCreate`, `TaskaMvp`, `BusinessFeatures`, `StripePayments`. After pulling a new migration run `Update-Database` on every machine.
+- Migrations so far: `InitialCreate`, `TaskaMvp`, `BusinessFeatures`, `StripePayments`, `Wallets`. After pulling a new migration run `Update-Database` on every machine.
 
-- Tests: `dotnet test TechnicianPlatform.Tests` (xUnit, Moq, SQLite in memory: a new empty database per test with the real mapping and seed data; the development database is never touched). They cover BR-04, BR-11 to BR-14, BR-18, working hours / busy / one open request, appointments, expiry and no-show, the chat filter, card payments (Stripe gateway mocked), the request repository queries, the 2FA rules, `[UniqueEmail]`/`[UniquePhone]` and the authorization handlers.
+- Tests: `dotnet test TechnicianPlatform.Tests` (xUnit, Moq, SQLite in memory: a new empty database per test with the real mapping and seed data; the development database is never touched). They cover BR-04, BR-11 to BR-14, BR-18, working hours / busy / one open request, appointments, expiry and no-show, the chat filter, card payments, commission, cash confirmation, wallets and debt blocking (Stripe gateway mocked), the request repository queries, the 2FA rules, `[UniqueEmail]`/`[UniquePhone]` and the authorization handlers.
 - CI (GitHub Actions, `.github/workflows/ci.yml`): on every push to `main` and every pull request, GitHub restores, builds (Release) and runs `dotnet test TechnicianPlatform.Tests`; a failing test marks the pull request red. It needs no secrets and no SQL Server. There is no CD yet (no hosting decision).
 - Secrets (User Secrets of `TechnicianPlatform`, stored per machine and per Windows user, never in `appsettings.json` or Git): `Email:Password` (Gmail App Password), `Authentication:Google:ClientId`, `Authentication:Google:ClientSecret`, `Stripe:SecretKey`, `Stripe:PublishableKey`, `Stripe:WebhookSecret` (test mode keys only).
 
@@ -138,7 +140,7 @@ In the MVP:
 - In-app text chat between customer and technician
 - Admin management of categories, customers, technicians, requests, edit requests, payments, reviews and complaints; statistics
 - Several Admin accounts, each registered with the admin code
-- Payment: cash outside the platform, or a card through Stripe Checkout (test mode, no real money)
+- Payment: cash by hand (confirmed by the technician) or a card through Stripe Checkout (test mode, no real money); 1% service fee + 1.5% commission; wallets with top-up and withdrawal through Stripe
 
 Out of scope:
 
@@ -147,7 +149,6 @@ Out of scope:
 - Google Maps integration (map display, road distance)
 - Multi-company or multi-region operation (SaaS multi-tenancy), compounds, apartments
 - Technician subscriptions, paid packages, bidding and counter-offers
-- Commission on requests
 - Paid ads
 - Advanced reports and analytics, Kanban board, editable translations page
 - Mobile application, Web API, React
@@ -188,13 +189,14 @@ A wrong code is refused. The new Admin is signed in, then must set up two-factor
 - BR-15: Both customers and technicians can submit complaints.
 - BR-16: Every complaint must receive an Admin response and an action before it is closed.
 - BR-17 (changed by team decision): Customer and technician communicate only inside the platform, through the chat of a service request (open from the moment the request is sent until it ends, read-only afterwards). Contact details are refused and reported to the Admins.
-- BR-18 (changed by team decision): Payment is cash between customer and technician outside the platform, or a card through Stripe Checkout in test mode. A card payment is saved only from Stripe's signed webhook and only for the final price.
+- BR-18 (changed by team decision): Payment is cash by hand, confirmed by the technician with the amount received, or a card through Stripe Checkout in test mode. The customer pays a 1% service fee and the technician gives a 1.5% commission on every payment. A card payment is saved only from Stripe's signed webhook and only for the final price + the service fee.
+- BR-19 (team decision): A customer or technician whose wallet is below zero cannot make a new transaction (send / receive requests) until money is added.
 
 ## Domain model
 
-Classes: `User`, `ServiceCategory`, `TechnicianProfile`, `ProfileEditRequest`, `TechnicianDocument`, `TechnicianService`, `PortfolioPhoto`, `WorkingHour`, `ServiceRequest`, `Review`, `Payment`, `Complaint`, `ChatMessage`, `Notification`, `RequestPhoto`, `AdminActionLog`.
+Classes: `WalletEntry`, `User`, `ServiceCategory`, `TechnicianProfile`, `ProfileEditRequest`, `TechnicianDocument`, `TechnicianService`, `PortfolioPhoto`, `WorkingHour`, `ServiceRequest`, `Review`, `Payment`, `Complaint`, `ChatMessage`, `Notification`, `RequestPhoto`, `AdminActionLog`.
 
-Added fields (migration `BusinessFeatures`): `User.IsDeleted`, `DeletedAt`, `RestoreRequestedAt`; `TechnicianProfile.NoShowCount`; `ServiceRequest.PreferredAt`, `ProposedAt`, `EstimatedPrice`, `ScheduledAt`, `TechnicianRespondedAt` (all dates UTC). Migration `StripePayments`: `Payment.StripeSessionId`.
+Added fields (migration `BusinessFeatures`): `User.IsDeleted`, `DeletedAt`, `RestoreRequestedAt`; `TechnicianProfile.NoShowCount`; `ServiceRequest.PreferredAt`, `ProposedAt`, `EstimatedPrice`, `ScheduledAt`, `TechnicianRespondedAt` (all dates UTC). Migration `StripePayments`: `Payment.StripeSessionId`. Migration `Wallets`: table `WalletEntries`; `Payment.CustomerFee`, `TechnicianCommission`, `TotalPaid`, `NeedsReview`, `ReviewedAt`; `ServiceRequest.CashRequestedAt`; `User.StripeAccountId`.
 
 Every entity has `Id` (int, primary key) and `CreatedAt` (DateTime, UTC). Mapping is Fluent API, one `IEntityTypeConfiguration` class per entity in `DAL/Configurations`. Navigation collections are `ICollection<T>`.
 
@@ -208,6 +210,7 @@ Enums:
 - `AdminActionType`: the Admin decisions written to the log
 - `PaymentMethod`: Cash, Card
 - `ComplaintStatus`: Open, Closed
+- `WalletEntryType`: CardEarning, CashCommission, CashServiceFee, TopUp, Withdrawal
 
 A `ProfileEditRequest` holds proposed basic data only. `TechnicianService`, `PortfolioPhoto` and `WorkingHour` are edited directly and need no review (BR-08).
 

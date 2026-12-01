@@ -103,7 +103,9 @@ namespace TechnicianPlatform.DAL.Repositories
             // and only once they have set their working hours (team decision).
             var query = _dbSet.AsNoTracking().Where(t => t.ApprovalStatus == ApprovalStatus.Approved
                 && t.User.IsActive && !t.User.IsDeleted
-                && t.WorkingHours.Any(w => !w.IsDayOff));
+                && t.WorkingHours.Any(w => !w.IsDayOff)
+                // Team decision: a technician who owes the platform money is hidden until he pays.
+                && (_dbContext.WalletEntries.Where(w => w.UserId == t.UserId).Sum(w => (decimal?)w.Amount) ?? 0) >= 0);
 
             // 1. Filter
             if (categoryId.HasValue && categoryId.Value > 0)

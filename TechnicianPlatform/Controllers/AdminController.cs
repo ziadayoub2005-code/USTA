@@ -207,6 +207,27 @@ namespace TechnicianPlatform.Controllers
             return View(await _adminService.GetPaymentsAsync(page, PageSize));
         }
 
+        // Cash payments below the estimated or final price (team decision).
+        public async Task<IActionResult> CashReviews(int page = 1)
+        {
+            return View(await _adminService.GetCashReviewsAsync(page, PageSize));
+        }
+
+        // All payments of one technician (cash and card) side by side, to compare the cash amounts he reports.
+        public async Task<IActionResult> TechnicianPayments(int id)
+        {
+            ViewData["TechnicianProfileId"] = id;
+            return View(await _adminService.GetTechnicianPaymentsAsync(id));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> MarkCashReviewed(int id, string? note, int page = 1)
+        {
+            SetResultMessage(await _adminService.MarkCashPaymentReviewedAsync(GetCurrentUserId(), id, note), "Payment marked as reviewed.");
+            return RedirectToAction(nameof(CashReviews), new { page });
+        }
+
         public async Task<IActionResult> Reviews(int page = 1)
         {
             return View(await _adminService.GetReviewsAsync(page, PageSize));

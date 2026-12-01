@@ -26,13 +26,19 @@ namespace TechnicianPlatform.BLL.Interfaces
         Task<ServiceResult> CompleteRequestAsync(int requestId, int technicianUserId, decimal finalPrice);
         Task<ServiceResult> CancelRequestAsync(int requestId, int currentUserId, string? reason);
         Task<ServiceResult> RateRequestAsync(int requestId, int customerId, int stars, string? comment);
-        Task<ServiceResult> ProcessPaymentAsync(int requestId, int customerId, PaymentMethod method, decimal amount);
+        // Payments (BR-18 + commission team decision): 1% service fee from the customer, 1.5% from the technician.
+        // What the customer pays by card: final price + service fee.
+        PaymentQuoteDto GetPaymentQuote(decimal finalPrice);
 
-        // Card payment (Stripe): checks the same rules as cash and returns the Stripe checkout page URL.
+        // Cash: the customer chooses cash; the payment is saved when the technician confirms the amount he received.
+        Task<ServiceResult> ChooseCashAsync(int requestId, int customerId);
+        Task<ServiceResult> ConfirmCashReceivedAsync(int requestId, int technicianUserId, decimal amountReceived);
+
+        // Card payment (Stripe): checks the same rules and returns the Stripe checkout page URL.
         Task<ServiceResult<string>> StartCardPaymentAsync(int requestId, int customerId, string successUrl, string cancelUrl);
 
-        // Stripe webhook: verifies the signature and saves the card payment once.
-        Task<ServiceResult> ConfirmCardPaymentAsync(string json, string signature);
+        // Stripe webhook: verifies the signature and saves a card payment or a wallet top-up, once.
+        Task<ServiceResult> ConfirmStripeCheckoutAsync(string json, string signature);
 
         // Expired (no answer in 30 minutes) and NoShow (technician did not arrive). Checked when pages are opened.
         Task ProcessTimeoutsAsync();

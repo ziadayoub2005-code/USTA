@@ -13,6 +13,7 @@ namespace TechnicianPlatform.DAL.Enums
         RejectEditRequest,
         RespondComplaint,
         SaveCategory,
-        RestoreAccount
+        RestoreAccount,
+        ReviewCashPayment
     }
 }

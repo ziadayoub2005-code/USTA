@@ -10,5 +10,8 @@ namespace TechnicianPlatform.BLL.DTOs
         public int ActiveRequests { get; set; }
         public int CompletedRequests { get; set; }
         public decimal TotalRevenue { get; set; }
+
+        // Service fees + technician commissions.
+        public decimal PlatformEarnings { get; set; }
     }
 }

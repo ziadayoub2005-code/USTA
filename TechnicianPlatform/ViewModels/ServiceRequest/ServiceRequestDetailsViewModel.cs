@@ -52,6 +52,12 @@ namespace TechnicianPlatform.ViewModels.ServiceRequest
         public PaymentMethod? Method { get; set; }
         public decimal? Amount { get; set; }
         public DateTime? PaidAt { get; set; }
+        public decimal? CustomerFee { get; set; }
+        public decimal? TechnicianCommission { get; set; }
+        public decimal? TotalPaid { get; set; }
+
+        // The customer chose cash and the technician has not confirmed the amount yet.
+        public bool CashRequested { get; set; }
 
         // Computed action flags (team decision on the lifecycle: Pending -> Scheduled -> InProgress -> Completed)
         public bool CanPropose => IsCurrentUserTechnician && Status == RequestStatus.Pending;
@@ -61,7 +67,8 @@ namespace TechnicianPlatform.ViewModels.ServiceRequest
         public bool CanComplete => IsCurrentUserTechnician && Status == RequestStatus.InProgress;
         public bool CanCancel => Status == RequestStatus.Pending || Status == RequestStatus.Scheduled || Status == RequestStatus.InProgress;
         public bool CanRate => IsCurrentUserCustomer && Status == RequestStatus.Completed && !HasReview;
-        public bool CanPay => IsCurrentUserCustomer && Status == RequestStatus.Completed && !HasPayment;
+        public bool CanPay => IsCurrentUserCustomer && Status == RequestStatus.Completed && !HasPayment && !CashRequested;
+        public bool CanConfirmCash => IsCurrentUserTechnician && Status == RequestStatus.Completed && !HasPayment && CashRequested;
         // "Request again": the same technician, after this request has ended.
         public bool CanRequestAgain => IsCurrentUserCustomer && !CanCancel;
 

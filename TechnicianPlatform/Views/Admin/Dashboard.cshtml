@@ -11,7 +11,8 @@
         ("hourglass", "var(--warning)", s.PendingRequests.ToString(), "Pending"),
         ("loader", "var(--purple)", s.ActiveRequests.ToString(), "Active Requests"),
         ("check-circle-2", "var(--success)", s.CompletedRequests.ToString(), "Completed"),
-        ("banknote", "var(--warning)", L["EGP"].Value + " " + s.TotalRevenue.ToString("0.##"), "Total Revenue")
+        ("banknote", "var(--warning)", L["EGP"].Value + " " + s.TotalRevenue.ToString("0.##"), "Total Revenue"),
+        ("piggy-bank", "var(--success)", L["EGP"].Value + " " + s.PlatformEarnings.ToString("0.##"), "Platform Earnings")
     };
 }
 

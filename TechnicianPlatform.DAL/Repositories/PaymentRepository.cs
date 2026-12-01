@@ -23,5 +23,24 @@ namespace TechnicianPlatform.DAL.Repositories
                 .Include(p => p.ServiceRequest).ThenInclude(r => r.Customer)
                 .OrderByDescending(p => p.PaidAt)
                 .ToPageAsync(page, pageSize);
+
+        public async Task<decimal> SumPlatformEarningsAsync() =>
+            await _dbSet.SumAsync(p => (decimal?)(p.CustomerFee + p.TechnicianCommission)) ?? 0;
+
+        public async Task<PageData<Payment>> GetNeedingReviewPageAsync(int page, int pageSize) =>
+            await _dbSet
+                .AsNoTracking()
+                .Include(p => p.ServiceRequest).ThenInclude(r => r.TechnicianProfile)
+                .Where(p => p.NeedsReview && p.ReviewedAt == null)
+                .OrderBy(p => p.PaidAt)
+                .ToPageAsync(page, pageSize);
+
+        public Task<List<Payment>> GetForTechnicianAsync(int technicianProfileId) =>
+            _dbSet
+                .AsNoTracking()
+                .Include(p => p.ServiceRequest)
+                .Where(p => p.ServiceRequest.TechnicianProfileId == technicianProfileId)
+                .OrderByDescending(p => p.PaidAt)
+                .ToListAsync();
     }
 }

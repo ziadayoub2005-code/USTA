@@ -1,0 +1,49 @@
+@model List<TechnicianPlatform.DAL.Entities.Payment>
+@{
+    // Compare what the technician reports for cash with what customers paid him by card (Stripe).
+    ViewData["Title"] = L["Technician Payments"].Value;
+    var cash = Model.Where(p => p.Method == PaymentMethod.Cash).ToList();
+    var card = Model.Where(p => p.Method == PaymentMethod.Card).ToList();
+    string Avg(List<TechnicianPlatform.DAL.Entities.Payment> list) => list.Any() ? list.Average(p => p.Amount).ToString("0.##") : "—";
+}
+
+<div class="tk-topbar">
+    <div class="d-flex align-items-center gap-2">
+        <a asp-action="CashReviews" class="btn-icon"><i data-lucide="arrow-left" class="tk-flip-rtl"></i></a>
+        <h1 class="tk-page-title">@L["Technician Payments"]</h1>
+    </div>
+    <a asp-action="Technician" asp-route-id="@ViewData["TechnicianProfileId"]" class="btn-tk-outline">@L["Technician Profile"]</a>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6"><div class="tk-card text-center"><span class="tk-muted small d-block">@L["Average cash amount"] (@cash.Count)</span><span class="fs-4 fw-bold font-mono">@Avg(cash)</span></div></div>
+    <div class="col-md-6"><div class="tk-card text-center"><span class="tk-muted small d-block">@L["Average card amount"] (@card.Count)</span><span class="fs-4 fw-bold font-mono">@Avg(card)</span></div></div>
+</div>
+
+<div class="tk-card">
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>@L["Request"]</th><th>@L["Payment Method"]</th><th>@L["Estimated Price"]</th><th>@L["Final Price"]</th><th>@L["Amount"]</th><th>@L["Paid At"]</th></tr></thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr class="@(p.NeedsReview ? "table-warning" : "")">
+                            <td><a asp-action="RequestDetails" asp-route-id="@p.ServiceRequestId" class="font-mono fw-bold">#@p.ServiceRequestId</a></td>
+                            <td>@L[p.Method.ToString()]@if (p.NeedsReview) { <span class="tk-badge tk-badge-pending ms-1">@L[p.ReviewedAt == null ? "Needs review" : "Reviewed"]</span> }</td>
+                            <td class="font-mono">@p.ServiceRequest.EstimatedPrice?.ToString("0.##")</td>
+                            <td class="font-mono">@p.ServiceRequest.FinalPrice?.ToString("0.##")</td>
+                            <td class="font-mono fw-bold">@p.Amount.ToString("0.##")</td>
+                            <td class="tk-muted small">@DateText.DateTime(p.PaidAt)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="tk-muted text-center py-4 mb-0">@L["No payments yet."]</p>
+    }
+</div>

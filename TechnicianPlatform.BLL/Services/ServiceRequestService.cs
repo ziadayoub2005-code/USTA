@@ -31,6 +31,8 @@ namespace TechnicianPlatform.BLL.Services
         private readonly INotificationService _notificationService;
         private readonly RequestSettings _settings;
         private readonly IPaymentGateway _paymentGateway;
+        private readonly IWalletRepository _walletRepository;
+        private readonly CommissionSettings _commission;
 
         public ServiceRequestService(
             IServiceRequestRepository requestRepository,
@@ -41,7 +43,9 @@ namespace TechnicianPlatform.BLL.Services
             IGenericRepository<RequestPhoto> photoRepository,
             INotificationService notificationService,
             RequestSettings settings,
-            IPaymentGateway paymentGateway)
+            IPaymentGateway paymentGateway,
+            IWalletRepository walletRepository,
+            CommissionSettings commission)
         {
             _requestRepository = requestRepository;
             _technicianRepository = technicianRepository;
@@ -52,6 +56,8 @@ namespace TechnicianPlatform.BLL.Services
             _notificationService = notificationService;
             _settings = settings;
             _paymentGateway = paymentGateway;
+            _walletRepository = walletRepository;
+            _commission = commission;
         }
 
         #region Sending a request
@@ -78,6 +84,10 @@ namespace TechnicianPlatform.BLL.Services
             if (!IsInsideWorkingHours(techProfile, EgyptTime.ToEgypt(DateTime.UtcNow)))
                 return ServiceResult.Failure("The technician is outside his working hours now. Try again during his working hours.");
 
+            // Team decision: a technician who owes the platform money receives no new requests until he pays.
+            if (await _walletRepository.GetBalanceAsync(techProfile.UserId) < 0)
+                return ServiceResult.Failure("This technician cannot receive requests right now.");
+
             // Busy: at a job now.
             if (await _requestRepository.IsTechnicianBusyAsync(techProfile.Id))
                 return ServiceResult.Failure("The technician is busy with another job now. Try again later.");
@@ -100,6 +110,12 @@ namespace TechnicianPlatform.BLL.Services
 
             if (techProfile.UserId == customerId)
                 return ServiceResult<ServiceRequest>.Failure("You cannot send a request to yourself.");
+
+            // Team decision: no new request while the customer owes money (wallet below zero) or has not paid a finished job.
+            if (await _walletRepository.GetBalanceAsync(customerId) < 0)
+                return ServiceResult<ServiceRequest>.Failure("You owe the platform money. Add money to your wallet before sending a new request.");
+            if (await _requestRepository.HasUnpaidCompletedAsync(customerId))
+                return ServiceResult<ServiceRequest>.Failure("Pay for your completed request before sending a new one.");
 
             var canReceive = await CheckCanReceiveAsync(techProfile);
             if (!canReceive.Succeeded)
@@ -405,24 +421,69 @@ namespace TechnicianPlatform.BLL.Services
             return ServiceResult.Success();
         }
 
-        public async Task<ServiceResult> ProcessPaymentAsync(int requestId, int customerId, PaymentMethod method, decimal amount)
+        public PaymentQuoteDto GetPaymentQuote(decimal finalPrice)
         {
-            // A card payment is saved only by the Stripe webhook (ConfirmCardPaymentAsync).
-            if (method != PaymentMethod.Cash)
-                return ServiceResult.Failure("Card payments are confirmed by Stripe.");
+            var fee = _commission.CustomerFee(finalPrice);
+            var commission = _commission.TechnicianCommission(finalPrice);
+            return new PaymentQuoteDto(finalPrice, fee, finalPrice + fee, commission, finalPrice - commission);
+        }
 
+        public async Task<ServiceResult> ChooseCashAsync(int requestId, int customerId)
+        {
             var request = await _requestRepository.GetWithPaymentAsync(requestId);
             var check = CheckCanPay(request, customerId);
             if (!check.Succeeded)
                 return check;
 
+            request!.CashRequestedAt ??= DateTime.UtcNow;
+            _requestRepository.Update(request);
+            await _requestRepository.SaveChangesAsync();
+            return ServiceResult.Success();
+        }
+
+        public async Task<ServiceResult> ConfirmCashReceivedAsync(int requestId, int technicianUserId, decimal amountReceived)
+        {
+            var request = await _requestRepository.GetWithPaymentAsync(requestId);
+            if (request == null)
+                return ServiceResult.Failure("Request not found.");
+            if (request.TechnicianProfile?.UserId != technicianUserId)
+                return ServiceResult.Failure("Only the technician of this request can confirm the cash payment.");
+            if (request.Status != RequestStatus.Completed || request.CashRequestedAt == null)
+                return ServiceResult.Failure("The customer has not chosen to pay cash for this request.");
+            if (request.Payment != null)
+                return ServiceResult.Failure("Payment has already been recorded for this request.");
+
+            amountReceived = Math.Round(amountReceived, 2);
+            if (amountReceived <= 0)
+                return ServiceResult.Failure("Enter an amount greater than zero.");
+
+            var fee = _commission.CustomerFee(amountReceived);
+            var commission = _commission.TechnicianCommission(amountReceived);
+
             _paymentRepository.Add(new Payment
             {
-                ServiceRequestId = requestId,
+                ServiceRequestId = request.Id,
                 Method = PaymentMethod.Cash,
-                Amount = request!.FinalPrice ?? amount,
+                Amount = amountReceived,
+                CustomerFee = fee,
+                TechnicianCommission = commission,
+                TotalPaid = amountReceived + fee,
+                // Team decision: less than the agreed estimate or the recorded final price goes to an Admin review.
+                NeedsReview = amountReceived < (request.EstimatedPrice ?? 0) || amountReceived < (request.FinalPrice ?? 0),
                 PaidAt = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow
+            });
+
+            // Both owe the platform their part; it comes out of their wallets (a negative balance is a debt).
+            _walletRepository.Add(new WalletEntry
+            {
+                UserId = request.CustomerId, Amount = -fee, Type = WalletEntryType.CashServiceFee,
+                ServiceRequestId = request.Id, CreatedAt = DateTime.UtcNow
+            });
+            _walletRepository.Add(new WalletEntry
+            {
+                UserId = technicianUserId, Amount = -commission, Type = WalletEntryType.CashCommission,
+                ServiceRequestId = request.Id, CreatedAt = DateTime.UtcNow
             });
             await _paymentRepository.SaveChangesAsync();
 
@@ -439,11 +500,13 @@ namespace TechnicianPlatform.BLL.Services
             if (request!.FinalPrice is not > 0)
                 return ServiceResult<string>.Failure("This request has no final price to pay.");
 
-            var url = await _paymentGateway.CreateCheckoutUrlAsync(requestId, request.FinalPrice.Value, successUrl, cancelUrl);
+            var quote = GetPaymentQuote(request.FinalPrice.Value);
+            var url = await _paymentGateway.CreateCheckoutUrlAsync(new CheckoutRequest(
+                CheckoutPurpose.Request, requestId, quote.Total, $"Taska request #{requestId}", successUrl, cancelUrl));
             return ServiceResult<string>.Success(url);
         }
 
-        public async Task<ServiceResult> ConfirmCardPaymentAsync(string json, string signature)
+        public async Task<ServiceResult> ConfirmStripeCheckoutAsync(string json, string signature)
         {
             CheckoutPaidDto? paid;
             try
@@ -459,7 +522,17 @@ namespace TechnicianPlatform.BLL.Services
             if (paid == null)
                 return ServiceResult.Success();
 
-            var request = await _requestRepository.GetWithPaymentAsync(paid.RequestId);
+            return paid.Purpose switch
+            {
+                CheckoutPurpose.Request => await SaveCardPaymentAsync(paid),
+                CheckoutPurpose.TopUp => await SaveTopUpAsync(paid),
+                _ => ServiceResult.Success()
+            };
+        }
+
+        private async Task<ServiceResult> SaveCardPaymentAsync(CheckoutPaidDto paid)
+        {
+            var request = await _requestRepository.GetWithPaymentAsync(paid.ReferenceId);
             if (request == null)
                 return ServiceResult.Failure("Request not found.");
 
@@ -467,21 +540,50 @@ namespace TechnicianPlatform.BLL.Services
             if (request.Payment != null)
                 return ServiceResult.Success();
 
-            // BR-18: the amount paid must be the final price.
-            if (request.Status != RequestStatus.Completed || request.FinalPrice != paid.Amount)
+            // BR-18: the customer paid the final price + the service fee.
+            if (request.Status != RequestStatus.Completed || request.FinalPrice is not > 0)
+                return ServiceResult.Failure("The paid amount does not match the request.");
+            var quote = GetPaymentQuote(request.FinalPrice.Value);
+            if (quote.Total != paid.Amount)
                 return ServiceResult.Failure("The paid amount does not match the request.");
 
             _paymentRepository.Add(new Payment
             {
                 ServiceRequestId = request.Id,
                 Method = PaymentMethod.Card,
-                Amount = paid.Amount,
+                Amount = quote.FinalPrice,
+                CustomerFee = quote.CustomerFee,
+                TechnicianCommission = quote.TechnicianCommission,
+                TotalPaid = quote.Total,
                 StripeSessionId = paid.SessionId,
                 PaidAt = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow
             });
+
+            // The platform holds the money: the technician's share goes to his wallet (it also pays off any debt).
+            _walletRepository.Add(new WalletEntry
+            {
+                UserId = request.TechnicianProfile.UserId, Amount = quote.TechnicianNet, Type = WalletEntryType.CardEarning,
+                ServiceRequestId = request.Id, StripeReference = paid.SessionId, CreatedAt = DateTime.UtcNow
+            });
             await _paymentRepository.SaveChangesAsync();
 
+            return ServiceResult.Success();
+        }
+
+        private async Task<ServiceResult> SaveTopUpAsync(CheckoutPaidDto paid)
+        {
+            if (await _walletRepository.ReferenceExistsAsync(paid.SessionId))
+                return ServiceResult.Success();
+            if (await _userRepository.GetByIdAsync(paid.ReferenceId) == null)
+                return ServiceResult.Failure("Account not found.");
+
+            _walletRepository.Add(new WalletEntry
+            {
+                UserId = paid.ReferenceId, Amount = paid.Amount, Type = WalletEntryType.TopUp,
+                StripeReference = paid.SessionId, CreatedAt = DateTime.UtcNow
+            });
+            await _walletRepository.SaveChangesAsync();
             return ServiceResult.Success();
         }
 

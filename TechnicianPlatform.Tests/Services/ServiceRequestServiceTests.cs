@@ -35,7 +35,9 @@ namespace TechnicianPlatform.Tests.Services
                 new GenericRepository<RequestPhoto>(context),
                 notifications,
                 new RequestSettings(),
-                _gateway.Object);
+                _gateway.Object,
+                new WalletRepository(context),
+                new CommissionSettings());
         }
 
         public void Dispose() => _db.Dispose();
@@ -409,32 +411,40 @@ namespace TechnicianPlatform.Tests.Services
             Assert.False((await _service.RateRequestAsync(id, _db.CustomerId, 5, null)).Succeeded);
         }
 
+        private decimal Balance(int userId) =>
+            _db.Context.WalletEntries.AsNoTracking().Where(w => w.UserId == userId).AsEnumerable().Sum(w => w.Amount);
+
+        private void AddWallet(int userId, decimal amount) =>
+            _db.Context.WalletEntries.Add(new WalletEntry { UserId = userId, Amount = amount, Type = WalletEntryType.TopUp });
+
+        private void SetupPaidCheckout(string sessionId, string purpose, int referenceId, decimal amount) =>
+            _gateway.Setup(g => g.ReadPaidCheckout("json", "sig")).Returns(new CheckoutPaidDto(sessionId, purpose, referenceId, amount));
+
         [Fact]
-        public async Task Payment_UsesTheFinalPrice_OnlyOnce()
+        public void Quote_AddsOnePercentForTheCustomer_AndTakesOneAndAHalfFromTheTechnician()
         {
-            var id = _db.AddRequest(RequestStatus.Completed, 350m);
+            var quote = _service.GetPaymentQuote(1000m);
 
-            Assert.True((await _service.ProcessPaymentAsync(id, _db.CustomerId, PaymentMethod.Cash, 1m)).Succeeded);
-            _db.Context.ChangeTracker.Clear();
-            Assert.False((await _service.ProcessPaymentAsync(id, _db.CustomerId, PaymentMethod.Cash, 350m)).Succeeded);
-
-            var payment = _db.Context.Payments.AsNoTracking().Single();
-            Assert.Equal(350m, payment.Amount);
+            Assert.Equal(10m, quote.CustomerFee);
+            Assert.Equal(1010m, quote.Total);
+            Assert.Equal(15m, quote.TechnicianCommission);
+            Assert.Equal(985m, quote.TechnicianNet);
         }
 
         [Fact]
-        public async Task CashPayment_WithCardMethod_IsRefused()
+        public void Quote_RoundsToThePiaster()
         {
-            var id = _db.AddRequest(RequestStatus.Completed, 350m);
-            Assert.False((await _service.ProcessPaymentAsync(id, _db.CustomerId, PaymentMethod.Card, 350m)).Succeeded);
-            Assert.Empty(_db.Context.Payments);
+            var quote = _service.GetPaymentQuote(333.33m);
+            Assert.Equal(3.33m, quote.CustomerFee);
+            Assert.Equal(5.00m, quote.TechnicianCommission);
         }
 
         [Fact]
-        public async Task StartCard_CompletedRequestOfTheCustomer_ReturnsStripeUrlForFinalPrice()
+        public async Task StartCard_ChargesFinalPricePlusServiceFee()
         {
-            var id = _db.AddRequest(RequestStatus.Completed, 350m);
-            _gateway.Setup(g => g.CreateCheckoutUrlAsync(id, 350m, "ok", "back")).ReturnsAsync("https://checkout.stripe.com/x");
+            var id = _db.AddRequest(RequestStatus.Completed, 1000m);
+            _gateway.Setup(g => g.CreateCheckoutUrlAsync(It.Is<CheckoutRequest>(c => c.Amount == 1010m && c.ReferenceId == id && c.Purpose == CheckoutPurpose.Request)))
+                    .ReturnsAsync("https://checkout.stripe.com/x");
 
             var result = await _service.StartCardPaymentAsync(id, _db.CustomerId, "ok", "back");
 
@@ -451,32 +461,36 @@ namespace TechnicianPlatform.Tests.Services
             var result = await _service.StartCardPaymentAsync(id, isCustomer ? _db.CustomerId : _db.TechnicianUserId, "ok", "back");
 
             Assert.False(result.Succeeded);
-            _gateway.Verify(g => g.CreateCheckoutUrlAsync(It.IsAny<int>(), It.IsAny<decimal>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+            _gateway.Verify(g => g.CreateCheckoutUrlAsync(It.IsAny<CheckoutRequest>()), Times.Never);
         }
 
         [Fact]
-        public async Task Webhook_PaidCheckout_SavesCardPaymentOnce()
+        public async Task CardWebhook_SavesPaymentOnce_AndPaysTheTechnicianHisShare()
         {
-            var id = _db.AddRequest(RequestStatus.Completed, 350m);
-            _gateway.Setup(g => g.ReadPaidCheckout("json", "sig")).Returns(new CheckoutPaidDto("cs_test_1", id, 350m));
+            var id = _db.AddRequest(RequestStatus.Completed, 1000m);
+            SetupPaidCheckout("cs_test_1", CheckoutPurpose.Request, id, 1010m);
 
-            Assert.True((await _service.ConfirmCardPaymentAsync("json", "sig")).Succeeded);
+            Assert.True((await _service.ConfirmStripeCheckoutAsync("json", "sig")).Succeeded);
             _db.Context.ChangeTracker.Clear();
-            Assert.True((await _service.ConfirmCardPaymentAsync("json", "sig")).Succeeded); // Stripe resends the event
+            Assert.True((await _service.ConfirmStripeCheckoutAsync("json", "sig")).Succeeded); // Stripe resends the event
 
             var payment = _db.Context.Payments.AsNoTracking().Single();
             Assert.Equal(PaymentMethod.Card, payment.Method);
-            Assert.Equal(350m, payment.Amount);
-            Assert.Equal("cs_test_1", payment.StripeSessionId);
+            Assert.Equal(1000m, payment.Amount);
+            Assert.Equal(10m, payment.CustomerFee);
+            Assert.Equal(15m, payment.TechnicianCommission);
+            Assert.Equal(1010m, payment.TotalPaid);
+            Assert.Equal(985m, Balance(_db.TechnicianUserId));
+            Assert.Equal(0m, Balance(_db.CustomerId));
         }
 
         [Fact]
-        public async Task Webhook_AmountNotTheFinalPrice_IsRefused()
+        public async Task CardWebhook_AmountWithoutTheServiceFee_IsRefused()
         {
-            var id = _db.AddRequest(RequestStatus.Completed, 350m);
-            _gateway.Setup(g => g.ReadPaidCheckout("json", "sig")).Returns(new CheckoutPaidDto("cs_test_2", id, 1m));
+            var id = _db.AddRequest(RequestStatus.Completed, 1000m);
+            SetupPaidCheckout("cs_test_2", CheckoutPurpose.Request, id, 1000m);
 
-            Assert.False((await _service.ConfirmCardPaymentAsync("json", "sig")).Succeeded);
+            Assert.False((await _service.ConfirmStripeCheckoutAsync("json", "sig")).Succeeded);
             Assert.Empty(_db.Context.Payments);
         }
 
@@ -485,8 +499,102 @@ namespace TechnicianPlatform.Tests.Services
         {
             _gateway.Setup(g => g.ReadPaidCheckout(It.IsAny<string>(), It.IsAny<string>())).Throws(new InvalidOperationException());
 
-            Assert.False((await _service.ConfirmCardPaymentAsync("json", "bad")).Succeeded);
+            Assert.False((await _service.ConfirmStripeCheckoutAsync("json", "bad")).Succeeded);
             Assert.Empty(_db.Context.Payments);
+        }
+
+        [Fact]
+        public async Task TopUpWebhook_AddsMoneyOnce()
+        {
+            SetupPaidCheckout("cs_test_top", CheckoutPurpose.TopUp, _db.CustomerId, 200m);
+
+            Assert.True((await _service.ConfirmStripeCheckoutAsync("json", "sig")).Succeeded);
+            _db.Context.ChangeTracker.Clear();
+            Assert.True((await _service.ConfirmStripeCheckoutAsync("json", "sig")).Succeeded);
+
+            Assert.Equal(200m, Balance(_db.CustomerId));
+        }
+
+        [Fact]
+        public async Task Cash_BothOweTheirPart_AfterTheTechnicianConfirms()
+        {
+            var id = _db.AddRequest(RequestStatus.Completed, 1000m);
+
+            Assert.True((await _service.ChooseCashAsync(id, _db.CustomerId)).Succeeded);
+            Assert.Empty(_db.Context.Payments); // nothing saved until the technician confirms
+
+            Assert.True((await _service.ConfirmCashReceivedAsync(id, _db.TechnicianUserId, 1000m)).Succeeded);
+
+            var payment = _db.Context.Payments.AsNoTracking().Single();
+            Assert.Equal(PaymentMethod.Cash, payment.Method);
+            Assert.False(payment.NeedsReview);
+            Assert.Equal(-10m, Balance(_db.CustomerId));
+            Assert.Equal(-15m, Balance(_db.TechnicianUserId));
+        }
+
+        [Fact]
+        public async Task Cash_FeesComeOutOfAnExistingBalance()
+        {
+            var id = _db.AddRequest(RequestStatus.Completed, 1000m);
+            AddWallet(_db.TechnicianUserId, 985m);
+            await _db.Context.SaveChangesAsync();
+
+            await _service.ChooseCashAsync(id, _db.CustomerId);
+            await _service.ConfirmCashReceivedAsync(id, _db.TechnicianUserId, 1000m);
+
+            Assert.Equal(970m, Balance(_db.TechnicianUserId));
+        }
+
+        [Fact]
+        public async Task Cash_OnlyTheTechnicianOfTheRequest_AfterTheCustomerChoseCash()
+        {
+            var id = _db.AddRequest(RequestStatus.Completed, 1000m);
+
+            Assert.False((await _service.ConfirmCashReceivedAsync(id, _db.TechnicianUserId, 1000m)).Succeeded); // not chosen yet
+            await _service.ChooseCashAsync(id, _db.CustomerId);
+            Assert.False((await _service.ConfirmCashReceivedAsync(id, _db.CustomerId, 1000m)).Succeeded);  // not the technician
+            Assert.True((await _service.ConfirmCashReceivedAsync(id, _db.TechnicianUserId, 1000m)).Succeeded);
+            _db.Context.ChangeTracker.Clear();
+            Assert.False((await _service.ConfirmCashReceivedAsync(id, _db.TechnicianUserId, 1000m)).Succeeded); // only once
+        }
+
+        [Fact]
+        public async Task Cash_BelowTheFinalPrice_NeedsAdminReview()
+        {
+            var id = _db.AddRequest(RequestStatus.Completed, 1000m);
+            await _service.ChooseCashAsync(id, _db.CustomerId);
+
+            await _service.ConfirmCashReceivedAsync(id, _db.TechnicianUserId, 600m);
+
+            Assert.True(_db.Context.Payments.AsNoTracking().Single().NeedsReview);
+        }
+
+        [Fact]
+        public async Task CustomerInDebt_CannotSendANewRequest()
+        {
+            AddWallet(_db.CustomerId, -10m);
+            await _db.Context.SaveChangesAsync();
+
+            Assert.False((await Create()).Succeeded);
+        }
+
+        [Fact]
+        public async Task CustomerWithAnUnpaidCompletedRequest_CannotSendANewRequest()
+        {
+            _db.AddRequest(RequestStatus.Completed, 500m);
+            Assert.False((await Create()).Succeeded);
+        }
+
+        [Fact]
+        public async Task TechnicianInDebt_CannotReceiveRequests_UntilHeAddsMoney()
+        {
+            AddWallet(_db.TechnicianUserId, -15m);
+            await _db.Context.SaveChangesAsync();
+            Assert.False((await Create()).Succeeded);
+
+            AddWallet(_db.TechnicianUserId, 15m);
+            await _db.Context.SaveChangesAsync();
+            Assert.True((await Create()).Succeeded);
         }
         #endregion
     }

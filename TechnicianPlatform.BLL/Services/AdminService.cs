@@ -68,7 +68,8 @@ namespace TechnicianPlatform.BLL.Services
                 PendingRequests = await _requestRepository.CountAsync(RequestStatus.Pending),
                 ActiveRequests = await _requestRepository.CountAsync(RequestStatus.Scheduled, RequestStatus.InProgress),
                 CompletedRequests = await _requestRepository.CountAsync(RequestStatus.Completed),
-                TotalRevenue = await _paymentRepository.SumAllAsync()
+                TotalRevenue = await _paymentRepository.SumAllAsync(),
+                PlatformEarnings = await _paymentRepository.SumPlatformEarningsAsync()
             };
         }
 
@@ -293,6 +294,28 @@ namespace TechnicianPlatform.BLL.Services
         }
 
         // ================= PAYMENTS & REVIEWS =================
+
+        public async Task<PagedResult<Payment>> GetCashReviewsAsync(int page, int pageSize) =>
+            PagedResult<Payment>.From(await _paymentRepository.GetNeedingReviewPageAsync(page, pageSize), pageSize);
+
+        public Task<List<Payment>> GetTechnicianPaymentsAsync(int technicianProfileId) =>
+            _paymentRepository.GetForTechnicianAsync(technicianProfileId);
+
+        public async Task<ServiceResult> MarkCashPaymentReviewedAsync(int adminId, int paymentId, string? note)
+        {
+            var payment = await _paymentRepository.GetByIdAsync(paymentId);
+            if (payment == null || !payment.NeedsReview)
+                return ServiceResult.Failure("Payment not found.");
+            if (payment.ReviewedAt != null)
+                return ServiceResult.Success();
+
+            payment.ReviewedAt = DateTime.UtcNow;
+            _paymentRepository.Update(payment);
+            await StageLogAsync(adminId, AdminActionType.ReviewCashPayment, payment.ServiceRequestId,
+                $"Request #{payment.ServiceRequestId}", string.IsNullOrWhiteSpace(note) ? null : note.Trim());
+            await _paymentRepository.SaveChangesAsync();
+            return ServiceResult.Success();
+        }
 
         public async Task<PagedResult<Payment>> GetPaymentsAsync(int page, int pageSize)
         {

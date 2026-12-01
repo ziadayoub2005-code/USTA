@@ -1914,4 +1914,157 @@
   <data name="Your payment is being confirmed. Refresh the page in a few seconds." xml:space="preserve">
     <value>جاري تأكيد الدفع. حدّث الصفحة بعد ثوانٍ.</value>
   </data>
+  <data name="My Wallet" xml:space="preserve">
+    <value>محفظتي</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>الرصيد</value>
+  </data>
+  <data name="You owe the platform money. Add money to your wallet to keep using Taska." xml:space="preserve">
+    <value>عليك مبلغ للمنصة. أضف رصيدًا لمحفظتك لتكمل استخدام Taska.</value>
+  </data>
+  <data name="Add money by card (EGP)" xml:space="preserve">
+    <value>إضافة رصيد بالبطاقة (جنيه)</value>
+  </data>
+  <data name="Withdraw to your Stripe account (EGP)" xml:space="preserve">
+    <value>سحب إلى حسابك على Stripe (جنيه)</value>
+  </data>
+  <data name="Withdraw" xml:space="preserve">
+    <value>سحب</value>
+  </data>
+  <data name="Update your Stripe account" xml:space="preserve">
+    <value>تحديث حسابك على Stripe</value>
+  </data>
+  <data name="Set up your Stripe account to withdraw" xml:space="preserve">
+    <value>اربط حسابك على Stripe لتتمكن من السحب</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="No wallet activity yet." xml:space="preserve">
+    <value>لا توجد حركات في المحفظة بعد.</value>
+  </data>
+  <data name="CardEarning" xml:space="preserve">
+    <value>أرباح دفع بالبطاقة</value>
+  </data>
+  <data name="CashCommission" xml:space="preserve">
+    <value>عمولة دفع نقدي</value>
+  </data>
+  <data name="CashServiceFee" xml:space="preserve">
+    <value>رسوم خدمة دفع نقدي</value>
+  </data>
+  <data name="TopUp" xml:space="preserve">
+    <value>إضافة رصيد</value>
+  </data>
+  <data name="Withdrawal" xml:space="preserve">
+    <value>سحب</value>
+  </data>
+  <data name="Service fee (1%)" xml:space="preserve">
+    <value>رسوم الخدمة (1%)</value>
+  </data>
+  <data name="Platform commission (1.5%)" xml:space="preserve">
+    <value>عمولة المنصة (1.5%)</value>
+  </data>
+  <data name="Cash: you pay the technician by hand and the 1% service fee is taken from your wallet." xml:space="preserve">
+    <value>نقدًا: تدفع للفني يدًا بيد، وتُخصم رسوم الخدمة 1% من محفظتك.</value>
+  </data>
+  <data name="Amount received in cash (EGP)" xml:space="preserve">
+    <value>المبلغ المستلم نقدًا (جنيه)</value>
+  </data>
+  <data name="I received the money" xml:space="preserve">
+    <value>استلمت المبلغ</value>
+  </data>
+  <data name="Cash payment: waiting for the technician to confirm the amount." xml:space="preserve">
+    <value>دفع نقدي: في انتظار تأكيد الفني للمبلغ.</value>
+  </data>
+  <data name="Cash Reviews" xml:space="preserve">
+    <value>مراجعة الدفع النقدي</value>
+  </data>
+  <data name="Cash payments below the estimated or the final price." xml:space="preserve">
+    <value>مدفوعات نقدية أقل من السعر التقريبي أو السعر النهائي.</value>
+  </data>
+  <data name="Amount received" xml:space="preserve">
+    <value>المبلغ المستلم</value>
+  </data>
+  <data name="Nothing to review." xml:space="preserve">
+    <value>لا يوجد ما يحتاج مراجعة.</value>
+  </data>
+  <data name="Technician Payments" xml:space="preserve">
+    <value>مدفوعات الفني</value>
+  </data>
+  <data name="Technician Profile" xml:space="preserve">
+    <value>ملف الفني</value>
+  </data>
+  <data name="Average cash amount" xml:space="preserve">
+    <value>متوسط المبلغ النقدي</value>
+  </data>
+  <data name="Average card amount" xml:space="preserve">
+    <value>متوسط مبلغ البطاقة</value>
+  </data>
+  <data name="Needs review" xml:space="preserve">
+    <value>تحتاج مراجعة</value>
+  </data>
+  <data name="Platform Earnings" xml:space="preserve">
+    <value>أرباح المنصة</value>
+  </data>
+  <data name="ReviewCashPayment" xml:space="preserve">
+    <value>مراجعة دفع نقدي</value>
+  </data>
+  <data name="Your money is being added. Refresh the page in a few seconds." xml:space="preserve">
+    <value>جاري إضافة المبلغ. حدّث الصفحة بعد ثوانٍ.</value>
+  </data>
+  <data name="Your Stripe account is set up. You can withdraw when it is active." xml:space="preserve">
+    <value>تم ربط حسابك على Stripe. يمكنك السحب عندما يصبح مفعّلًا.</value>
+  </data>
+  <data name="Withdrawals are not available right now. Try again later." xml:space="preserve">
+    <value>السحب غير متاح الآن. حاول لاحقًا.</value>
+  </data>
+  <data name="Your withdrawal was sent to your Stripe account." xml:space="preserve">
+    <value>تم إرسال المبلغ إلى حسابك على Stripe.</value>
+  </data>
+  <data name="Pay the technician in cash. He will confirm the amount he received." xml:space="preserve">
+    <value>ادفع للفني نقدًا، وسيؤكد المبلغ الذي استلمه.</value>
+  </data>
+  <data name="Cash payment confirmed." xml:space="preserve">
+    <value>تم تأكيد الدفع النقدي.</value>
+  </data>
+  <data name="Payment marked as reviewed." xml:space="preserve">
+    <value>تم تعليم الدفع كمراجَع.</value>
+  </data>
+  <data name="This technician cannot receive requests right now." xml:space="preserve">
+    <value>هذا الفني لا يستقبل طلبات الآن.</value>
+  </data>
+  <data name="You owe the platform money. Add money to your wallet before sending a new request." xml:space="preserve">
+    <value>عليك مبلغ للمنصة. أضف رصيدًا لمحفظتك قبل إرسال طلب جديد.</value>
+  </data>
+  <data name="Pay for your completed request before sending a new one." xml:space="preserve">
+    <value>ادفع طلبك المكتمل قبل إرسال طلب جديد.</value>
+  </data>
+  <data name="Only the technician of this request can confirm the cash payment." xml:space="preserve">
+    <value>فني هذا الطلب فقط يمكنه تأكيد الدفع النقدي.</value>
+  </data>
+  <data name="The customer has not chosen to pay cash for this request." xml:space="preserve">
+    <value>العميل لم يختر الدفع نقدًا لهذا الطلب.</value>
+  </data>
+  <data name="Enter an amount greater than zero." xml:space="preserve">
+    <value>أدخل مبلغًا أكبر من صفر.</value>
+  </data>
+  <data name="The amount must be between 50 and 100000 EGP." xml:space="preserve">
+    <value>يجب أن يكون المبلغ بين 50 و100000 جنيه.</value>
+  </data>
+  <data name="Set up your Stripe account for withdrawals first." xml:space="preserve">
+    <value>اربط حسابك على Stripe للسحب أولًا.</value>
+  </data>
+  <data name="You cannot withdraw more than your balance." xml:space="preserve">
+    <value>لا يمكنك سحب أكثر من رصيدك.</value>
+  </data>
+  <data name="Account not found." xml:space="preserve">
+    <value>الحساب غير موجود.</value>
+  </data>
+  <data name="Payment not found." xml:space="preserve">
+    <value>الدفع غير موجود.</value>
+  </data>
+  <data name="minimum 50" xml:space="preserve">
+    <value>الحد الأدنى 50</value>
+  </data>
 </root>

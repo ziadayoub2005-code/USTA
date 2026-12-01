@@ -1,0 +1,81 @@
+@model TechnicianPlatform.BLL.DTOs.WalletDto
+@{
+    // Wallet (team decision): a negative balance is a debt; the customer cannot send requests and the technician
+    // cannot receive them until money is added. Money moves only through Stripe (test mode).
+    ViewData["Title"] = L["My Wallet"].Value;
+    var pager = new PagerViewModel { Action = "Index", Page = Model.Entries.Page, TotalPages = Model.Entries.TotalPages };
+    var inDebt = Model.Balance < 0;
+}
+
+<div class="tk-topbar">
+    <h1 class="tk-page-title">@L["My Wallet"]</h1>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <div class="tk-card h-100 text-center">
+            <span class="tk-muted small d-block">@L["Balance"]</span>
+            <span class="fs-2 fw-bold font-mono" style="color:@(inDebt ? "var(--danger)" : "var(--success)")">@L["EGP"] @Model.Balance.ToString("0.##")</span>
+            @if (inDebt)
+            {
+                <div class="tk-alert tk-alert-danger small mt-2 mb-0">
+                    <i data-lucide="alert-triangle"></i>
+                    <span>@L["You owe the platform money. Add money to your wallet to keep using Taska."]</span>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="tk-card h-100">
+            <form asp-action="TopUp" method="post" class="mb-3">
+                <label class="form-label small" for="topUpAmount">@L["Add money by card (EGP)"] <span class="tk-muted">(@L["minimum 50"])</span></label>
+                <div class="d-flex gap-2">
+                    <input id="topUpAmount" name="amount" type="number" step="0.01" min="50" required class="form-control"
+                           value="@(inDebt ? Math.Max(-Model.Balance, 50m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) : "")" />
+                    <button class="btn-tk"><i data-lucide="plus"></i> @L["Add"]</button>
+                </div>
+            </form>
+
+            @if (Model.HasPayoutAccount)
+            {
+                <form asp-action="Withdraw" method="post">
+                    <label class="form-label small" for="withdrawAmount">@L["Withdraw to your Stripe account (EGP)"]</label>
+                    <div class="d-flex gap-2">
+                        <input id="withdrawAmount" name="amount" type="number" step="0.01" min="0.01" required class="form-control" />
+                        <button class="btn-tk-outline" @(Model.Balance <= 0 ? "disabled" : "")><i data-lucide="arrow-up-right"></i> @L["Withdraw"]</button>
+                    </div>
+                </form>
+            }
+            <form asp-action="SetupPayouts" method="post" class="mt-2">
+                <button class="btn btn-link p-0 small">@L[Model.HasPayoutAccount ? "Update your Stripe account" : "Set up your Stripe account to withdraw"]</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="tk-card">
+    @if (Model.Entries.Items.Any())
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>@L["Date"]</th><th>@L["Type"]</th><th>@L["Request"]</th><th>@L["Amount"]</th></tr></thead>
+                <tbody>
+                    @foreach (var e in Model.Entries.Items)
+                    {
+                        <tr>
+                            <td class="tk-muted small">@DateText.DateTime(e.CreatedAt)</td>
+                            <td>@L[e.Type.ToString()]</td>
+                            <td>@if (e.ServiceRequestId.HasValue) { <a asp-controller="ServiceRequest" asp-action="Details" asp-route-id="@e.ServiceRequestId" class="font-mono">#@e.ServiceRequestId</a> }</td>
+                            <td class="font-mono fw-bold" style="color:@(e.Amount < 0 ? "var(--danger)" : "var(--success)")">@(e.Amount > 0 ? "+" : "")@e.Amount.ToString("0.##")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="tk-muted text-center py-4 mb-0">@L["No wallet activity yet."]</p>
+    }
+</div>
+<partial name="_Pager" model="pager" />

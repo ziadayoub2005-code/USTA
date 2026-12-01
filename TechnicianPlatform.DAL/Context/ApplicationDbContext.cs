@@ -28,6 +28,7 @@ namespace TechnicianPlatform.DAL.Context
         public DbSet<Notification> Notifications => Set<Notification>();
         public DbSet<RequestPhoto> RequestPhotos => Set<RequestPhoto>();
         public DbSet<AdminActionLog> AdminActionLogs => Set<AdminActionLog>();
+        public DbSet<WalletEntry> WalletEntries => Set<WalletEntry>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

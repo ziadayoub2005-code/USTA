@@ -16,7 +16,7 @@ namespace TechnicianPlatform.DAL.Repositories
             await _dbSet.Include(r => r.Review).FirstOrDefaultAsync(r => r.Id == id);
 
         public async Task<ServiceRequest?> GetWithPaymentAsync(int id) =>
-            await _dbSet.Include(r => r.Payment).FirstOrDefaultAsync(r => r.Id == id);
+            await _dbSet.Include(r => r.Payment).Include(r => r.TechnicianProfile).FirstOrDefaultAsync(r => r.Id == id);
 
         // Only the customer or the technician of the request can open it.
         // Who may see it (the customer or the technician) is decided by RequestPartyHandler in the web project.
@@ -99,6 +99,9 @@ namespace TechnicianPlatform.DAL.Repositories
         }
 
         // A customer has one open request at a time with the same technician.
+        public Task<bool> HasUnpaidCompletedAsync(int customerId) =>
+            _dbSet.AnyAsync(r => r.CustomerId == customerId && r.Status == RequestStatus.Completed && r.Payment == null);
+
         public async Task<bool> HasOpenRequestAsync(int customerId, int technicianProfileId) =>
             await _dbSet.AnyAsync(r => r.CustomerId == customerId && r.TechnicianProfileId == technicianProfileId
                 && (r.Status == RequestStatus.Pending || r.Status == RequestStatus.Scheduled || r.Status == RequestStatus.InProgress));

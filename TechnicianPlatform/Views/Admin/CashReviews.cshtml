@@ -1,0 +1,48 @@
+@model TechnicianPlatform.BLL.DTOs.PagedResult<TechnicianPlatform.DAL.Entities.Payment>
+@{
+    // Team decision: a cash amount below the estimated or the final price is reviewed by an Admin, who compares it
+    // with the technician's card payments and may suspend him (Technicians page).
+    ViewData["Title"] = L["Cash Reviews"].Value;
+    var pager = new PagerViewModel { Action = "CashReviews", Page = Model.Page, TotalPages = Model.TotalPages };
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["Cash Reviews"]</h1>
+        <p class="tk-page-sub">@L["Cash payments below the estimated or the final price."]</p>
+    </div>
+</div>
+
+<div class="tk-card">
+    @if (Model.Items.Any())
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>@L["Request"]</th><th>@L["Technician"]</th><th>@L["Estimated Price"]</th><th>@L["Final Price"]</th><th>@L["Amount received"]</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var p in Model.Items)
+                    {
+                        <tr>
+                            <td><a asp-action="RequestDetails" asp-route-id="@p.ServiceRequestId" class="font-mono fw-bold">#@p.ServiceRequestId</a></td>
+                            <td><a asp-action="TechnicianPayments" asp-route-id="@p.ServiceRequest.TechnicianProfileId">@p.ServiceRequest.TechnicianProfile?.DisplayName</a></td>
+                            <td class="font-mono">@p.ServiceRequest.EstimatedPrice?.ToString("0.##")</td>
+                            <td class="font-mono">@p.ServiceRequest.FinalPrice?.ToString("0.##")</td>
+                            <td class="font-mono fw-bold" style="color:var(--danger)">@p.Amount.ToString("0.##")</td>
+                            <td>
+                                <form asp-action="MarkCashReviewed" asp-route-id="@p.Id" asp-route-page="@Model.Page" method="post" class="d-flex gap-2">
+                                    <input name="note" class="form-control form-control-sm" placeholder="@L["Note"]" maxlength="500" />
+                                    <button class="btn-tk btn-sm">@L["Reviewed"]</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="tk-muted text-center py-4 mb-0">@L["Nothing to review."]</p>
+    }
+</div>
+<partial name="_Pager" model="pager" />

@@ -248,7 +248,11 @@ namespace TechnicianPlatform.Controllers
                 HasPayment = req.Payment != null,
                 Method = req.Payment?.Method,
                 Amount = req.Payment?.Amount,
-                PaidAt = req.Payment?.PaidAt
+                PaidAt = req.Payment?.PaidAt,
+                CustomerFee = req.Payment?.CustomerFee,
+                TechnicianCommission = req.Payment?.TechnicianCommission,
+                TotalPaid = req.Payment?.TotalPaid,
+                CashRequested = req.CashRequestedAt != null
             };
 
             return View(model);
@@ -517,11 +521,14 @@ namespace TechnicianPlatform.Controllers
                 return RedirectToAction(nameof(CustomerRequests));
             }
 
+            var quote = _requestService.GetPaymentQuote(req.FinalPrice ?? 0);
             var model = new SimulatedPaymentViewModel
             {
                 ServiceRequestId = req.Id,
                 DisplayName = req.TechnicianProfile?.DisplayName ?? "Technician",
-                Amount = req.FinalPrice ?? 0,
+                Amount = quote.FinalPrice,
+                CustomerFee = quote.CustomerFee,
+                TotalPaid = quote.Total,
                 Method = PaymentMethod.Card
             };
 
@@ -565,7 +572,8 @@ namespace TechnicianPlatform.Controllers
                 return Redirect(start.Data!);
             }
 
-            var result = await _requestService.ProcessPaymentAsync(model.ServiceRequestId, customerId, model.Method, model.Amount);
+            // Cash: paid by hand; the technician confirms the amount he received, then the fees are taken.
+            var result = await _requestService.ChooseCashAsync(model.ServiceRequestId, customerId);
 
             if (!result.Succeeded)
             {
@@ -573,12 +581,26 @@ namespace TechnicianPlatform.Controllers
                 return View(model);
             }
 
-            // Fixed text so it can be translated; the amount and method are shown on the request page.
-            TempData["SuccessMessage"] = "Payment recorded successfully.";
+            TempData["SuccessMessage"] = "Pay the technician in cash. He will confirm the amount he received.";
             return RedirectToAction(nameof(Details), new { id = model.ServiceRequestId });
         }
 
-        // Stripe calls this after a checkout is paid (checkout.session.completed). No user is signed in:
+        // The technician confirms the cash he received (team decision). The 1% / 1.5% fees come out of the wallets;
+        // an amount below the estimated or final price goes to an Admin review.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Technician")]
+        public async Task<IActionResult> ConfirmCash(int id, decimal amountReceived)
+        {
+            var result = await _requestService.ConfirmCashReceivedAsync(id, GetCurrentUserId(), amountReceived);
+            if (result.Succeeded)
+                TempData["SuccessMessage"] = "Cash payment confirmed.";
+            else
+                TempData["ErrorMessage"] = result.ErrorMessage;
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        // Stripe calls this after a checkout is paid (checkout.session.completed): a request payment or a wallet top-up. No user is signed in:
         // the request is trusted only through the Stripe signature (Stripe:WebhookSecret).
         [HttpPost("/payments/stripe/webhook")]
         [AllowAnonymous]
@@ -587,7 +609,7 @@ namespace TechnicianPlatform.Controllers
         {
             using var reader = new StreamReader(Request.Body);
             var json = await reader.ReadToEndAsync();
-            var result = await _requestService.ConfirmCardPaymentAsync(json, Request.Headers["Stripe-Signature"].ToString());
+            var result = await _requestService.ConfirmStripeCheckoutAsync(json, Request.Headers["Stripe-Signature"].ToString());
             return result.Succeeded ? Ok() : BadRequest();
         }
     }

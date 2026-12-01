@@ -5,23 +5,29 @@ using TechnicianPlatform.BLL.Interfaces;
 
 namespace TechnicianPlatform.BLL.Services
 {
-    // Stripe Checkout: the card is typed on Stripe's page, never on ours. The payment is saved only
-    // from the signed "checkout.session.completed" webhook.
+    // Stripe Checkout: the card is typed on Stripe's page, never on ours. A payment or top-up is saved only
+    // from the signed "checkout.session.completed" webhook. Withdrawals use Stripe Connect (test mode).
     public class StripePaymentGateway : IPaymentGateway
     {
         private readonly StripeSettings _settings;
 
         public StripePaymentGateway(StripeSettings settings) => _settings = settings;
 
-        public async Task<string> CreateCheckoutUrlAsync(int requestId, decimal amount, string successUrl, string cancelUrl)
+        private StripeClient Client => new(_settings.SecretKey);
+
+        public async Task<string> CreateCheckoutUrlAsync(CheckoutRequest request)
         {
             var options = new SessionCreateOptions
             {
                 Mode = "payment",
-                SuccessUrl = successUrl,
-                CancelUrl = cancelUrl,
-                ClientReferenceId = requestId.ToString(),
-                Metadata = new Dictionary<string, string> { ["requestId"] = requestId.ToString() },
+                SuccessUrl = request.SuccessUrl,
+                CancelUrl = request.CancelUrl,
+                ClientReferenceId = request.ReferenceId.ToString(),
+                Metadata = new Dictionary<string, string>
+                {
+                    ["purpose"] = request.Purpose,
+                    ["referenceId"] = request.ReferenceId.ToString()
+                },
                 LineItems = new List<SessionLineItemOptions>
                 {
                     new()
@@ -30,14 +36,14 @@ namespace TechnicianPlatform.BLL.Services
                         PriceData = new SessionLineItemPriceDataOptions
                         {
                             Currency = _settings.Currency,
-                            UnitAmount = (long)Math.Round(amount * 100m), // Stripe takes the smallest unit (piasters).
-                            ProductData = new SessionLineItemPriceDataProductDataOptions { Name = $"Taska request #{requestId}" }
+                            UnitAmount = ToMinorUnits(request.Amount), // Stripe takes the smallest unit (piasters).
+                            ProductData = new SessionLineItemPriceDataProductDataOptions { Name = request.Name }
                         }
                     }
                 }
             };
 
-            var session = await new SessionService(new StripeClient(_settings.SecretKey)).CreateAsync(options);
+            var session = await new SessionService(Client).CreateAsync(options);
             return session.Url;
         }
 
@@ -49,10 +55,57 @@ namespace TechnicianPlatform.BLL.Services
                 return null;
             if (session.PaymentStatus != "paid")
                 return null;
-            if (!session.Metadata.TryGetValue("requestId", out var id) || !int.TryParse(id, out var requestId))
+            if (!session.Metadata.TryGetValue("purpose", out var purpose)
+                || !session.Metadata.TryGetValue("referenceId", out var id) || !int.TryParse(id, out var referenceId))
                 return null;
 
-            return new CheckoutPaidDto(session.Id, requestId, (session.AmountTotal ?? 0) / 100m);
+            return new CheckoutPaidDto(session.Id, purpose, referenceId, (session.AmountTotal ?? 0) / 100m);
         }
+
+        public async Task<string> CreateConnectedAccountAsync(string? email)
+        {
+            var account = await new Stripe.AccountService(Client).CreateAsync(new AccountCreateOptions
+            {
+                Type = "express",
+                Email = email,
+                Capabilities = new AccountCapabilitiesOptions
+                {
+                    Transfers = new AccountCapabilitiesTransfersOptions { Requested = true }
+                }
+            });
+            return account.Id;
+        }
+
+        public async Task<string> CreateOnboardingUrlAsync(string accountId, string refreshUrl, string returnUrl)
+        {
+            var link = await new AccountLinkService(Client).CreateAsync(new AccountLinkCreateOptions
+            {
+                Account = accountId,
+                RefreshUrl = refreshUrl,
+                ReturnUrl = returnUrl,
+                Type = "account_onboarding"
+            });
+            return link.Url;
+        }
+
+        public async Task<bool> CanReceivePayoutsAsync(string accountId)
+        {
+            var account = await new Stripe.AccountService(Client).GetAsync(accountId);
+            return account.Capabilities?.Transfers == "active";
+        }
+
+        public async Task<string> TransferAsync(string accountId, decimal amountEgp, string idempotencyKey)
+        {
+            var amount = Math.Round(amountEgp / _settings.EgpPerPayoutUnit, 2, MidpointRounding.ToZero);
+            var transfer = await new TransferService(Client).CreateAsync(new TransferCreateOptions
+            {
+                Amount = ToMinorUnits(amount),
+                Currency = _settings.PayoutCurrency,
+                Destination = accountId
+            }, new RequestOptions { IdempotencyKey = idempotencyKey });
+            return transfer.Id;
+        }
+
+        private static long ToMinorUnits(decimal amount) => (long)Math.Round(amount * 100m, MidpointRounding.AwayFromZero);
     }
 }

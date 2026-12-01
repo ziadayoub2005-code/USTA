@@ -7,5 +7,10 @@ namespace TechnicianPlatform.BLL.DTOs
         public string PublishableKey { get; set; } = string.Empty;
         public string WebhookSecret { get; set; } = string.Empty;
         public string Currency { get; set; } = "egp";
+
+        // Withdrawals: Stripe moves money to connected accounts in the platform's own currency (test account: USD),
+        // so the EGP amount is divided by this rate. Test mode only.
+        public string PayoutCurrency { get; set; } = "usd";
+        public decimal EgpPerPayoutUnit { get; set; } = 50m;
     }
 }

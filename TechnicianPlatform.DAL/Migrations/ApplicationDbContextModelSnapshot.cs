@@ -372,12 +372,21 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<decimal>("CustomerFee")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Method")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<bool>("NeedsReview")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime>("PaidAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("ReviewedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<int>("ServiceRequestId")
@@ -386,6 +395,12 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Property<string>("StripeSessionId")
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
+
+                    b.Property<decimal>("TechnicianCommission")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalPaid")
+                        .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
 
@@ -646,6 +661,9 @@ namespace TechnicianPlatform.DAL.Migrations
 
                     b.Property<int?>("CancelledByUserId")
                         .HasColumnType("int");
+
+                    b.Property<DateTime?>("CashRequestedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -933,6 +951,9 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("StripeAccountId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("bit");
 
@@ -959,6 +980,48 @@ namespace TechnicianPlatform.DAL.Migrations
                         {
                             t.HasCheckConstraint("CK_Users_PhoneNumber_Digits", "[PhoneNumber] NOT LIKE '%[^0-9]%'");
                         });
+                });
+
+            modelBuilder.Entity("TechnicianPlatform.DAL.Entities.WalletEntry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ServiceRequestId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StripeReference")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceRequestId");
+
+                    b.HasIndex("StripeReference")
+                        .IsUnique()
+                        .HasFilter("[StripeReference] IS NOT NULL");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("WalletEntries", (string)null);
                 });
 
             modelBuilder.Entity("TechnicianPlatform.DAL.Entities.WorkingHour", b =>
@@ -1268,6 +1331,24 @@ namespace TechnicianPlatform.DAL.Migrations
                         .IsRequired();
 
                     b.Navigation("TechnicianProfile");
+                });
+
+            modelBuilder.Entity("TechnicianPlatform.DAL.Entities.WalletEntry", b =>
+                {
+                    b.HasOne("TechnicianPlatform.DAL.Entities.ServiceRequest", "ServiceRequest")
+                        .WithMany()
+                        .HasForeignKey("ServiceRequestId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("TechnicianPlatform.DAL.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ServiceRequest");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("TechnicianPlatform.DAL.Entities.WorkingHour", b =>

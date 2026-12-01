@@ -102,6 +102,9 @@ builder.Services.AddSingleton(builder.Configuration.GetSection("Email").Get<Emai
 // Request timeouts and appointment limits ("Requests" in appsettings.json: 30 minutes to answer, 30 minutes late = no-show, 7 days ahead).
 builder.Services.AddSingleton(builder.Configuration.GetSection("Requests").Get<RequestSettings>() ?? new RequestSettings());
 
+// Commission (team decision): 1% service fee from the customer, 1.5% from the technician ("Commission" in appsettings.json).
+builder.Services.AddSingleton(builder.Configuration.GetSection("Commission").Get<CommissionSettings>() ?? new CommissionSettings());
+
 // Card payments through Stripe Checkout, test mode ("Stripe" section; SecretKey and WebhookSecret only in User Secrets).
 builder.Services.AddSingleton(builder.Configuration.GetSection("Stripe").Get<StripeSettings>() ?? new StripeSettings());
 
@@ -114,6 +117,7 @@ builder.Services.AddScoped<IServiceCategoryRepository, ServiceCategoryRepository
 builder.Services.AddScoped<IProfileEditRequestRepository, ProfileEditRequestRepository>();
 builder.Services.AddScoped<ITechnicianDocumentRepository, TechnicianDocumentRepository>();
 builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
+builder.Services.AddScoped<IWalletRepository, WalletRepository>();
 builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
 builder.Services.AddScoped<IComplaintRepository, ComplaintRepository>();
 builder.Services.AddScoped<IChatMessageRepository, ChatMessageRepository>();
@@ -132,6 +136,7 @@ builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<ITwoFactorService, TwoFactorService>();
 builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 builder.Services.AddScoped<IPaymentGateway, StripePaymentGateway>();
+builder.Services.AddScoped<IWalletService, WalletService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 
 // Arabic / English interface (NFR-05). Texts live in Resources/SharedResource.ar.resx; English is the key itself.
@@ -247,6 +252,7 @@ app.MapControllerRoute(name: "profile", pattern: "profile/{action=Index}/{id?}",
 app.MapControllerRoute(name: "account-status", pattern: "account-status/{action=Index}", defaults: new { controller = "TechnicianStatus" });
 app.MapControllerRoute(name: "complaints", pattern: "complaints/{action=Index}", defaults: new { controller = "Complaint" });
 app.MapControllerRoute(name: "chat", pattern: "chat/{action}", defaults: new { controller = "Chat" });
+app.MapControllerRoute(name: "wallet", pattern: "wallet/{action=Index}", defaults: new { controller = "Wallet" });
 app.MapControllerRoute(name: "notifications", pattern: "notifications/{action=Index}/{id?}", defaults: new { controller = "Notifications" });
 
 // Admin

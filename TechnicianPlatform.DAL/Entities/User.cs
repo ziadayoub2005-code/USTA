@@ -14,6 +14,9 @@ namespace TechnicianPlatform.DAL.Entities
         public DateTime? DeletedAt { get; set; }
         public DateTime? RestoreRequestedAt { get; set; }
 
+        // Stripe Connect (test mode) account the wallet is withdrawn to.
+        public string? StripeAccountId { get; set; }
+
         public TechnicianProfile? TechnicianProfile { get; set; }
         public ICollection<ServiceRequest> CustomerRequests { get; set; } = new List<ServiceRequest>();
         public ICollection<Review> GivenReviews { get; set; } = new List<Review>();

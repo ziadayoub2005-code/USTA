@@ -10,6 +10,9 @@ namespace TechnicianPlatform.DAL.Entities
         public RequestStatus Status { get; set; } = RequestStatus.Pending;
         public int? CancelledByUserId { get; set; }
         public decimal? FinalPrice { get; set; }
+
+        // The customer chose to pay cash; the payment is saved when the technician confirms he received it.
+        public DateTime? CashRequestedAt { get; set; }
         public string? CancellationReason { get; set; }
         public double Latitude { get; set; }
         public double Longitude { get; set; }

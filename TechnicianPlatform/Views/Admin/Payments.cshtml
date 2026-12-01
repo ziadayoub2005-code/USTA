@@ -1,6 +1,6 @@
 ﻿@model TechnicianPlatform.BLL.DTOs.PagedResult<TechnicianPlatform.DAL.Entities.Payment>
 @{
-    // A-13 / screen 13: recorded payments (cash or simulated). No refunds in the MVP.
+    // A-13 / screen 13: recorded payments (cash or card through Stripe) with the service fee and commission. No refunds in the MVP.
     ViewData["Title"] = L["Payments"].Value;
     var pager = new PagerViewModel { Action = "Payments", Page = Model.Page, TotalPages = Model.TotalPages };
 }
@@ -17,7 +17,7 @@
     {
         <div class="table-responsive">
             <table class="table align-middle mb-0">
-                <thead><tr><th>@L["Request"]</th><th>@L["Customer"]</th><th>@L["Payment Method"]</th><th>@L["Amount"]</th><th>@L["Paid At"]</th></tr></thead>
+                <thead><tr><th>@L["Request"]</th><th>@L["Customer"]</th><th>@L["Payment Method"]</th><th>@L["Amount"]</th><th>@L["Service fee (1%)"]</th><th>@L["Platform commission (1.5%)"]</th><th>@L["Paid At"]</th></tr></thead>
                 <tbody>
                     @foreach (var p in Model.Items)
                     {
@@ -26,6 +26,8 @@
                             <td>@p.ServiceRequest?.Customer?.FullName</td>
                             <td><span class="tk-badge tk-badge-@(p.Method == PaymentMethod.Cash ? "pending" : "accepted")">@L[p.Method.ToString()]</span></td>
                             <td class="font-mono fw-bold" style="color:var(--success)">@L["EGP"] @p.Amount.ToString("0.##")</td>
+                            <td class="font-mono small">@p.CustomerFee.ToString("0.##")</td>
+                            <td class="font-mono small">@p.TechnicianCommission.ToString("0.##")</td>
                             <td class="tk-muted small">@DateText.DateTime(p.PaidAt)</td>
                         </tr>
                     }
