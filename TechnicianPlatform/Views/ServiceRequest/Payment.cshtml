@@ -1,4 +1,4 @@
-﻿@model SimulatedPaymentViewModel
+@model SimulatedPaymentViewModel
 @{
     // BR-18 / screen 27: cash, or card on Stripe's own checkout page (test mode). Card data never reaches Taska.
     ViewData["Title"] = L["Payment"].Value;
@@ -14,8 +14,7 @@
 <div class="tk-card" style="max-width:600px">
     <div class="text-center p-3 rounded-4 mb-3" style="background:var(--primary-soft)">
         <span class="tk-muted small d-block">@L["Total Amount"]</span>
-        <span class="fs-2 fw-bold font-mono">@L["EGP"] @Model.TotalPaid.ToString("0.##")</span>
-        <span class="tk-muted small d-block">@L["Final Price"]: @Model.Amount.ToString("0.##") + @L["Service fee (1%)"]: @Model.CustomerFee.ToString("0.##")</span>
+        <span class="fs-2 fw-bold font-mono">@L["EGP"] @Model.Amount.ToString("0.##")</span>
         <span class="tk-muted small d-block">@L["Payable to"]: <strong>@Model.DisplayName</strong></span>
     </div>
 
@@ -28,8 +27,6 @@
         <input type="hidden" asp-for="ServiceRequestId" />
         <input type="hidden" asp-for="DisplayName" />
         <input type="hidden" asp-for="Amount" />
-        <input type="hidden" asp-for="CustomerFee" />
-        <input type="hidden" asp-for="TotalPaid" />
         <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
         <label class="form-label">@L["Payment Method"]</label>
@@ -44,7 +41,7 @@
             </div>
         </div>
 
-        <p class="tk-muted small">@L["Cash: you pay the technician by hand and the 1% service fee is taken from your wallet."]</p>
+        <p class="tk-muted small">@L["Cash: you pay the technician by hand."]</p>
 
         <button type="submit" class="btn-tk w-100 py-3"><i data-lucide="lock"></i> @L["Confirm Payment"]</button>
     </form>

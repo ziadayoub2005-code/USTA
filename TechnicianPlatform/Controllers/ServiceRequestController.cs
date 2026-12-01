@@ -1,4 +1,4 @@
-﻿using TechnicianPlatform.Helpers;
+using TechnicianPlatform.Helpers;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -249,9 +249,7 @@ namespace TechnicianPlatform.Controllers
                 Method = req.Payment?.Method,
                 Amount = req.Payment?.Amount,
                 PaidAt = req.Payment?.PaidAt,
-                CustomerFee = req.Payment?.CustomerFee,
                 TechnicianCommission = req.Payment?.TechnicianCommission,
-                TotalPaid = req.Payment?.TotalPaid,
                 CashRequested = req.CashRequestedAt != null
             };
 
@@ -527,8 +525,6 @@ namespace TechnicianPlatform.Controllers
                 ServiceRequestId = req.Id,
                 DisplayName = req.TechnicianProfile?.DisplayName ?? "Technician",
                 Amount = quote.FinalPrice,
-                CustomerFee = quote.CustomerFee,
-                TotalPaid = quote.Total,
                 Method = PaymentMethod.Card
             };
 
@@ -585,7 +581,7 @@ namespace TechnicianPlatform.Controllers
             return RedirectToAction(nameof(Details), new { id = model.ServiceRequestId });
         }
 
-        // The technician confirms the cash he received (team decision). The 1% / 1.5% fees come out of the wallets;
+        // The technician confirms the cash he received (team decision). The 10% commission comes out of his wallet;
         // an amount below the estimated or final price goes to an Admin review.
         [HttpPost]
         [ValidateAntiForgeryToken]

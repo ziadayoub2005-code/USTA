@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -1950,23 +1950,17 @@
   <data name="CashCommission" xml:space="preserve">
     <value>عمولة دفع نقدي</value>
   </data>
-  <data name="CashServiceFee" xml:space="preserve">
-    <value>رسوم خدمة دفع نقدي</value>
-  </data>
   <data name="TopUp" xml:space="preserve">
     <value>إضافة رصيد</value>
   </data>
   <data name="Withdrawal" xml:space="preserve">
     <value>سحب</value>
   </data>
-  <data name="Service fee (1%)" xml:space="preserve">
-    <value>رسوم الخدمة (1%)</value>
+  <data name="Platform commission (10%)" xml:space="preserve">
+    <value>عمولة المنصة (10%)</value>
   </data>
-  <data name="Platform commission (1.5%)" xml:space="preserve">
-    <value>عمولة المنصة (1.5%)</value>
-  </data>
-  <data name="Cash: you pay the technician by hand and the 1% service fee is taken from your wallet." xml:space="preserve">
-    <value>نقدًا: تدفع للفني يدًا بيد، وتُخصم رسوم الخدمة 1% من محفظتك.</value>
+  <data name="Cash: you pay the technician by hand." xml:space="preserve">
+    <value>نقدًا: تدفع للفني يدًا بيد.</value>
   </data>
   <data name="Amount received in cash (EGP)" xml:space="preserve">
     <value>المبلغ المستلم نقدًا (جنيه)</value>

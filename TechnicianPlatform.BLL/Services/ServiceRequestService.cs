@@ -423,9 +423,8 @@ namespace TechnicianPlatform.BLL.Services
 
         public PaymentQuoteDto GetPaymentQuote(decimal finalPrice)
         {
-            var fee = _commission.CustomerFee(finalPrice);
             var commission = _commission.TechnicianCommission(finalPrice);
-            return new PaymentQuoteDto(finalPrice, fee, finalPrice + fee, commission, finalPrice - commission);
+            return new PaymentQuoteDto(finalPrice, commission, finalPrice - commission);
         }
 
         public async Task<ServiceResult> ChooseCashAsync(int requestId, int customerId)
@@ -457,7 +456,6 @@ namespace TechnicianPlatform.BLL.Services
             if (amountReceived <= 0)
                 return ServiceResult.Failure("Enter an amount greater than zero.");
 
-            var fee = _commission.CustomerFee(amountReceived);
             var commission = _commission.TechnicianCommission(amountReceived);
 
             _paymentRepository.Add(new Payment
@@ -465,21 +463,14 @@ namespace TechnicianPlatform.BLL.Services
                 ServiceRequestId = request.Id,
                 Method = PaymentMethod.Cash,
                 Amount = amountReceived,
-                CustomerFee = fee,
                 TechnicianCommission = commission,
-                TotalPaid = amountReceived + fee,
                 // Team decision: less than the agreed estimate or the recorded final price goes to an Admin review.
                 NeedsReview = amountReceived < (request.EstimatedPrice ?? 0) || amountReceived < (request.FinalPrice ?? 0),
                 PaidAt = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow
             });
 
-            // Both owe the platform their part; it comes out of their wallets (a negative balance is a debt).
-            _walletRepository.Add(new WalletEntry
-            {
-                UserId = request.CustomerId, Amount = -fee, Type = WalletEntryType.CashServiceFee,
-                ServiceRequestId = request.Id, CreatedAt = DateTime.UtcNow
-            });
+            // The technician owes the platform its commission; it comes out of his wallet (a negative balance is a debt).
             _walletRepository.Add(new WalletEntry
             {
                 UserId = technicianUserId, Amount = -commission, Type = WalletEntryType.CashCommission,
@@ -502,7 +493,7 @@ namespace TechnicianPlatform.BLL.Services
 
             var quote = GetPaymentQuote(request.FinalPrice.Value);
             var url = await _paymentGateway.CreateCheckoutUrlAsync(new CheckoutRequest(
-                CheckoutPurpose.Request, requestId, quote.Total, $"Taska request #{requestId}", successUrl, cancelUrl));
+                CheckoutPurpose.Request, requestId, quote.FinalPrice, $"Taska request #{requestId}", successUrl, cancelUrl));
             return ServiceResult<string>.Success(url);
         }
 
@@ -540,11 +531,11 @@ namespace TechnicianPlatform.BLL.Services
             if (request.Payment != null)
                 return ServiceResult.Success();
 
-            // BR-18: the customer paid the final price + the service fee.
+            // BR-18: the customer paid the final price.
             if (request.Status != RequestStatus.Completed || request.FinalPrice is not > 0)
                 return ServiceResult.Failure("The paid amount does not match the request.");
             var quote = GetPaymentQuote(request.FinalPrice.Value);
-            if (quote.Total != paid.Amount)
+            if (quote.FinalPrice != paid.Amount)
                 return ServiceResult.Failure("The paid amount does not match the request.");
 
             _paymentRepository.Add(new Payment
@@ -552,9 +543,7 @@ namespace TechnicianPlatform.BLL.Services
                 ServiceRequestId = request.Id,
                 Method = PaymentMethod.Card,
                 Amount = quote.FinalPrice,
-                CustomerFee = quote.CustomerFee,
                 TechnicianCommission = quote.TechnicianCommission,
-                TotalPaid = quote.Total,
                 StripeSessionId = paid.SessionId,
                 PaidAt = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow

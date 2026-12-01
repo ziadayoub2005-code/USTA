@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TechnicianPlatform.DAL.Entities;
 
@@ -22,9 +22,7 @@ namespace TechnicianPlatform.DAL.Configurations
                 .HasMaxLength(30);
 
             builder.Property(p => p.Amount).IsRequired().HasColumnType("decimal(18,2)");
-            builder.Property(p => p.CustomerFee).HasColumnType("decimal(18,2)");
             builder.Property(p => p.TechnicianCommission).HasColumnType("decimal(18,2)");
-            builder.Property(p => p.TotalPaid).HasColumnType("decimal(18,2)");
             builder.Property(p => p.PaidAt).IsRequired();
             builder.Property(p => p.CreatedAt).IsRequired();
 

@@ -1,4 +1,4 @@
-﻿@model ServiceRequestDetailsViewModel
+@model ServiceRequestDetailsViewModel
 @{
     // R-07 / T-02 (MVP part): 4-step tracker, parties, appointment, photos, location, actions, chat, rating and payment.
     ViewData["Title"] = L["Request"].Value + " #" + Model.Id;
@@ -183,13 +183,9 @@
                         {
                             <span class="tk-badge tk-badge-paid">@L[Model.Method?.ToString() ?? string.Empty]</span>
                             <div class="font-mono fw-bold mt-1">@L["EGP"] @Model.Amount?.ToString("0.##")</div>
-                            @if (Model.IsCurrentUserCustomer && Model.CustomerFee > 0)
-                            {
-                                <span class="tk-muted small d-block">@L["Service fee (1%)"]: @Model.CustomerFee?.ToString("0.##")</span>
-                            }
                             @if (Model.IsCurrentUserTechnician && Model.TechnicianCommission > 0)
                             {
-                                <span class="tk-muted small d-block">@L["Platform commission (1.5%)"]: @Model.TechnicianCommission?.ToString("0.##")</span>
+                                <span class="tk-muted small d-block">@L["Platform commission (10%)"]: @Model.TechnicianCommission?.ToString("0.##")</span>
                             }
                             <span class="tk-muted small">@DateText.DateTime(Model.PaidAt)</span>
                         }

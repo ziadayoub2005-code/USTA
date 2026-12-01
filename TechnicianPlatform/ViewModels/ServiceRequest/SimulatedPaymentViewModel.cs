@@ -10,8 +10,6 @@ namespace TechnicianPlatform.ViewModels.ServiceRequest
         public int ServiceRequestId { get; set; }
         public string DisplayName { get; set; } = string.Empty;
         public decimal Amount { get; set; }
-        public decimal CustomerFee { get; set; }
-        public decimal TotalPaid { get; set; }
 
         [Required(ErrorMessage = "{0} is required.")]
         [Display(Name = "Payment Method")]

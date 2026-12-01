@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using TechnicianPlatform.Validators;
@@ -102,7 +102,7 @@ builder.Services.AddSingleton(builder.Configuration.GetSection("Email").Get<Emai
 // Request timeouts and appointment limits ("Requests" in appsettings.json: 30 minutes to answer, 30 minutes late = no-show, 7 days ahead).
 builder.Services.AddSingleton(builder.Configuration.GetSection("Requests").Get<RequestSettings>() ?? new RequestSettings());
 
-// Commission (team decision): 1% service fee from the customer, 1.5% from the technician ("Commission" in appsettings.json).
+// Commission (team decision): 10% from the technician, no customer fee ("Commission" in appsettings.json).
 builder.Services.AddSingleton(builder.Configuration.GetSection("Commission").Get<CommissionSettings>() ?? new CommissionSettings());
 
 // Card payments through Stripe Checkout, test mode ("Stripe" section; SecretKey and WebhookSecret only in User Secrets).

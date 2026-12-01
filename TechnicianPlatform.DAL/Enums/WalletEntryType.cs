@@ -6,7 +6,6 @@ namespace TechnicianPlatform.DAL.Enums
     {
         CardEarning,     // + technician: card payment of a request, minus the technician commission
         CashCommission,  // - technician: commission on a cash payment
-        CashServiceFee,  // - customer: service fee on a cash payment
         TopUp,           // + money added by card (Stripe)
         Withdrawal       // - money sent to the user's Stripe account
     }

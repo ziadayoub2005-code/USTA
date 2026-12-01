@@ -26,7 +26,7 @@ namespace TechnicianPlatform.BLL.Interfaces
         Task<ServiceResult> CompleteRequestAsync(int requestId, int technicianUserId, decimal finalPrice);
         Task<ServiceResult> CancelRequestAsync(int requestId, int currentUserId, string? reason);
         Task<ServiceResult> RateRequestAsync(int requestId, int customerId, int stars, string? comment);
-        // Payments (BR-18 + commission team decision): 1% service fee from the customer, 1.5% from the technician.
+        // Payments (BR-18 + commission team decision): 10% commission from the technician, no fee for the customer.
         // What the customer pays by card: final price + service fee.
         PaymentQuoteDto GetPaymentQuote(decimal finalPrice);
 

@@ -1,4 +1,4 @@
-﻿using TechnicianPlatform.DAL.Enums;
+using TechnicianPlatform.DAL.Enums;
 
 namespace TechnicianPlatform.DAL.Entities
 {
@@ -9,10 +9,8 @@ namespace TechnicianPlatform.DAL.Entities
         // Final price of the request (card), or the amount the technician says he received (cash).
         public decimal Amount { get; set; }
 
-        // Commission (team decision): the customer pays a service fee on top, the technician gives a commission.
-        public decimal CustomerFee { get; set; }
+        // Commission (team decision): 10% of the amount, taken from the technician (platform revenue).
         public decimal TechnicianCommission { get; set; }
-        public decimal TotalPaid { get; set; }   // Amount + CustomerFee
 
         // Cash: the received amount is below the estimated or the final price, so an Admin must look at it.
         public bool NeedsReview { get; set; }

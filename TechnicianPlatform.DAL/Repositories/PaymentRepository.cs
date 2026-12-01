@@ -25,7 +25,7 @@ namespace TechnicianPlatform.DAL.Repositories
                 .ToPageAsync(page, pageSize);
 
         public async Task<decimal> SumPlatformEarningsAsync() =>
-            await _dbSet.SumAsync(p => (decimal?)(p.CustomerFee + p.TechnicianCommission)) ?? 0;
+            await _dbSet.SumAsync(p => (decimal?)p.TechnicianCommission) ?? 0;
 
         public async Task<PageData<Payment>> GetNeedingReviewPageAsync(int page, int pageSize) =>
             await _dbSet

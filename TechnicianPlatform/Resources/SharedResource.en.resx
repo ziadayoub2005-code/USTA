@@ -29,9 +29,6 @@
   <data name="CashCommission" xml:space="preserve">
     <value>Cash commission</value>
   </data>
-  <data name="CashServiceFee" xml:space="preserve">
-    <value>Cash service fee</value>
-  </data>
   <data name="TopUp" xml:space="preserve">
     <value>Top-up</value>
   </data>

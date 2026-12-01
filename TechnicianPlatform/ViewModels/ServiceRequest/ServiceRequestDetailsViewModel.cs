@@ -52,9 +52,7 @@ namespace TechnicianPlatform.ViewModels.ServiceRequest
         public PaymentMethod? Method { get; set; }
         public decimal? Amount { get; set; }
         public DateTime? PaidAt { get; set; }
-        public decimal? CustomerFee { get; set; }
         public decimal? TechnicianCommission { get; set; }
-        public decimal? TotalPaid { get; set; }
 
         // The customer chose cash and the technician has not confirmed the amount yet.
         public bool CashRequested { get; set; }

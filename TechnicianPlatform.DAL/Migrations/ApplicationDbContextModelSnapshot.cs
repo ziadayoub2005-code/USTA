@@ -372,9 +372,6 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<decimal>("CustomerFee")
-                        .HasColumnType("decimal(18,2)");
-
                     b.Property<string>("Method")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -397,9 +394,6 @@ namespace TechnicianPlatform.DAL.Migrations
                         .HasColumnType("nvarchar(255)");
 
                     b.Property<decimal>("TechnicianCommission")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal>("TotalPaid")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
