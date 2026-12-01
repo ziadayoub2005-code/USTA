@@ -1,4 +1,4 @@
-﻿using TechnicianPlatform.DAL.Enums;
+using TechnicianPlatform.DAL.Enums;
 
 namespace TechnicianPlatform.DAL.Entities
 {
@@ -15,6 +15,8 @@ namespace TechnicianPlatform.DAL.Entities
         public ApprovalStatus ApprovalStatus { get; set; } = ApprovalStatus.Pending;
         public DateTime? ReviewedAt { get; set; }
         public int CancellationsCount { get; set; } = 0;
+        // Times the technician did not arrive at a confirmed appointment; shown next to his rating.
+        public int NoShowCount { get; set; } = 0;
 
         public User User { get; set; } = null!;
         public ServiceCategory Category { get; set; } = null!;

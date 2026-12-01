@@ -1,0 +1,42 @@
+@model ExternalLoginViewModel
+@{
+    ViewData["Title"] = L["Complete your account"].Value;
+    Layout = "_AuthLayout";
+}
+
+@* First Google sign-in: Google gave the name and the email; the phone number is needed to create the customer account. *@
+<div class="tk-auth-card">
+    <div class="text-center mb-4">
+        <div class="tk-logo tk-logo-md mb-2"><partial name="_Logo" model="@("auto")" /></div>
+        <h1 class="tk-auth-title">@L["Complete your account"]</h1>
+        <p class="tk-muted small mb-0">@L["You signed in with Google. Add your phone number to finish creating your customer account."]</p>
+    </div>
+
+    <form asp-action="ExternalLoginConfirmation" method="post" novalidate>
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <div class="tk-input">
+            <i data-lucide="mail"></i>
+            <input asp-for="Email" class="form-control" readonly dir="ltr" />
+        </div>
+
+        <div class="tk-input">
+            <i data-lucide="user"></i>
+            <input asp-for="FullName" class="form-control" placeholder="@L["Full Name"]" autocomplete="name" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="tk-input">
+            <i data-lucide="phone"></i>
+            <input asp-for="PhoneNumber" class="form-control" placeholder="@L["Phone Number"]" autocomplete="tel" inputmode="numeric" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-tk w-100 mt-2">@L["Create Account"]</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,42 @@
+@model EditCustomerProfileViewModel
+@{
+    ViewData["Title"] = L["Edit Profile"].Value;
+}
+
+<div class="tk-topbar">
+    <div class="d-flex align-items-center gap-2">
+        <a asp-action="CustomerProfile" class="btn-icon"><i data-lucide="arrow-left" class="tk-flip-rtl"></i></a>
+        <h1 class="tk-page-title">@L["Edit Profile"]</h1>
+    </div>
+</div>
+
+<div class="tk-card" style="max-width:620px">
+    <form asp-action="EditCustomer" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <div class="mb-3">
+            <label class="form-label">@L["Email Address"]</label>
+            <input class="form-control" value="@Model.Email" disabled />
+            <input type="hidden" asp-for="Email" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger small"></span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="PhoneNumber" class="form-label"></label>
+            <input asp-for="PhoneNumber" class="form-control" inputmode="numeric" />
+            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn-tk flex-grow-1">@L["Save Changes"]</button>
+            <a asp-action="CustomerProfile" class="btn-tk-outline">@L["Cancel"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

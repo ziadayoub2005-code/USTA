@@ -1,0 +1,28 @@
+@model TechnicianPlatform.ViewModels.Shared.PagerViewModel
+@{
+    // Shared pager for every list: only ‹ (previous) and › (next), no page numbers.
+    // Hidden when there is only one page. In Arabic the arrows flip with the reading direction.
+    Dictionary<string, string> RouteFor(int page)
+    {
+        var values = new Dictionary<string, string>(Model.RouteValues) { ["Page"] = page.ToString() };
+        return values;
+    }
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="@L["Pages"]" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="@Model.Action" asp-all-route-data="RouteFor(Model.Page - 1)" aria-label="@L["Previous"]" title="@L["Previous"]">
+                    <i data-lucide="chevron-left" class="tk-flip-rtl"></i>
+                </a>
+            </li>
+            <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="@Model.Action" asp-all-route-data="RouteFor(Model.Page + 1)" aria-label="@L["Next"]" title="@L["Next"]">
+                    <i data-lucide="chevron-right" class="tk-flip-rtl"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+}

@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TechnicianPlatform.DAL.Entities;
 using TechnicianPlatform.DAL.Enums;
@@ -12,6 +12,7 @@ namespace TechnicianPlatform.DAL.Configurations
             builder.ToTable("TechnicianProfiles", t =>
             {
                 t.HasCheckConstraint("CK_TechnicianProfiles_CancellationsCount", "[CancellationsCount] >= 0");
+                t.HasCheckConstraint("CK_TechnicianProfiles_NoShowCount", "[NoShowCount] >= 0");
                 t.HasCheckConstraint("CK_TechnicianProfiles_Latitude", "[Latitude] IS NULL OR ([Latitude] >= -90 AND [Latitude] <= 90)");
                 t.HasCheckConstraint("CK_TechnicianProfiles_Longitude", "[Longitude] IS NULL OR ([Longitude] >= -180 AND [Longitude] <= 180)");
             });

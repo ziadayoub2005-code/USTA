@@ -1,0 +1,186 @@
+﻿@model TechnicianSearchViewModel
+@{
+    // R-04 / screens 21-22: search by name, nearest by location (blue button), categories, results, paging.
+    ViewData["Title"] = L["Home"].Value;
+
+    string IconFor(string name) => name switch
+    {
+        "Electricity" => "zap",
+        "Plumbing" => "droplet",
+        "Air Conditioning" => "snowflake",
+        "Gas" => "flame",
+        "Carpentry" => "hammer",
+        _ => "wrench"
+    };
+
+    // Keeps the current search and location when changing category or page.
+    Dictionary<string, string> RouteWith(int? categoryId)
+    {
+        var values = new Dictionary<string, string> { ["Page"] = "1" };
+        if (!string.IsNullOrWhiteSpace(Model.SearchTerm)) values["SearchTerm"] = Model.SearchTerm!;
+        if (Model.UsesLocation)
+        {
+            values["Latitude"] = Model.Latitude!.Value.ToString(CultureInfo.InvariantCulture);
+            values["Longitude"] = Model.Longitude!.Value.ToString(CultureInfo.InvariantCulture);
+        }
+        if (categoryId.HasValue) values["CategoryId"] = categoryId.Value.ToString();
+        if (Model.AvailableNow) values["AvailableNow"] = "true";
+        return values;
+    }
+
+    var pagerRoute = RouteWith(Model.CategoryId);
+    pagerRoute.Remove("Page");
+    var pager = new PagerViewModel { Action = "Index", Page = Model.Results.Page, TotalPages = Model.Results.TotalPages, RouteValues = pagerRoute };
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["Home Services"]</h1>
+        <p class="tk-page-sub">@L["Find maintenance near you"]</p>
+    </div>
+</div>
+
+<!-- Search: name in the box; the blue button switches "nearest first" on / off -->
+<form asp-action="Index" method="get" id="searchForm" class="tk-search mb-4">
+    <input type="hidden" name="Page" value="1" />
+    @if (Model.CategoryId.HasValue)
+    {
+        <input type="hidden" name="CategoryId" value="@Model.CategoryId" />
+    }
+    <input type="hidden" name="Latitude" id="latInput" value="@(Model.Latitude?.ToString(CultureInfo.InvariantCulture))" />
+    <input type="hidden" name="Longitude" id="lngInput" value="@(Model.Longitude?.ToString(CultureInfo.InvariantCulture))" />
+
+    <div class="tk-input">
+        <i data-lucide="search"></i>
+        <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="form-control" aria-label="@L["Search by name"]" />
+    </div>
+    <button type="button" id="locationBtn" class="tk-location-btn @(Model.UsesLocation ? "on" : "")"
+            title="@L[Model.UsesLocation ? "Stop sorting by distance" : "Show the nearest technicians"]"
+            aria-pressed="@(Model.UsesLocation ? "true" : "false")">
+        <i data-lucide="map-pin"></i>
+    </button>
+    <button type="submit" class="btn-tk">@L["Search"]</button>
+</form>
+<!-- "Available now only": changing the filter goes back to page 1 and keeps the search -->
+<form asp-action="Index" method="get" class="mb-3">
+    <input type="hidden" name="Page" value="1" />
+    @if (Model.CategoryId.HasValue) { <input type="hidden" name="CategoryId" value="@Model.CategoryId" /> }
+    @if (!string.IsNullOrWhiteSpace(Model.SearchTerm)) { <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" /> }
+    @if (Model.UsesLocation)
+    {
+        <input type="hidden" name="Latitude" value="@Model.Latitude!.Value.ToString(CultureInfo.InvariantCulture)" />
+        <input type="hidden" name="Longitude" value="@Model.Longitude!.Value.ToString(CultureInfo.InvariantCulture)" />
+    }
+    <label class="form-check-label small">
+        <input type="checkbox" name="AvailableNow" value="true" class="form-check-input" checked="@Model.AvailableNow" onchange="this.form.submit()" />
+        @L["Available now only"]
+    </label>
+</form>
+<div id="locationError" class="tk-alert tk-alert-warning d-none"><i data-lucide="map-pin-off"></i><span>@L["Allow location access to see the nearest technicians."]</span></div>
+
+<!-- Categories (filter). Clicking the selected category again removes the filter. -->
+<h2 class="tk-section-title">@L["Choose a service category"]</h2>
+<div class="tk-category-grid mb-4">
+    @foreach (var category in Model.Categories)
+    {
+        var isActive = Model.CategoryId == category.Id;
+        <a class="tk-category @(isActive ? "active" : "")" asp-action="Index" asp-all-route-data="RouteWith(isActive ? null : category.Id)">
+            <span class="tk-category-icon"><i data-lucide="@IconFor(category.Name)"></i></span>
+            @L[category.Name]
+        </a>
+    }
+</div>
+
+<!-- Results -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="tk-section-title mb-0">@L["Technicians"]</h2>
+    <span class="tk-muted small">@Model.Results.TotalCount @L["result(s)"]@(Model.UsesLocation ? " · " + L["nearest first"].Value : "")</span>
+</div>
+
+@if (Model.Results.Items.Any())
+{
+    <div class="row g-3">
+        @foreach (var tech in Model.Results.Items)
+        {
+            <div class="col-md-6 col-xl-4">
+                <a class="tk-card tk-card-link h-100" asp-controller="Profile" asp-action="PublicProfile" asp-route-id="@tech.Id">
+                    <div class="tk-tech-card mb-2">
+                        <span class="tk-avatar">@(string.IsNullOrEmpty(tech.DisplayName) ? "T" : tech.DisplayName.Substring(0, 1).ToUpper())</span>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold">@tech.DisplayName</div>
+                            <span class="tk-badge tk-badge-neutral">@L[tech.Name]</span>
+                            @if (tech.IsBusy)
+                            {
+                                <span class="tk-badge tk-badge-inprogress">@L["Busy now"]</span>
+                            }
+                            else if (tech.IsWorkingNow)
+                            {
+                                <span class="tk-badge tk-badge-completed">@L["Available now"]</span>
+                            }
+                            else
+                            {
+                                <span class="tk-badge tk-badge-cancelled">@L["Outside working hours"]</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="tk-tech-meta">
+                        <span><i data-lucide="star" class="tk-stars"></i> @(tech.TotalReviews > 0 ? tech.AverageRating.ToString("0.0") : L["New"].Value) (@tech.TotalReviews)</span>
+                        <span><i data-lucide="x-circle"></i> @L["Cancellations"]: @tech.CancellationsCount</span>
+                        <span><i data-lucide="user-x"></i> @L["Missed appointments"]: @tech.NoShowCount</span>
+                        @if (tech.DistanceKm.HasValue)
+                        {
+                            <span><i data-lucide="navigation"></i> @tech.DistanceKm.Value.ToString("0.0") @L["km"]</span>
+                        }
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+    <partial name="_Pager" model="pager" />
+}
+else
+{
+    <div class="tk-card text-center py-5">
+        <i data-lucide="search-x" class="tk-icon-lg tk-muted"></i>
+        <h3 class="h6 fw-bold mt-2">@L["No technicians found"]</h3>
+        <p class="tk-muted small mb-0">@L["Try another name or category."]</p>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Blue location button: first press asks the browser for the location and searches nearest first;
+        // pressing it again turns the location off. A new search always starts from page 1.
+        (function () {
+            var on = @(Model.UsesLocation ? "true" : "false");
+            var form = document.getElementById('searchForm');
+            var lat = document.getElementById('latInput');
+            var lng = document.getElementById('lngInput');
+
+            document.getElementById('locationBtn').addEventListener('click', function () {
+                if (on) {
+                    lat.value = ''; lng.value = '';
+                    form.submit();
+                    return;
+                }
+                if (!('geolocation' in navigator)) {
+                    document.getElementById('locationError').classList.remove('d-none');
+                    return;
+                }
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    lat.value = position.coords.latitude.toFixed(6);
+                    lng.value = position.coords.longitude.toFixed(6);
+                    form.submit();
+                }, function () {
+                    document.getElementById('locationError').classList.remove('d-none');
+                });
+            });
+
+            // Empty location fields are not sent, so "no location" really means no condition.
+            form.addEventListener('submit', function () {
+                if (!lat.value) lat.disabled = true;
+                if (!lng.value) lng.disabled = true;
+            });
+        })();
+    </script>
+}

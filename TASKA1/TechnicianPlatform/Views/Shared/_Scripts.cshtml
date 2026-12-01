@@ -1,0 +1,29 @@
+﻿@* Common scripts at the end of <body>. All files are local, so the site works without internet. *@
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/lib/lucide/lucide.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <script>
+        // Unread notifications on the bell, refreshed every 30 seconds (same polling idea as the chat, no SignalR).
+        (function () {
+            var badges = document.querySelectorAll('[data-notification-count]');
+            if (!badges.length) return;
+            function refresh() {
+                fetch('@Url.Action("Count", "Notifications")', { credentials: 'same-origin' })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (data) {
+                        if (!data) return;
+                        badges.forEach(function (b) {
+                            b.textContent = data.count > 99 ? '99+' : data.count;
+                            b.classList.toggle('d-none', data.count === 0);
+                        });
+                    })
+                    .catch(function () { });
+            }
+            refresh();
+            setInterval(refresh, 30000);
+        })();
+    </script>
+}

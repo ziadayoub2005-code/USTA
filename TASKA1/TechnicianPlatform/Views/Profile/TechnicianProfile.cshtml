@@ -1,0 +1,141 @@
+﻿@model TechnicianProfileViewModel
+@{
+    // Screen 39: technician profile card + documents, services, hours and portfolio.
+    ViewData["Title"] = L["Profile"].Value;
+    var statusClass = Model.ApprovalStatus.ToString().ToLowerInvariant();
+}
+
+<div class="tk-hero">
+    <span class="tk-avatar tk-avatar-lg">@(string.IsNullOrEmpty(Model.DisplayName) ? "T" : Model.DisplayName.Substring(0, 1).ToUpper())</span>
+    <h2>@Model.DisplayName</h2>
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <span class="tk-badge" style="background:rgba(255,255,255,.2);color:#fff">@L[Model.Name]</span>
+        <span class="tk-badge tk-badge-@statusClass">@L[Model.ApprovalStatus.ToString()]</span>
+    </div>
+    <div class="tk-hero-stats">
+        <div class="tk-hero-stat"><strong>@Model.CompletedJobsCount</strong><span>@L["Completed"]</span></div>
+        <div class="tk-hero-stat"><strong>@(Model.AverageRating > 0 ? Model.AverageRating.ToString("0.0") : "—")</strong><span>@L["Rating"] (@Model.TotalReviews)</span></div>
+        <div class="tk-hero-stat"><strong>@Model.CancellationsCount</strong><span>@L["Cancellations"]</span></div>
+    </div>
+</div>
+
+@if (Model.HasPendingEditRequest)
+{
+    <div class="tk-alert tk-alert-info"><i data-lucide="hourglass"></i><span>@L["Your profile edit is waiting for Admin review. Customers still see your current data."]</span></div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="tk-card mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="tk-section-title mb-0"><i data-lucide="id-card"></i> @L["Basic Information"]</h2>
+                <div class="d-flex gap-2">
+                    @if (Model.ApprovalStatus == ApprovalStatus.Approved)
+                    {
+                        <a asp-action="PublicProfile" asp-route-id="@Model.Id" class="btn-icon" title="@L["Public View"]"><i data-lucide="eye"></i></a>
+                    }
+                    <a asp-action="EditTechnician" class="btn-tk-outline py-1 px-3"><i data-lucide="pencil"></i> @L["Edit"]</a>
+                </div>
+            </div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Email Address"]</span><strong>@Model.Email</strong></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Contact Phone"]</span><strong class="font-mono">@Model.ContactPhone</strong></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Work Area"]</span><strong>@Model.WorkArea</strong></div>
+            @if (!string.IsNullOrEmpty(Model.Bio))
+            {
+                <div class="pt-2"><span class="tk-muted small d-block">@L["Bio"]</span>@Model.Bio</div>
+            }
+        </div>
+
+        <div class="tk-card mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="tk-section-title mb-0"><i data-lucide="tag"></i> @L["Services & Prices"]</h2>
+                <a asp-action="ManageServices" class="btn-tk-outline py-1 px-3"><i data-lucide="plus"></i> @L["Manage"]</a>
+            </div>
+            @if (Model.Services.Any())
+            {
+                foreach (var s in Model.Services)
+                {
+                    <div class="tk-list-item"><span>@s.Name</span><strong class="font-mono">@L["EGP"] @s.Price.ToString("0.##")</strong></div>
+                }
+            }
+            else
+            {
+                <p class="tk-muted small mb-0">@L["No services added yet."]</p>
+            }
+        </div>
+
+        <div class="tk-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="tk-section-title mb-0"><i data-lucide="clock"></i> @L["Working Hours"]</h2>
+                <a asp-action="ManageWorkingHours" class="btn-tk-outline py-1 px-3"><i data-lucide="pencil"></i> @L["Edit"]</a>
+            </div>
+            @if (Model.WorkingHours.Any())
+            {
+                foreach (var wh in Model.WorkingHours)
+                {
+                    <div class="tk-list-item">
+                        <span>@L[wh.DayOfWeek.ToString()]</span>
+                        <span class="font-mono">@(wh.IsDayOff ? L["Day Off"].Value : $"{wh.StartTime:HH\\:mm} - {wh.EndTime:HH\\:mm}")</span>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="tk-muted small mb-0">@L["No working hours yet."]</p>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <!-- National ID and certificates: visible only to the owner and Admins -->
+        <div class="tk-card mb-4">
+            <h2 class="tk-section-title"><i data-lucide="file-lock-2"></i> @L["Verification Documents"]</h2>
+            @if (Model.Documents.Any())
+            {
+                foreach (var doc in Model.Documents)
+                {
+                    <div class="tk-list-item">
+                        <div><strong class="d-block">@L[doc.DocumentType.ToString()]</strong><span class="tk-muted small">@DateText.Date(doc.CreatedAt)</span></div>
+                        <a asp-action="Document" asp-route-id="@doc.Id" target="_blank" class="btn-icon" title="@L["Open"]"><i data-lucide="external-link"></i></a>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="tk-alert tk-alert-danger small"><i data-lucide="alert-circle"></i><span>@L["A national ID document is required before approval."]</span></div>
+            }
+
+            <form asp-action="UploadDocument" method="post" enctype="multipart/form-data" class="mt-3">
+                <div class="row g-2">
+                    <div class="col-5">
+                        <select name="DocumentType" class="form-select">
+                            <option value="NationalId">@L["NationalId"]</option>
+                            <option value="Certificate">@L["Certificate"]</option>
+                        </select>
+                    </div>
+                    <div class="col-7"><input type="file" name="File" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required /></div>
+                </div>
+                <button type="submit" class="btn-tk w-100 mt-2"><i data-lucide="upload"></i> @L["Upload Document"]</button>
+                <p class="tk-muted small mt-2 mb-0">@L["PDF, JPG or PNG, up to 5 MB."]</p>
+            </form>
+        </div>
+
+        <div class="tk-card">
+            <h2 class="tk-section-title"><i data-lucide="images"></i> @L["Work Photos"]</h2>
+            @if (Model.PortfolioPhotoUrls.Any())
+            {
+                <div class="row g-2 mb-3">
+                    @foreach (var url in Model.PortfolioPhotoUrls)
+                    {
+                        <div class="col-4"><div class="ratio ratio-1x1 rounded-3 overflow-hidden"><img src="@url" alt="@L["Work photo"]" style="object-fit:cover" /></div></div>
+                    }
+                </div>
+            }
+            <form asp-action="UploadPortfolioPhoto" method="post" enctype="multipart/form-data">
+                <input type="file" name="File" class="form-control" accept=".jpg,.jpeg,.png,.webp" required />
+                <button type="submit" class="btn-tk-outline w-100 mt-2"><i data-lucide="image-plus"></i> @L["Add Photo"]</button>
+                <p class="tk-muted small mt-2 mb-0">@L["JPG, PNG or WEBP, up to 5 MB."]</p>
+            </form>
+        </div>
+    </div>
+</div>

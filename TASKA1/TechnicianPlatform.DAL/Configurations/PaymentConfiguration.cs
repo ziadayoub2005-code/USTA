@@ -25,6 +25,9 @@ namespace TechnicianPlatform.DAL.Configurations
             builder.Property(p => p.PaidAt).IsRequired();
             builder.Property(p => p.CreatedAt).IsRequired();
 
+            builder.Property(p => p.StripeSessionId).HasMaxLength(255);
+            builder.HasIndex(p => p.StripeSessionId).IsUnique().HasFilter("[StripeSessionId] IS NOT NULL");
+
             builder.HasOne(p => p.ServiceRequest)
                 .WithOne(sr => sr.Payment)
                 .HasForeignKey<Payment>(p => p.ServiceRequestId)

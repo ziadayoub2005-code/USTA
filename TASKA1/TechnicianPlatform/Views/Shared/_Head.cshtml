@@ -1,0 +1,25 @@
+@* Common <head> content: bootstrap (LTR or RTL), local Inter font, Taska styles, and the saved theme. *@
+@{
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>@ViewData["Title"] - Taska</title>
+<script>
+    // Apply the saved theme before the page paints (no light flash in dark mode).
+    (function () {
+        var theme = 'light';
+        try { theme = localStorage.getItem('taska_theme') || 'light'; } catch (e) { }
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+</script>
+@if (isArabic)
+{
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+}
+else
+{
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+}
+<link rel="stylesheet" href="~/lib/inter/inter.css" />
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />

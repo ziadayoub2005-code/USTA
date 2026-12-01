@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = L["Access Restricted"].Value;
+    Layout = "_AuthLayout";
+}
+
+<div class="tk-auth-card text-center">
+    <span class="btn-icon mb-3" style="width:64px;height:64px;color:var(--danger)"><i data-lucide="shield-x" class="tk-icon-lg"></i></span>
+    <h1 class="tk-auth-title">@L["Access Restricted"]</h1>
+    <p class="tk-muted small">@L["You do not have permission to open this page."]</p>
+    <a asp-controller="Home" asp-action="Index" class="btn-tk mt-2">@L["Back to Home"]</a>
+</div>

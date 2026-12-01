@@ -1,0 +1,41 @@
+﻿@model RateServiceRequestViewModel
+@{
+    // BR-14 / screen 28: customer only, after Completed, once, 1 to 5 stars.
+    ViewData["Title"] = L["Rate Service"].Value;
+}
+
+<div class="tk-card text-center mx-auto" style="max-width:560px">
+    <a asp-action="Details" asp-route-id="@Model.ServiceRequestId" class="small d-inline-block mb-3"><i data-lucide="arrow-left" class="tk-flip-rtl"></i> @L["Back"]</a>
+    <div><span class="tk-avatar" style="width:64px;height:64px;font-size:1.5rem">@(string.IsNullOrEmpty(Model.DisplayName) ? "T" : Model.DisplayName.Substring(0, 1).ToUpper())</span></div>
+    <h1 class="h4 fw-bold mt-3">@L["Rate Service"]</h1>
+    <p class="tk-muted small">@Model.DisplayName · @L[Model.Name]</p>
+
+    <form asp-action="Rate" asp-route-id="@Model.ServiceRequestId" method="post" novalidate>
+        <input type="hidden" asp-for="ServiceRequestId" />
+        <input type="hidden" asp-for="DisplayName" />
+        <input type="hidden" asp-for="Name" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <!-- Stars are in reverse DOM order so CSS can color the stars before the hovered one -->
+        <div class="tk-star-picker mb-2" dir="ltr">
+            @for (var i = 5; i >= 1; i--)
+            {
+                <input type="radio" id="star@(i)" name="Stars" value="@i" @(Model.Stars == i ? "checked" : "") />
+                <label for="star@(i)" title="@i">★</label>
+            }
+        </div>
+        <span asp-validation-for="Stars" class="text-danger small d-block mb-3"></span>
+
+        <div class="text-start mb-4">
+            <label asp-for="Comment" class="form-label">@L["Comment"] (@L["optional"])</label>
+            <textarea asp-for="Comment" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Comment" class="text-danger small"></span>
+        </div>
+
+        <button type="submit" class="btn-tk w-100">@L["Submit Rating"]</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

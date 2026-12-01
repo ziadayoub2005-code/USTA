@@ -1,0 +1,30 @@
+﻿@model TechnicianPlatform.BLL.DTOs.PagedResult<TechnicianPlatform.DAL.Entities.ServiceRequest>
+@{
+    // A-04 / screen 04: all requests, filter by Status, 10 per page.
+    ViewData["Title"] = L["Requests"].Value;
+    var current = ViewBag.Status as RequestStatus?;
+    var statuses = new RequestStatus?[] { null, RequestStatus.Pending, RequestStatus.Scheduled, RequestStatus.InProgress, RequestStatus.Completed, RequestStatus.Rejected, RequestStatus.Cancelled, RequestStatus.Expired, RequestStatus.NoShow };
+
+    var pagerRoute = new Dictionary<string, string>();
+    if (current.HasValue) pagerRoute["Status"] = current.Value.ToString();
+    var pager = new PagerViewModel { Action = "Requests", Page = Model.Page, TotalPages = Model.TotalPages, RouteValues = pagerRoute };
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["Requests"]</h1>
+        <p class="tk-page-sub">@Model.TotalCount @L["request(s)"]</p>
+    </div>
+</div>
+
+<div class="tk-chips">
+    @foreach (var s in statuses)
+    {
+        <a class="tk-chip @(current == s ? "active" : "")" asp-action="Requests" asp-route-Status="@s" asp-route-Page="1">@L[s?.ToString() ?? "All"]</a>
+    }
+</div>
+
+<div class="tk-card">
+    <partial name="_RequestsTable" model="Model.Items" />
+</div>
+<partial name="_Pager" model="pager" />

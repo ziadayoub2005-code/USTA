@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = L["Your account is deleted"].Value;
+    Layout = "_AuthLayout";
+    var requested = ViewData["Requested"] as bool? == true;
+}
+
+@* The owner of a deleted account proved himself (password or Google); he can ask an Admin to restore it. *@
+<div class="tk-auth-card text-center">
+    <span class="btn-icon mb-3" style="width:64px;height:64px"><i data-lucide="user-round-check" class="tk-icon-lg"></i></span>
+    <h1 class="tk-auth-title">@L["Your account is deleted"]</h1>
+    <p class="fw-bold">@ViewData["FullName"]</p>
+    @if (requested)
+    {
+        <p class="tk-muted small">@L["You already asked to restore it. An Admin will review your request; then sign in again."]</p>
+        <a asp-action="Login" class="btn-tk w-100 mt-2">@L["Back to Sign In"]</a>
+    }
+    else
+    {
+        <p class="tk-muted small">@L["All your data is kept. Ask an Admin to restore your account with its rating and history."]</p>
+        <form asp-action="RestoreAccount" method="post">
+            <button type="submit" class="btn-tk w-100 mt-2">@L["Ask to restore my account"]</button>
+        </form>
+        <p class="text-center small mt-3 mb-0"><a asp-action="Login">@L["Back to Sign In"]</a></p>
+    }
+</div>

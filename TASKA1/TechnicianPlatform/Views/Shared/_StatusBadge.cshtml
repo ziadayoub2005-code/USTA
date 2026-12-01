@@ -1,0 +1,13 @@
+﻿@model RequestStatus
+@* Request status chip, same colors everywhere. The newer statuses reuse the existing colors:
+   Scheduled = blue (like the old Accepted), Expired / NoShow = red. *@
+@{
+    var css = Model switch
+    {
+        RequestStatus.Scheduled => "accepted",
+        RequestStatus.Expired => "cancelled",
+        RequestStatus.NoShow => "cancelled",
+        _ => Model.ToString().ToLowerInvariant()
+    };
+}
+<span class="tk-badge tk-badge-@css">@L[Model.ToString()]</span>

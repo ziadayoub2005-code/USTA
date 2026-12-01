@@ -1,0 +1,40 @@
+@model TechnicianPlatform.BLL.DTOs.PagedResult<TechnicianPlatform.DAL.Entities.Notification>
+@{
+    ViewData["Title"] = L["Notifications"].Value;
+    Layout = User.IsInRole(UserRole.Admin.ToString()) ? "_AdminLayout" : "_Layout";
+    var pager = new PagerViewModel { Action = "Index", Page = Model.Page, TotalPages = Model.TotalPages };
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["Notifications"]</h1>
+        <p class="tk-page-sub">@Model.TotalCount @L["notification(s)"]</p>
+    </div>
+    @if (Model.Items.Any(n => !n.IsRead))
+    {
+        <form asp-action="MarkAllRead" method="post">
+            <button type="submit" class="btn-tk-outline py-1 px-3"><i data-lucide="check-check"></i> @L["Mark all as read"]</button>
+        </form>
+    }
+</div>
+
+<div class="tk-card">
+    @if (Model.Items.Any())
+    {
+        @foreach (var n in Model.Items)
+        {
+            <a asp-action="Open" asp-route-id="@n.Id" class="tk-list-item text-decoration-none" style="color:inherit">
+                <span class="d-flex align-items-center gap-2">
+                    <i data-lucide="@(n.IsRead ? "bell" : "bell-ring")" style="color:@(n.IsRead ? "var(--text-muted)" : "var(--primary)")"></i>
+                    <span class="@(n.IsRead ? "tk-muted" : "fw-bold")">@L[n.MessageKey]</span>
+                </span>
+                <span class="tk-muted small text-nowrap">@DateText.ShortDateTime(n.CreatedAt)</span>
+            </a>
+        }
+    }
+    else
+    {
+        <p class="tk-muted text-center py-4 mb-0">@L["No notifications yet."]</p>
+    }
+</div>
+<partial name="_Pager" model="pager" />

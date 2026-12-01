@@ -1,0 +1,39 @@
+﻿@model CustomerProfileViewModel
+@{
+    // R-08 / screens 30-31: profile with theme and language settings.
+    ViewData["Title"] = L["Profile"].Value;
+}
+
+<div class="tk-hero">
+    <span class="tk-avatar tk-avatar-lg">@(string.IsNullOrEmpty(Model.FullName) ? "U" : Model.FullName.Substring(0, 1).ToUpper())</span>
+    <h2>@Model.FullName</h2>
+    <div class="small font-mono" style="opacity:.85">@Model.PhoneNumber</div>
+    <div class="tk-hero-stats">
+        <div class="tk-hero-stat"><strong>@Model.TotalRequests</strong><span>@L["Requests"]</span></div>
+        <div class="tk-hero-stat"><strong>@Model.CompletedRequests</strong><span>@L["Completed"]</span></div>
+        <div class="tk-hero-stat"><strong>@Model.ReviewsCount</strong><span>@L["Reviews"]</span></div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="tk-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="tk-section-title mb-0"><i data-lucide="user"></i> @L["Account Information"]</h2>
+                <a asp-action="EditCustomer" class="btn-tk-outline btn-sm py-1 px-3"><i data-lucide="pencil"></i> @L["Edit"]</a>
+            </div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Full Name"]</span><strong>@Model.FullName</strong></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Email Address"]</span><strong>@Model.Email</strong></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Phone Number"]</span><strong class="font-mono">@Model.PhoneNumber</strong></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Member since"]</span><strong>@DateText.Date(Model.CreatedAt)</strong></div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="tk-card">
+            <h2 class="tk-section-title"><i data-lucide="settings"></i> @L["Preferences"]</h2>
+            <div class="tk-list-item"><span>@L["Language"] / @L["Theme"]</span><div class="d-flex gap-2"><partial name="_Preferences" /></div></div>
+            <a class="tk-list-item text-decoration-none text-reset" asp-controller="ServiceRequest" asp-action="CustomerRequests"><span>@L["My Requests"]</span><i data-lucide="chevron-right" class="tk-flip-rtl"></i></a>
+            <a class="tk-list-item text-decoration-none text-reset" asp-controller="Complaint" asp-action="Index"><span>@L["My Complaints"]</span><i data-lucide="chevron-right" class="tk-flip-rtl"></i></a>
+        </div>
+    </div>
+</div>

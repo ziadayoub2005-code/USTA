@@ -1,0 +1,60 @@
+@model RegisterAdminViewModel
+@{
+    ViewData["Title"] = L["Admin Registration"].Value;
+    Layout = "_AuthLayout";
+}
+
+@* Admin self-registration: direct link only (/Account/RegisterAdmin), needs the admin code, no OTP. *@
+<div class="tk-auth-card">
+    <div class="text-center mb-4">
+        <div class="tk-logo tk-logo-md mb-2"><partial name="_Logo" model="@("auto")" /></div>
+        <h1 class="tk-auth-title">@L["Admin Registration"]</h1>
+        <p class="tk-muted small mb-0">@L["Enter your details and the admin code"]</p>
+    </div>
+
+    <form asp-action="RegisterAdmin" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <div class="tk-input">
+            <i data-lucide="user"></i>
+            <input asp-for="FullName" class="form-control" placeholder="@L["Full Name"]" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+        <div class="tk-input">
+            <i data-lucide="mail"></i>
+            <input asp-for="Email" class="form-control" placeholder="@L["Email Address"]" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="tk-input">
+            <i data-lucide="phone"></i>
+            <input asp-for="PhoneNumber" class="form-control" placeholder="@L["Phone Number"]" inputmode="numeric" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+        <div class="tk-input">
+            <i data-lucide="lock"></i>
+            <input asp-for="Password" class="form-control" placeholder="@L["Password"]" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="tk-input">
+            <i data-lucide="shield-check"></i>
+            <input asp-for="ConfirmPassword" class="form-control" placeholder="@L["Confirm Password"]" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+        <div class="tk-input">
+            <i data-lucide="key-round"></i>
+            <input asp-for="AdminCode" class="form-control" placeholder="@L["Admin Code"]" autocomplete="off" />
+            <span asp-validation-for="AdminCode" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-tk w-100 mt-2">@L["Create Admin Account"]</button>
+
+        <p class="text-center small mt-4 mb-0">
+            <span class="tk-muted">@L["Already have an account?"]</span>
+            <a asp-action="Login" class="fw-bold">@L["Sign In"]</a>
+        </p>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

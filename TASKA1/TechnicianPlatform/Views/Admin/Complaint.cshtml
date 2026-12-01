@@ -1,0 +1,74 @@
+﻿@model RespondComplaintViewModel
+@{
+    // BR-16: the Admin must write a response and an action before the complaint is closed.
+    var complaint = ViewBag.Complaint as TechnicianPlatform.DAL.Entities.Complaint;
+    ViewData["Title"] = L["Complaint"].Value;
+}
+
+<div class="tk-topbar">
+    <div class="d-flex align-items-center gap-2">
+        <a asp-action="Complaints" class="btn-icon"><i data-lucide="arrow-left" class="tk-flip-rtl"></i></a>
+        <h1 class="tk-page-title">@L["Complaint"]</h1>
+    </div>
+    @if (complaint != null)
+    {
+        <span class="tk-badge tk-badge-@(complaint.Status == ComplaintStatus.Open ? "open" : "closed")">@L[complaint.Status.ToString()]</span>
+    }
+</div>
+
+@if (complaint != null)
+{
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="tk-card">
+                <h2 class="tk-section-title">@complaint.Subject</h2>
+                <p>@complaint.Details</p>
+                <div class="tk-list-item"><span class="tk-muted">@L["From"]</span><span>@complaint.SubmittedByUser?.FullName</span></div>
+                <div class="tk-list-item"><span class="tk-muted">@L["Request"]</span>
+                    @if (complaint.ServiceRequestId.HasValue)
+                    {
+                        <a asp-action="RequestDetails" asp-route-id="@complaint.ServiceRequestId" class="font-mono">#@complaint.ServiceRequestId</a>
+                    }
+                    else { <span>—</span> }
+                </div>
+                <div class="tk-list-item"><span class="tk-muted">@L["Date"]</span><span>@DateText.DateTime(complaint.CreatedAt)</span></div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="tk-card">
+                @if (complaint.Status == ComplaintStatus.Closed)
+                {
+                    <h2 class="tk-section-title"><i data-lucide="check-circle-2"></i> @L["Closed"]</h2>
+                    <strong class="small d-block">@L["Admin Response"]</strong>
+                    <p>@complaint.AdminResponse</p>
+                    <strong class="small d-block">@L["Action Taken"]</strong>
+                    <p>@complaint.ActionTaken</p>
+                    <span class="tk-muted small">@L["Handled by"]: @complaint.HandledByAdmin?.FullName</span>
+                }
+                else
+                {
+                    <h2 class="tk-section-title"><i data-lucide="reply" class="tk-flip-rtl"></i> @L["Respond & Close"]</h2>
+                    <form asp-action="RespondComplaint" asp-route-id="@Model.Id" method="post" novalidate>
+                        <input type="hidden" asp-for="Id" />
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                        <div class="mb-3">
+                            <label asp-for="AdminResponse" class="form-label"></label>
+                            <textarea asp-for="AdminResponse" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="AdminResponse" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="ActionTaken" class="form-label"></label>
+                            <textarea asp-for="ActionTaken" class="form-control" rows="2"></textarea>
+                            <span asp-validation-for="ActionTaken" class="text-danger small"></span>
+                        </div>
+                        <button type="submit" class="btn-tk w-100">@L["Respond & Close"]</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

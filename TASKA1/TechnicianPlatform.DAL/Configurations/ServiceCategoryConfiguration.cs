@@ -19,6 +19,15 @@ namespace TechnicianPlatform.DAL.Configurations
 
             // IsActive: default true comes from the entity initializer.
             // No HasDefaultValue(true) here, otherwise EF would never insert false.
+
+            // Demo categories (fixed CreatedAt so migrations do not change on every build).
+            var seedDate = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc);
+            builder.HasData(
+                new ServiceCategory { Id = 1, Name = "Electricity",      IsActive = true, CreatedAt = seedDate },
+                new ServiceCategory { Id = 2, Name = "Plumbing",         IsActive = true, CreatedAt = seedDate },
+                new ServiceCategory { Id = 3, Name = "Air Conditioning", IsActive = true, CreatedAt = seedDate },
+                new ServiceCategory { Id = 4, Name = "Gas",              IsActive = true, CreatedAt = seedDate },
+                new ServiceCategory { Id = 5, Name = "Carpentry",        IsActive = true, CreatedAt = seedDate });
         }
     }
 }

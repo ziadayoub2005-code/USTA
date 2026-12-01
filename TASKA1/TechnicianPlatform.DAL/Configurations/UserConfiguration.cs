@@ -24,6 +24,7 @@ namespace TechnicianPlatform.DAL.Configurations
             builder.HasIndex(u => u.PhoneNumber).IsUnique();
 
             builder.Property(u => u.CreatedAt).IsRequired();
+            builder.Property(u => u.IsDeleted).HasDefaultValue(false);
         }
     }
 }

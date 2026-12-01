@@ -1,0 +1,42 @@
+﻿@model List<TechnicianPlatform.DAL.Entities.ServiceRequest>
+@* Requests table used by the dashboard and the requests page. *@
+@if (Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>@L["Customer"]</th>
+                    <th>@L["Category"]</th>
+                    <th>@L["Technician"]</th>
+                    <th>@L["Status"]</th>
+                    <th>@L["Payment"]</th>
+                    <th>@L["Price"]</th>
+                    <th>@L["Date"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td class="font-mono fw-bold">#@r.Id</td>
+                        <td>@r.Customer?.FullName</td>
+                        <td>@L[r.TechnicianProfile?.Category?.Name ?? ""]</td>
+                        <td>@r.TechnicianProfile?.DisplayName</td>
+                        <td><partial name="_StatusBadge" model="r.Status" /></td>
+                        <td>@(r.Payment != null ? Html.Raw($"<span class=\"tk-badge tk-badge-paid\">{L[r.Payment.Method.ToString()].Value}</span>") : Html.Raw("<span class=\"tk-muted\">—</span>"))</td>
+                        <td class="font-mono">@(r.FinalPrice.HasValue ? L["EGP"].Value + " " + r.FinalPrice.Value.ToString("0.##") : "—")</td>
+                        <td class="tk-muted small">@DateText.Date(r.CreatedAt)</td>
+                        <td><a asp-controller="Admin" asp-action="RequestDetails" asp-route-id="@r.Id" class="btn-icon" title="@L["Details"]"><i data-lucide="eye"></i></a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p class="tk-muted text-center py-4 mb-0">@L["No requests found"]</p>
+}

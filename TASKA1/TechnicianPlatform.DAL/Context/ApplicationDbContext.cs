@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +25,9 @@ namespace TechnicianPlatform.DAL.Context
         public DbSet<Payment> Payments => Set<Payment>();
         public DbSet<Complaint> Complaints => Set<Complaint>();
         public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
+        public DbSet<Notification> Notifications => Set<Notification>();
+        public DbSet<RequestPhoto> RequestPhotos => Set<RequestPhoto>();
+        public DbSet<AdminActionLog> AdminActionLogs => Set<AdminActionLog>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

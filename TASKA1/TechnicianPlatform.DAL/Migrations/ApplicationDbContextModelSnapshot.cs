@@ -50,6 +50,29 @@ namespace TechnicianPlatform.DAL.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("Roles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ConcurrencyStamp = "role-customer",
+                            Name = "Customer",
+                            NormalizedName = "CUSTOMER"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ConcurrencyStamp = "role-technician",
+                            Name = "Technician",
+                            NormalizedName = "TECHNICIAN"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ConcurrencyStamp = "role-admin",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -155,6 +178,49 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.ToTable("UserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("TechnicianPlatform.DAL.Entities.AdminActionLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<int?>("AdminId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AdminName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int>("TargetId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TargetName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
+
+                    b.ToTable("AdminActionLogs", (string)null);
+                });
+
             modelBuilder.Entity("TechnicianPlatform.DAL.Entities.ChatMessage", b =>
                 {
                     b.Property<int>("Id")
@@ -247,7 +313,49 @@ namespace TechnicianPlatform.DAL.Migrations
 
                     b.HasIndex("SubmittedByUserId");
 
-                    b.ToTable("Complaints", (string)null);
+                    b.ToTable("Complaints", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Complaints_ClosedRequiresResponse", "[Status] <> 'Closed' OR ([AdminResponse] IS NOT NULL AND [ActionTaken] IS NOT NULL)");
+                        });
+                });
+
+            modelBuilder.Entity("TechnicianPlatform.DAL.Entities.Notification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsRead")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("MessageKey")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int?>("ServiceRequestId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "IsRead");
+
+                    b.ToTable("Notifications", (string)null);
                 });
 
             modelBuilder.Entity("TechnicianPlatform.DAL.Entities.Payment", b =>
@@ -275,10 +383,18 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Property<int>("ServiceRequestId")
                         .HasColumnType("int");
 
+                    b.Property<string>("StripeSessionId")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ServiceRequestId")
                         .IsUnique();
+
+                    b.HasIndex("StripeSessionId")
+                        .IsUnique()
+                        .HasFilter("[StripeSessionId] IS NOT NULL");
 
                     b.ToTable("Payments", null, t =>
                         {
@@ -380,6 +496,32 @@ namespace TechnicianPlatform.DAL.Migrations
                         });
                 });
 
+            modelBuilder.Entity("TechnicianPlatform.DAL.Entities.RequestPhoto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("ServiceRequestId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceRequestId");
+
+                    b.ToTable("RequestPhotos", (string)null);
+                });
+
             modelBuilder.Entity("TechnicianPlatform.DAL.Entities.Review", b =>
                 {
                     b.Property<int>("Id")
@@ -434,18 +576,60 @@ namespace TechnicianPlatform.DAL.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("ServiceCategories");
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("ServiceCategories", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Name = "Electricity"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Name = "Plumbing"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Name = "Air Conditioning"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Name = "Gas"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Name = "Carpentry"
+                        });
                 });
 
             modelBuilder.Entity("TechnicianPlatform.DAL.Entities.ServiceRequest", b =>
@@ -474,6 +658,9 @@ namespace TechnicianPlatform.DAL.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
+                    b.Property<decimal?>("EstimatedPrice")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<decimal?>("FinalPrice")
                         .HasColumnType("decimal(18,2)");
 
@@ -482,6 +669,15 @@ namespace TechnicianPlatform.DAL.Migrations
 
                     b.Property<double>("Longitude")
                         .HasColumnType("float");
+
+                    b.Property<DateTime?>("PreferredAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("ProposedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("ScheduledAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -493,6 +689,9 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Property<int>("TechnicianProfileId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("TechnicianRespondedAt")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CancelledByUserId");
@@ -503,11 +702,19 @@ namespace TechnicianPlatform.DAL.Migrations
 
                     b.ToTable("ServiceRequests", null, t =>
                         {
+                            t.HasCheckConstraint("CK_ServiceRequests_CancelledBy", "[Status] <> 'Cancelled' OR [CancelledByUserId] IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_ServiceRequests_CompletedPrice", "[Status] <> 'Completed' OR [FinalPrice] IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_ServiceRequests_EstimatedPrice", "[EstimatedPrice] IS NULL OR [EstimatedPrice] >= 0");
+
                             t.HasCheckConstraint("CK_ServiceRequests_FinalPrice", "[FinalPrice] IS NULL OR [FinalPrice] >= 0");
 
                             t.HasCheckConstraint("CK_ServiceRequests_Latitude", "[Latitude] >= -90 AND [Latitude] <= 90");
 
                             t.HasCheckConstraint("CK_ServiceRequests_Longitude", "[Longitude] >= -180 AND [Longitude] <= 180");
+
+                            t.HasCheckConstraint("CK_ServiceRequests_Scheduled", "[Status] <> 'Scheduled' OR ([ScheduledAt] IS NOT NULL AND [EstimatedPrice] IS NOT NULL)");
                         });
                 });
 
@@ -588,6 +795,9 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Property<double?>("Longitude")
                         .HasColumnType("float");
 
+                    b.Property<int>("NoShowCount")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("ReviewedAt")
                         .HasColumnType("datetime2");
 
@@ -613,6 +823,8 @@ namespace TechnicianPlatform.DAL.Migrations
                             t.HasCheckConstraint("CK_TechnicianProfiles_Latitude", "[Latitude] IS NULL OR ([Latitude] >= -90 AND [Latitude] <= 90)");
 
                             t.HasCheckConstraint("CK_TechnicianProfiles_Longitude", "[Longitude] IS NULL OR ([Longitude] >= -180 AND [Longitude] <= 180)");
+
+                            t.HasCheckConstraint("CK_TechnicianProfiles_NoShowCount", "[NoShowCount] >= 0");
                         });
                 });
 
@@ -666,7 +878,11 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
@@ -675,10 +891,16 @@ namespace TechnicianPlatform.DAL.Migrations
 
                     b.Property<string>("FullName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
@@ -698,10 +920,15 @@ namespace TechnicianPlatform.DAL.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhoneNumber")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
+
+                    b.Property<DateTime?>("RestoreRequestedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
@@ -716,14 +943,22 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedEmail")
-                        .HasDatabaseName("EmailIndex");
+                        .IsUnique()
+                        .HasDatabaseName("EmailIndex")
+                        .HasFilter("[NormalizedEmail] IS NOT NULL");
 
                     b.HasIndex("NormalizedUserName")
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
-                    b.ToTable("AspNetUsers", (string)null);
+                    b.HasIndex("PhoneNumber")
+                        .IsUnique();
+
+                    b.ToTable("Users", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Users_PhoneNumber_Digits", "[PhoneNumber] NOT LIKE '%[^0-9]%'");
+                        });
                 });
 
             modelBuilder.Entity("TechnicianPlatform.DAL.Entities.WorkingHour", b =>
@@ -759,7 +994,10 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.HasIndex("TechnicianProfileId", "DayOfWeek")
                         .IsUnique();
 
-                    b.ToTable("WorkingHours", (string)null);
+                    b.ToTable("WorkingHours", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_WorkingHours_Times", "[IsDayOff] = 1 OR ([StartTime] IS NOT NULL AND [EndTime] IS NOT NULL AND [EndTime] > [StartTime])");
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -811,6 +1049,16 @@ namespace TechnicianPlatform.DAL.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("TechnicianPlatform.DAL.Entities.AdminActionLog", b =>
+                {
+                    b.HasOne("TechnicianPlatform.DAL.Entities.User", "Admin")
+                        .WithMany()
+                        .HasForeignKey("AdminId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Admin");
                 });
 
             modelBuilder.Entity("TechnicianPlatform.DAL.Entities.ChatMessage", b =>
@@ -865,6 +1113,17 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Navigation("SubmittedByUser");
                 });
 
+            modelBuilder.Entity("TechnicianPlatform.DAL.Entities.Notification", b =>
+                {
+                    b.HasOne("TechnicianPlatform.DAL.Entities.User", "User")
+                        .WithMany("Notifications")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("TechnicianPlatform.DAL.Entities.Payment", b =>
                 {
                     b.HasOne("TechnicianPlatform.DAL.Entities.ServiceRequest", "ServiceRequest")
@@ -904,6 +1163,17 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Navigation("Category");
 
                     b.Navigation("TechnicianProfile");
+                });
+
+            modelBuilder.Entity("TechnicianPlatform.DAL.Entities.RequestPhoto", b =>
+                {
+                    b.HasOne("TechnicianPlatform.DAL.Entities.ServiceRequest", "ServiceRequest")
+                        .WithMany("Photos")
+                        .HasForeignKey("ServiceRequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ServiceRequest");
                 });
 
             modelBuilder.Entity("TechnicianPlatform.DAL.Entities.Review", b =>
@@ -1026,6 +1296,8 @@ namespace TechnicianPlatform.DAL.Migrations
 
                     b.Navigation("Payment");
 
+                    b.Navigation("Photos");
+
                     b.Navigation("Review");
                 });
 
@@ -1053,6 +1325,8 @@ namespace TechnicianPlatform.DAL.Migrations
                     b.Navigation("GivenReviews");
 
                     b.Navigation("HandledComplaints");
+
+                    b.Navigation("Notifications");
 
                     b.Navigation("ReceivedMessages");
 

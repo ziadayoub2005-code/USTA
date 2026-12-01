@@ -1,0 +1,68 @@
+﻿@model CategoryFormViewModel
+@{
+    // A-11 / screen 11 (MVP fields only: name, description, active).
+    ViewData["Title"] = L["Categories"].Value;
+    var categories = ViewBag.Categories as List<TechnicianPlatform.DAL.Entities.ServiceCategory> ?? new();
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["Categories"]</h1>
+        <p class="tk-page-sub">@L["Service types that customers search by."]</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="row g-3">
+            @foreach (var c in categories)
+            {
+                <div class="col-md-6">
+                    <div class="tk-card h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <strong class="d-block">@L[c.Name]</strong>
+                                <span class="tk-muted small">@c.TechnicianProfiles.Count @L["technician(s)"]</span>
+                            </div>
+                            <a asp-action="Categories" asp-route-editId="@c.Id" class="btn-icon" title="@L["Edit"]"><i data-lucide="pencil"></i></a>
+                        </div>
+                        @if (!string.IsNullOrEmpty(c.Description)) { <p class="small mt-2 mb-2">@c.Description</p> }
+                        <span class="tk-badge tk-badge-@(c.IsActive ? "completed" : "cancelled")">@L[c.IsActive ? "Active" : "Inactive"]</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="tk-card" style="position:sticky;top:20px">
+            <h2 class="tk-section-title"><i data-lucide="@(Model.Id.HasValue ? "pencil" : "plus")"></i> @L[Model.Id.HasValue ? "Edit Category" : "New Category"]</h2>
+            <form asp-action="SaveCategory" asp-route-id="@Model.Id" method="post" novalidate>
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+                <div class="form-check form-switch mb-4">
+                    <input class="form-check-input" asp-for="IsActive" />
+                    <label class="form-check-label" asp-for="IsActive"></label>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn-tk flex-grow-1">@L["Save"]</button>
+                    @if (Model.Id.HasValue) { <a asp-action="Categories" class="btn-tk-outline">@L["Cancel"]</a> }
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

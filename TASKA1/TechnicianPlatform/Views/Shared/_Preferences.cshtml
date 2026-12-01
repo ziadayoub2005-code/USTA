@@ -1,0 +1,22 @@
+﻿@* Notifications bell (signed-in users), language (Arabic / English) and theme (Light / Dark) buttons. *@
+@{
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <a asp-controller="Notifications" asp-action="Index" class="btn-icon position-relative" title="@L["Notifications"]" aria-label="@L["Notifications"]">
+        <i data-lucide="bell"></i>
+        <span data-notification-count class="tk-badge tk-badge-rejected position-absolute d-none" style="top:-6px;inset-inline-end:-6px;padding:1px 6px;font-size:.65rem"></span>
+    </a>
+}
+<form asp-controller="Home" asp-action="SetLanguage" method="post" class="d-inline">
+    <input type="hidden" name="culture" value="@(isArabic ? "en" : "ar")" />
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    <button type="submit" class="btn-icon" title="@L["Language"]" aria-label="@L["Language"]">
+        <span class="fw-bold small">@(isArabic ? "EN" : "ع")</span>
+    </button>
+</form>
+<button type="button" class="btn-icon" data-theme-toggle title="@L["Change theme"]" aria-label="@L["Change theme"]">
+    <i data-lucide="moon"></i>
+</button>
