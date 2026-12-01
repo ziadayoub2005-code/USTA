@@ -1,0 +1,52 @@
+﻿@model List<TechnicianPlatform.DAL.Entities.Complaint>
+@{
+    // BR-15 / BR-16: the user's own complaints with the Admin's response and action.
+    ViewData["Title"] = L["My Complaints"].Value;
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["My Complaints"]</h1>
+        <p class="tk-page-sub">@L["Tell us about any problem. An Admin will respond."]</p>
+    </div>
+    <button type="button" class="btn-tk" data-bs-toggle="modal" data-bs-target="#supportModal"><i data-lucide="plus"></i> @L["New Complaint"]</button>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row g-3">
+        @foreach (var c in Model)
+        {
+            var open = c.Status == ComplaintStatus.Open;
+            <div class="col-lg-6">
+                <div class="tk-card h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <strong>@c.Subject</strong>
+                        <span class="tk-badge tk-badge-@(open ? "open" : "closed")">@L[c.Status.ToString()]</span>
+                    </div>
+                    <p class="small mb-2">@c.Details</p>
+                    <div class="tk-muted small mb-2">
+                        @DateText.Date(c.CreatedAt)
+                        @if (c.ServiceRequestId.HasValue) { <span> · @L["Request"] <span class="font-mono">#@c.ServiceRequestId</span></span> }
+                    </div>
+                    @if (!open)
+                    {
+                        <div class="p-3 rounded-4" style="background:var(--surface-alt)">
+                            <strong class="small d-block">@L["Admin Response"]</strong>
+                            <p class="small mb-2">@c.AdminResponse</p>
+                            <strong class="small d-block">@L["Action Taken"]</strong>
+                            <p class="small mb-0">@c.ActionTaken</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="tk-card text-center py-5">
+        <i data-lucide="message-square-warning" class="tk-icon-lg tk-muted"></i>
+        <h3 class="h6 fw-bold mt-2">@L["No complaints yet."]</h3>
+    </div>
+}

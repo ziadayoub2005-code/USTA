@@ -1,0 +1,66 @@
+﻿@model TechnicianPlatform.BLL.DTOs.PagedResult<TechnicianPlatform.DAL.Entities.ProfileEditRequest>
+@{
+    // BR-08: basic-data edits of approved profiles wait here; approval copies the new values to the profile.
+    ViewData["Title"] = L["Edit Requests"].Value;
+    var pager = new PagerViewModel { Action = "EditRequests", Page = Model.Page, TotalPages = Model.TotalPages };
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["Edit Requests"]</h1>
+        <p class="tk-page-sub">@L["Changes to approved profiles waiting for review."]</p>
+    </div>
+</div>
+
+@if (Model.Items.Any())
+{
+    <div class="row g-3">
+        @foreach (var e in Model.Items)
+        {
+            var p = e.TechnicianProfile;
+            <div class="col-xl-6">
+                <div class="tk-card h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <strong>@p.DisplayName</strong>
+                        <span class="tk-badge tk-badge-@(e.Status == EditRequestStatus.Pending ? "pending" : e.Status == EditRequestStatus.Approved ? "completed" : "rejected")">@L[e.Status.ToString()]</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-sm mb-2">
+                            <thead><tr><th></th><th>@L["Current"]</th><th>@L["Proposed"]</th></tr></thead>
+                            <tbody>
+                                <tr><td>@L["Display Name"]</td><td>@p.DisplayName</td><td class="fw-bold">@e.DisplayName</td></tr>
+                                <tr><td>@L["Category"]</td><td>@L[p.Category?.Name ?? ""]</td><td class="fw-bold">@L[e.Category?.Name ?? ""]</td></tr>
+                                <tr><td>@L["Work Area"]</td><td>@p.WorkArea</td><td class="fw-bold">@e.WorkArea</td></tr>
+                                <tr><td>@L["Contact Phone"]</td><td class="font-mono">@p.ContactPhone</td><td class="font-mono fw-bold">@e.ContactPhone</td></tr>
+                                <tr><td>@L["Bio"]</td><td class="small">@p.Bio</td><td class="small fw-bold">@e.Bio</td></tr>
+                                <tr><td>@L["Location"]</td><td class="font-mono small">@p.Latitude?.ToString("0.0000", CultureInfo.InvariantCulture), @p.Longitude?.ToString("0.0000", CultureInfo.InvariantCulture)</td><td class="font-mono small fw-bold">@e.Latitude?.ToString("0.0000", CultureInfo.InvariantCulture), @e.Longitude?.ToString("0.0000", CultureInfo.InvariantCulture)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    @if (e.Status == EditRequestStatus.Pending)
+                    {
+                        <div class="d-flex gap-2">
+                            <form asp-action="ApproveEditRequest" method="post" class="flex-grow-1">
+                                <input type="hidden" name="id" value="@e.Id" /><input type="hidden" name="page" value="@Model.Page" />
+                                <button type="submit" class="btn-tk-success w-100"><i data-lucide="check"></i> @L["Approve"]</button>
+                            </form>
+                            <form asp-action="RejectEditRequest" method="post" class="flex-grow-1">
+                                <input type="hidden" name="id" value="@e.Id" /><input type="hidden" name="page" value="@Model.Page" />
+                                <button type="submit" class="btn-tk-danger w-100"><i data-lucide="x"></i> @L["Reject"]</button>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="tk-muted small">@L["Reviewed"]: @DateText.Date(e.ReviewedAt)</span>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <partial name="_Pager" model="pager" />
+}
+else
+{
+    <div class="tk-card text-center py-5 tk-muted">@L["No edit requests."]</div>
+}

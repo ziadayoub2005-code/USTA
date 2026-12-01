@@ -1,0 +1,74 @@
+﻿@model TechnicianJobsListViewModel
+@{
+    // Technician's requests: Pending, Scheduled, InProgress, then finished; newest first in each group; 10 per page.
+    ViewData["Title"] = L["Incoming Jobs"].Value;
+    var statuses = new RequestStatus?[] { null, RequestStatus.Pending, RequestStatus.Scheduled, RequestStatus.InProgress, RequestStatus.Completed, RequestStatus.Rejected, RequestStatus.Cancelled, RequestStatus.Expired, RequestStatus.NoShow };
+
+    var pagerRoute = new Dictionary<string, string>();
+    if (Model.Status.HasValue) pagerRoute["Status"] = Model.Status.Value.ToString();
+    var pager = new PagerViewModel { Action = "TechnicianJobs", Page = Model.Page, TotalPages = Model.TotalPages, RouteValues = pagerRoute };
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["Incoming Jobs"]</h1>
+        <p class="tk-page-sub">@Model.TotalCount @L["job(s)"]</p>
+    </div>
+</div>
+
+<!-- Changing the filter always starts again from page 1 -->
+<div class="tk-chips">
+    @foreach (var s in statuses)
+    {
+        <a class="tk-chip @(Model.Status == s ? "active" : "")" asp-action="TechnicianJobs" asp-route-Status="@s" asp-route-Page="1">@L[s?.ToString() ?? "All"]</a>
+    }
+</div>
+
+@if (Model.Jobs.Any())
+{
+    <div class="row g-3">
+        @foreach (var job in Model.Jobs)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="tk-card h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <partial name="_StatusBadge" model="job.Status" />
+                        <span class="tk-muted small font-mono">#@job.Id · @DateText.ShortDateTime(job.CreatedAt)</span>
+                    </div>
+                    <div class="fw-bold"><i data-lucide="user"></i> @job.FullName</div>
+                    <p class="tk-muted small my-2 flex-grow-1">@job.Description</p>
+
+                    <div class="d-flex gap-2 flex-wrap">
+                        @if (job.Status == RequestStatus.Pending)
+                        {
+                            <!-- Answer in the chat and propose the appointment on the request page (within 30 minutes) -->
+                            <a asp-action="Details" asp-route-id="@job.Id" class="btn-tk-success flex-grow-1 text-center text-decoration-none"><i data-lucide="calendar-clock"></i> @L["Answer and propose a time"]</a>
+                            <form asp-action="Reject" asp-route-id="@job.Id" method="post" class="flex-grow-1">
+                                <button type="submit" class="btn-tk-danger w-100"><i data-lucide="x"></i> @L["Reject"]</button>
+                            </form>
+                        }
+                        else if (job.Status == RequestStatus.Scheduled)
+                        {
+                            <form asp-action="Start" asp-route-id="@job.Id" method="post" class="flex-grow-1">
+                                <button type="submit" class="btn-tk w-100"><i data-lucide="play"></i> @L["I arrived, start work"]</button>
+                            </form>
+                        }
+                        else if (job.Status == RequestStatus.InProgress)
+                        {
+                            <a asp-action="Complete" asp-route-id="@job.Id" class="btn-tk-success flex-grow-1 text-center text-decoration-none"><i data-lucide="check-circle-2"></i> @L["Complete Job"]</a>
+                        }
+                        <a asp-action="Details" asp-route-id="@job.Id" class="btn-tk-outline">@L["Details"]</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <partial name="_Pager" model="pager" />
+}
+else
+{
+    <div class="tk-card text-center py-5">
+        <i data-lucide="briefcase" class="tk-icon-lg tk-muted"></i>
+        <h3 class="h6 fw-bold mt-2">@L["No jobs found"]</h3>
+    </div>
+}

@@ -1,0 +1,22 @@
+@{
+    // Layout for the pages before sign-in: login, registration, email verification.
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+<!DOCTYPE html>
+<html lang="@(isArabic ? "ar" : "en")" dir="@(isArabic ? "rtl" : "ltr")">
+<head>
+    <partial name="_Head" />
+</head>
+<body>
+    <div class="tk-auth">
+        <div class="tk-auth-tools"><partial name="_Preferences" /></div>
+        <div class="w-100 d-flex flex-column align-items-center">
+            <div class="w-100" style="max-width: 560px;"><partial name="_Alerts" /></div>
+            @RenderBody()
+        </div>
+    </div>
+
+    <partial name="_Scripts" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

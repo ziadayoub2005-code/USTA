@@ -1,0 +1,39 @@
+@model CompleteJobViewModel
+@{
+    // FR-29: the technician records the final price when completing; it becomes the payment amount.
+    ViewData["Title"] = L["Complete Job"].Value;
+}
+
+<div class="tk-topbar">
+    <div class="d-flex align-items-center gap-2">
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn-icon"><i data-lucide="arrow-left" class="tk-flip-rtl"></i></a>
+        <h1 class="tk-page-title">@L["Complete Job"]</h1>
+    </div>
+</div>
+
+<div class="tk-card" style="max-width:640px">
+    <div class="p-3 rounded-4 mb-4" style="background:var(--surface-alt)">
+        <strong class="d-block small">@L["Customer"]: @Model.FullName</strong>
+        <span class="small">@Model.Description</span>
+    </div>
+
+    <form asp-action="Complete" asp-route-id="@Model.Id" method="post" novalidate>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="FullName" />
+        <input type="hidden" asp-for="Description" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <div class="mb-4">
+            <label asp-for="FinalPrice" class="form-label"></label>
+            <input asp-for="FinalPrice" type="number" step="0.01" min="0" class="form-control font-mono fs-5" />
+            <span asp-validation-for="FinalPrice" class="text-danger small"></span>
+            <p class="tk-muted small mt-2 mb-0">@L["This is the amount the customer will pay."]</p>
+        </div>
+
+        <button type="submit" class="btn-tk-success w-100 py-3"><i data-lucide="check-circle-2"></i> @L["Confirm & Complete"]</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,27 @@
+@model string[]
+@{
+    ViewData["Title"] = L["Recovery Codes"].Value;
+    Layout = "_AuthLayout";
+}
+
+@* Shown only once, right after the codes are created. *@
+<div class="tk-auth-card">
+    <div class="text-center mb-3">
+        <span class="btn-icon mb-3" style="width:64px;height:64px;color:var(--warning)"><i data-lucide="shield-alert" class="tk-icon-lg"></i></span>
+        <h1 class="tk-auth-title">@L["Recovery Codes"]</h1>
+        <p class="tk-muted small mb-0">@L["Save these codes in a safe place. If you lose your phone, each code lets you sign in once. They will not be shown again."]</p>
+    </div>
+
+    <div class="row g-2 mb-3" dir="ltr">
+        @foreach (var code in Model)
+        {
+            <div class="col-6 text-center"><code class="fs-6">@code</code></div>
+        }
+    </div>
+
+    <button type="button" class="btn-tk-outline w-100" onclick="window.print()">
+        <i data-lucide="printer"></i> <span class="ms-1">@L["Print"]</span>
+    </button>
+
+    <a asp-controller="Home" asp-action="Index" class="btn-tk w-100 mt-3 text-center">@L["I saved my codes, continue"]</a>
+</div>

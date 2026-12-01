@@ -1,0 +1,139 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using TechnicianPlatform.DAL.Entities
+@inject SignInManager<User> SignInManager
+@inject UserManager<User> UserManager
+@{
+    // App layout for customers and technicians: sidebar on desktop, bottom bar on mobile (ق18).
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var isTechnician = User.IsInRole(UserRole.Technician.ToString());
+    var isCustomer = User.IsInRole(UserRole.Customer.ToString());
+    var signedIn = SignInManager.IsSignedIn(User);
+    var appUser = signedIn ? await UserManager.GetUserAsync(User) : null;
+    var initial = string.IsNullOrEmpty(appUser?.FullName) ? "T" : appUser!.FullName.Substring(0, 1).ToUpper();
+
+    string Active(string c, params string[] actions) =>
+        controller == c && (actions.Length == 0 || actions.Contains(action)) ? "active" : "";
+    var requestsAction = isTechnician ? "TechnicianJobs" : "CustomerRequests";
+}
+<!DOCTYPE html>
+<html lang="@(isArabic ? "ar" : "en")" dir="@(isArabic ? "rtl" : "ltr")">
+<head>
+    <partial name="_Head" />
+</head>
+<body>
+    <div class="tk-shell">
+        <!-- Desktop sidebar -->
+        <aside class="tk-sidebar">
+            <a class="tk-brand tk-logo tk-logo-sm" asp-controller="Home" asp-action="Index" aria-label="Taska">
+                <partial name="_Logo" model="@("auto")" />
+            </a>
+
+            @if (signedIn)
+            {
+                <div class="tk-user-chip">
+                    <span class="tk-avatar">@initial</span>
+                    <div class="small">
+                        <div class="fw-bold">@appUser?.FullName</div>
+                        <div class="tk-muted">@L[isTechnician ? "Technician" : "Customer"]</div>
+                    </div>
+                </div>
+
+                <a class="tk-nav-link @Active("Home")" asp-controller="Home" asp-action="Index"><i data-lucide="home"></i> @L["Home"]</a>
+                <a class="tk-nav-link @Active("ServiceRequest", requestsAction, "Details")" asp-controller="ServiceRequest" asp-action="@requestsAction">
+                    <i data-lucide="clipboard-list"></i> @L[isTechnician ? "Incoming Jobs" : "My Requests"]
+                </a>
+                <a class="tk-nav-link @Active("Profile")" asp-controller="Profile" asp-action="Index"><i data-lucide="user"></i> @L["Profile"]</a>
+                @if (isTechnician)
+                {
+                    <a class="tk-nav-link @Active("TechnicianStatus")" asp-controller="TechnicianStatus" asp-action="Index"><i data-lucide="shield-check"></i> @L["Account Status"]</a>
+                }
+                <a class="tk-nav-link @Active("Complaint")" asp-controller="Complaint" asp-action="Index"><i data-lucide="message-square-warning"></i> @L["My Complaints"]</a>
+                <a class="tk-nav-link @Active("TwoFactor")" asp-controller="TwoFactor" asp-action="Index"><i data-lucide="lock-keyhole"></i> @L["Two-Factor Authentication"]</a>
+                <a class="tk-nav-link" asp-controller="Account" asp-action="DeleteAccount"><i data-lucide="trash-2"></i> @L["Delete Account"]</a>
+
+                <div class="mt-auto">
+                    <div class="d-flex gap-2 mb-2 px-2"><partial name="_Preferences" /></div>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="tk-nav-link tk-nav-danger"><i data-lucide="log-out"></i> @L["Sign Out"]</button>
+                    </form>
+                </div>
+            }
+        </aside>
+
+        <main class="tk-main">
+            <!-- Mobile header -->
+            <div class="d-flex d-lg-none justify-content-between align-items-center mb-3">
+                <a class="tk-brand tk-logo tk-logo-sm" asp-controller="Home" asp-action="Index" aria-label="Taska">
+                    <partial name="_Logo" model="@("auto")" />
+                </a>
+                <div class="d-flex gap-2">
+                    <partial name="_Preferences" />
+                    @if (signedIn)
+                    {
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="btn-icon" title="@L["Sign Out"]"><i data-lucide="log-out"></i></button>
+                        </form>
+                    }
+                </div>
+            </div>
+
+            <partial name="_Alerts" />
+            @RenderBody()
+        </main>
+    </div>
+
+    @if (signedIn)
+    {
+        <!-- Mobile bottom bar -->
+        <nav class="tk-bottom-nav">
+            <a class="@Active("Home")" asp-controller="Home" asp-action="Index"><i data-lucide="home"></i>@L["Home"]</a>
+            <a class="@Active("ServiceRequest")" asp-controller="ServiceRequest" asp-action="@requestsAction"><i data-lucide="clipboard-list"></i>@L[isTechnician ? "Jobs" : "Requests"]</a>
+            <a class="@Active("Profile")" asp-controller="Profile" asp-action="Index"><i data-lucide="user"></i>@L["Profile"]</a>
+        </nav>
+    }
+
+    @if (isCustomer || isTechnician)
+    {
+        <!-- Floating support button: opens the complaint form (BR-15) -->
+        <button type="button" class="tk-fab" data-bs-toggle="modal" data-bs-target="#supportModal" title="@L["Support"]" aria-label="@L["Support"]">
+            <i data-lucide="message-circle" class="tk-icon-lg"></i>
+        </button>
+
+        <div class="modal fade" id="supportModal" tabindex="-1" aria-labelledby="supportModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form class="modal-content" asp-controller="Complaint" asp-action="Create" method="post">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="supportModalTitle">@L["Support"]</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Close"]"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="tk-muted small">@L["Tell us about the problem. An Admin will respond."]</p>
+                        <input type="hidden" name="ReturnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                        <div class="mb-3">
+                            <label class="form-label" for="complaintSubject">@L["Subject"]</label>
+                            <input class="form-control" id="complaintSubject" name="Subject" maxlength="200" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="complaintDetails">@L["Details"]</label>
+                            <textarea class="form-control" id="complaintDetails" name="Details" rows="4" maxlength="2000" required></textarea>
+                        </div>
+                        <div>
+                            <label class="form-label" for="complaintRequest">@L["Request number (optional)"]</label>
+                            <input class="form-control" id="complaintRequest" name="ServiceRequestId" type="number" min="1" value="@ViewData["ComplaintRequestId"]" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-tk-outline" data-bs-dismiss="modal">@L["Cancel"]</button>
+                        <button type="submit" class="btn-tk"><i data-lucide="send" class="tk-flip-rtl"></i> @L["Send"]</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+
+    <partial name="_Scripts" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

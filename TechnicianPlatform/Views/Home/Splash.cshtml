@@ -1,0 +1,38 @@
+@{
+    // Screen 17: welcome page, first page before sign-in (ق19).
+    ViewData["Title"] = L["Welcome"].Value;
+    Layout = null;
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+<!DOCTYPE html>
+<html lang="@(isArabic ? "ar" : "en")" dir="@(isArabic ? "rtl" : "ltr")">
+<head>
+    <partial name="_Head" />
+</head>
+<body>
+    <div class="tk-splash">
+        <div class="d-flex justify-content-end gap-2 p-3"><partial name="_Preferences" /></div>
+
+        <div class="tk-splash-hero">
+            <div class="tk-logo tk-logo-lg"><partial name="_Logo" model="@("white")" /></div>
+            <div class="tk-splash-tag">@L["Home services on demand"]</div>
+        </div>
+
+        <div class="tk-splash-panel">
+            <h2>@L["Book a Technician In Minutes."]</h2>
+            <p class="tk-muted">@L["Find approved technicians near you, send a request and follow it until it is done."]</p>
+            <a asp-controller="Account" asp-action="Login" class="btn-tk w-100 mt-2">@L["Get Started"] <i data-lucide="arrow-right" class="tk-flip-rtl"></i></a>
+            <p class="text-center small mt-3 mb-1">
+                <span class="tk-muted">@L["Don't have an account?"]</span>
+                <a asp-controller="Account" asp-action="RegisterCustomer" class="fw-bold">@L["Register"]</a>
+            </p>
+            <p class="text-center small mb-0">
+                <span class="tk-muted">@L["Are you a technician?"]</span>
+                <a asp-controller="Account" asp-action="RegisterTechnician" class="fw-bold">@L["Join as Technician"]</a>
+            </p>
+        </div>
+    </div>
+
+    <partial name="_Scripts" />
+</body>
+</html>

@@ -1,0 +1,15 @@
+@model string
+@*
+    TASKA logo (taken from the UI screenshots PDF). Model = "auto" (default): navy in light mode, white in dark mode.
+    Model = "white": always white, for dark backgrounds (splash, dark card).
+    Size comes from the parent class (.tk-logo-sm / .tk-logo-md / .tk-logo-lg).
+*@
+@if (Model == "white")
+{
+    <img src="~/images/taska-logo-white.png" alt="Taska" class="tk-logo-img" />
+}
+else
+{
+    <img src="~/images/taska-logo-navy.png" alt="Taska" class="tk-logo-img tk-logo-navy" />
+    <img src="~/images/taska-logo-white.png" alt="Taska" class="tk-logo-img tk-logo-white" />
+}

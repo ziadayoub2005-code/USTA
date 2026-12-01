@@ -1,0 +1,116 @@
+﻿@model TechnicianPublicProfileViewModel
+@{
+    // FR-20: public profile seen by signed-in users. The technician's phone is not shown here.
+    ViewData["Title"] = Model.DisplayName;
+}
+
+<div class="tk-hero">
+    <span class="tk-avatar tk-avatar-lg">@(string.IsNullOrEmpty(Model.DisplayName) ? "T" : Model.DisplayName.Substring(0, 1).ToUpper())</span>
+    <h2>@Model.DisplayName</h2>
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <span class="tk-badge" style="background:rgba(255,255,255,.2);color:#fff">@L[Model.Name]</span>
+        <span class="tk-badge tk-badge-completed"><i data-lucide="badge-check"></i> @L["Approved"]</span>
+    </div>
+    <div class="small mt-2" style="opacity:.85"><i data-lucide="map-pin"></i> @Model.WorkArea</div>
+    <div class="tk-hero-stats">
+        <div class="tk-hero-stat"><strong>@(Model.AverageRating > 0 ? Model.AverageRating.ToString("0.0") : "—")</strong><span>@L["Rating"] (@Model.TotalReviews)</span></div>
+        <div class="tk-hero-stat"><strong>@Model.Services.Count</strong><span>@L["Services"]</span></div>
+        <div class="tk-hero-stat"><strong>@Model.CancellationsCount</strong><span>@L["Cancellations"]</span></div>
+        <div class="tk-hero-stat"><strong>@Model.NoShowCount</strong><span>@L["Missed appointments"]</span></div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        @if (!string.IsNullOrEmpty(Model.Bio))
+        {
+            <div class="tk-card mb-4">
+                <h2 class="tk-section-title"><i data-lucide="file-text"></i> @L["About"]</h2>
+                <p class="mb-0">@Model.Bio</p>
+            </div>
+        }
+
+        <div class="tk-card mb-4">
+            <h2 class="tk-section-title"><i data-lucide="tag"></i> @L["Services & Prices"]</h2>
+            @if (Model.Services.Any())
+            {
+                foreach (var s in Model.Services)
+                {
+                    <div class="tk-list-item"><span>@s.Name</span><strong class="font-mono">@L["EGP"] @s.Price.ToString("0.##")</strong></div>
+                }
+            }
+            else
+            {
+                <p class="tk-muted small mb-0">@L["No services listed. The final price is set after inspection."]</p>
+            }
+        </div>
+
+        @if (Model.PortfolioPhotoUrls.Any())
+        {
+            <div class="tk-card mb-4">
+                <h2 class="tk-section-title"><i data-lucide="images"></i> @L["Work Photos"]</h2>
+                <div class="row g-2">
+                    @foreach (var url in Model.PortfolioPhotoUrls)
+                    {
+                        <div class="col-4 col-md-3"><div class="ratio ratio-1x1 rounded-3 overflow-hidden"><img src="@url" alt="@L["Work photo"]" style="object-fit:cover" /></div></div>
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="tk-card">
+            <h2 class="tk-section-title"><i data-lucide="message-square-heart"></i> @L["Customer Reviews"] (@Model.TotalReviews)</h2>
+            @if (Model.Reviews.Any())
+            {
+                foreach (var review in Model.Reviews)
+                {
+                    <div class="tk-list-item d-block">
+                        <div class="d-flex justify-content-between">
+                            <strong>@review.FullName</strong>
+                            <span class="tk-stars">@(new string('★', review.Stars))<span class="tk-muted">@(new string('★', 5 - review.Stars))</span></span>
+                        </div>
+                        @if (!string.IsNullOrEmpty(review.Comment)) { <p class="small mb-1 mt-1">@review.Comment</p> }
+                        <span class="tk-muted small">@DateText.Date(review.CreatedAt)</span>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="tk-muted small mb-0">@L["No reviews yet."]</p>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="tk-card text-center" style="position:sticky;top:20px">
+            <h2 class="h5 fw-bold">@L["Need this service?"]</h2>
+            <p class="tk-muted small">@L["Send a request with your location. You will agree on the appointment with the technician in the chat."]</p>
+            @if (User.IsInRole(UserRole.Customer.ToString()))
+            {
+                @if (Model.CanReceiveRequests)
+                {
+                    <a asp-controller="ServiceRequest" asp-action="Create" asp-route-technicianId="@Model.Id" class="btn-tk w-100"><i data-lucide="send" class="tk-flip-rtl"></i> @L["Request Service"]</a>
+                }
+                else
+                {
+                    <button type="button" class="btn-tk w-100" disabled><i data-lucide="send" class="tk-flip-rtl"></i> @L["Request Service"]</button>
+                    <p class="small mt-2 mb-0" style="color:var(--danger)">@L[Model.UnavailableReason ?? string.Empty]</p>
+                }
+            }
+
+            @if (Model.WorkingHours.Any())
+            {
+                <div class="text-start mt-4">
+                    <h3 class="h6 fw-bold"><i data-lucide="clock"></i> @L["Working Hours"]</h3>
+                    @foreach (var wh in Model.WorkingHours)
+                    {
+                        <div class="tk-list-item small py-2">
+                            <span>@L[wh.DayOfWeek.ToString()]</span>
+                            <span class="font-mono">@(wh.IsDayOff ? L["Day Off"].Value : $"{wh.StartTime:HH\\:mm} - {wh.EndTime:HH\\:mm}")</span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

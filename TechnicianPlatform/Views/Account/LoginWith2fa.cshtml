@@ -1,0 +1,42 @@
+@model LoginWith2faViewModel
+@{
+    ViewData["Title"] = L["Two-Factor Authentication"].Value;
+    Layout = "_AuthLayout";
+}
+
+@* Second sign-in step: the 6-digit code from the authenticator app. *@
+<div class="tk-auth-card">
+    <div class="text-center mb-4">
+        <span class="btn-icon mb-3" style="width:64px;height:64px"><i data-lucide="smartphone" class="tk-icon-lg"></i></span>
+        <h1 class="tk-auth-title">@L["Two-Factor Authentication"]</h1>
+        <p class="tk-muted small mb-0">@L["Open your authenticator app and enter the 6-digit code for Taska."]</p>
+    </div>
+
+    <form asp-action="LoginWith2fa" method="post" novalidate>
+        <input type="hidden" asp-for="RememberMe" />
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <div class="tk-input">
+            <i data-lucide="key-round"></i>
+            <input asp-for="TwoFactorCode" class="form-control" placeholder="@L["Verification Code"]" autocomplete="one-time-code" inputmode="numeric" maxlength="7" autofocus />
+            <span asp-validation-for="TwoFactorCode" class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-4">
+            <input class="form-check-input" asp-for="RememberMachine" />
+            <label class="form-check-label small" asp-for="RememberMachine">@L["Remember this device for 30 days"]</label>
+        </div>
+
+        <button type="submit" class="btn-tk w-100">@L["Verify"]</button>
+
+        <p class="text-center small mt-4 mb-0">
+            <span class="tk-muted">@L["No access to your phone?"]</span>
+            <a asp-action="LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl" class="fw-bold">@L["Use a recovery code"]</a>
+        </p>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

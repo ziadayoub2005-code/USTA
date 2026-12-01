@@ -1,0 +1,64 @@
+﻿@model TechnicianStatusViewModel
+@{
+    // BR-03, BR-07, BR-09: review status, national ID checklist, re-apply after the 7-day waiting period.
+    ViewData["Title"] = L["Account Status"].Value;
+}
+
+<div class="tk-card text-center mx-auto py-5 px-4" style="max-width:720px">
+    @if (Model.ApprovalStatus == ApprovalStatus.Approved)
+    {
+        <span class="btn-icon mb-3" style="width:72px;height:72px;color:var(--success)"><i data-lucide="badge-check" class="tk-icon-lg"></i></span>
+        <h1 class="h3 fw-bold">@L["Your account is approved"]</h1>
+        <p class="tk-muted">@L["Customers can find you and send you requests."]</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <a asp-controller="ServiceRequest" asp-action="TechnicianJobs" class="btn-tk"><i data-lucide="briefcase"></i> @L["Incoming Jobs"]</a>
+            <a asp-controller="Profile" asp-action="TechnicianProfile" class="btn-tk-outline"><i data-lucide="user"></i> @L["Profile"]</a>
+        </div>
+    }
+    else if (Model.ApprovalStatus == ApprovalStatus.Pending)
+    {
+        <span class="btn-icon mb-3" style="width:72px;height:72px;color:var(--warning)"><i data-lucide="hourglass" class="tk-icon-lg"></i></span>
+        <h1 class="h3 fw-bold">@L["Application under review"]</h1>
+        <p class="tk-muted">@L["An Admin is reviewing your profile. Customers cannot see you until it is approved."]</p>
+        <div class="text-start p-3 rounded-4 mb-4" style="background:var(--surface-alt)">
+            @if (Model.HasNationalIdUploaded)
+            {
+                <div class="d-flex gap-2 align-items-center" style="color:var(--success)"><i data-lucide="check-circle-2"></i> @L["National ID uploaded"]</div>
+            }
+            else
+            {
+                <div class="d-flex gap-2 align-items-center" style="color:var(--danger)"><i data-lucide="x-circle"></i> @L["A national ID document is required before approval."]</div>
+            }
+        </div>
+        <a asp-controller="Profile" asp-action="TechnicianProfile" class="btn-tk"><i data-lucide="upload"></i> @L["Upload Documents"]</a>
+    }
+    else if (Model.ApprovalStatus == ApprovalStatus.Rejected)
+    {
+        <span class="btn-icon mb-3" style="width:72px;height:72px;color:var(--danger)"><i data-lucide="shield-x" class="tk-icon-lg"></i></span>
+        <h1 class="h3 fw-bold">@L["Application rejected"]</h1>
+        @if (Model.ReviewedAt.HasValue)
+        {
+            <p class="tk-muted small">@L["Decision date"]: @DateText.Date(Model.ReviewedAt)</p>
+        }
+        @if (Model.CanReApply)
+        {
+            <p>@L["The waiting period has passed. You can apply again."]</p>
+            <form asp-action="ReApply" method="post">
+                <button type="submit" class="btn-tk"><i data-lucide="rotate-ccw"></i> @L["Re-apply for Review"]</button>
+            </form>
+        }
+        else
+        {
+            <div class="tk-alert tk-alert-warning justify-content-center">
+                <i data-lucide="clock"></i>
+                <span>@L["You can re-apply after the waiting period. Days left:"] <strong>@Model.RemainingWaitingDays</strong></span>
+            </div>
+        }
+    }
+    else
+    {
+        <span class="btn-icon mb-3" style="width:72px;height:72px"><i data-lucide="ban" class="tk-icon-lg"></i></span>
+        <h1 class="h3 fw-bold">@L["Account suspended"]</h1>
+        <p class="tk-muted">@L["An Admin has suspended your account. Please contact support."]</p>
+    }
+</div>

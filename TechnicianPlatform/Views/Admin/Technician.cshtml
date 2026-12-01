@@ -1,0 +1,105 @@
+﻿@model TechnicianPlatform.DAL.Entities.TechnicianProfile
+@{
+    // Technician review: compare the documents with the profile data (BR-07), then approve / reject / suspend / reactivate.
+    ViewData["Title"] = Model.DisplayName;
+    var hasNationalId = Model.Documents.Any(d => d.DocumentType == DocumentType.NationalId);
+}
+
+<div class="tk-topbar">
+    <div class="d-flex align-items-center gap-2">
+        <a asp-action="Technicians" class="btn-icon"><i data-lucide="arrow-left" class="tk-flip-rtl"></i></a>
+        <h1 class="tk-page-title">@Model.DisplayName</h1>
+    </div>
+    <span class="tk-badge tk-badge-@Model.ApprovalStatus.ToString().ToLowerInvariant()">@L[Model.ApprovalStatus.ToString()]</span>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="tk-card mb-4">
+            <h2 class="tk-section-title"><i data-lucide="id-card"></i> @L["Profile Data"]</h2>
+            <div class="tk-list-item"><span class="tk-muted">@L["Full Name"]</span><strong>@Model.User?.FullName</strong></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Display Name"]</span><strong>@Model.DisplayName</strong></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Email Address"]</span><span>@Model.User?.Email</span></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Contact Phone"]</span><span class="font-mono">@Model.ContactPhone</span></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Category"]</span><span>@L[Model.Category?.Name ?? ""]</span></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Work Area"]</span><span>@Model.WorkArea</span></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Location"]</span><span class="font-mono small">@(Model.Latitude.HasValue ? $"{Model.Latitude.Value.ToString("0.00000", CultureInfo.InvariantCulture)}, {Model.Longitude?.ToString("0.00000", CultureInfo.InvariantCulture)}" : "—")</span></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Registered"]</span><span>@DateText.Date(Model.CreatedAt)</span></div>
+            <div class="tk-list-item"><span class="tk-muted">@L["Last decision"]</span><span>@(DateText.Date(Model.ReviewedAt) ?? "—")</span></div>
+            @if (!string.IsNullOrEmpty(Model.Bio))
+            {
+                <div class="pt-2"><span class="tk-muted small d-block">@L["Bio"]</span>@Model.Bio</div>
+            }
+        </div>
+
+        <div class="tk-card">
+            <h2 class="tk-section-title"><i data-lucide="tag"></i> @L["Services & Prices"]</h2>
+            @if (Model.Services.Any())
+            {
+                foreach (var s in Model.Services)
+                {
+                    <div class="tk-list-item"><span>@s.Name</span><strong class="font-mono">@L["EGP"] @s.Price.ToString("0.##")</strong></div>
+                }
+            }
+            else
+            {
+                <p class="tk-muted small mb-0">@L["No services added yet."]</p>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="tk-card mb-4">
+            <h2 class="tk-section-title"><i data-lucide="file-lock-2"></i> @L["Verification Documents"]</h2>
+            @if (Model.Documents.Any())
+            {
+                foreach (var doc in Model.Documents)
+                {
+                    <div class="tk-list-item">
+                        <div><strong class="d-block">@L[doc.DocumentType.ToString()]</strong><span class="tk-muted small">@DateText.Date(doc.CreatedAt)</span></div>
+                        <a asp-controller="Profile" asp-action="Document" asp-route-id="@doc.Id" target="_blank" class="btn-icon" title="@L["Open"]"><i data-lucide="external-link"></i></a>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="tk-muted small mb-0">@L["No documents uploaded yet."]</p>
+            }
+        </div>
+
+        <div class="tk-card">
+            <h2 class="tk-section-title"><i data-lucide="gavel"></i> @L["Decision"]</h2>
+            @if (Model.ApprovalStatus == ApprovalStatus.Pending)
+            {
+                @if (!hasNationalId)
+                {
+                    <div class="tk-alert tk-alert-warning small"><i data-lucide="alert-triangle"></i><span>@L["A national ID document is required before approval."]</span></div>
+                }
+                <div class="d-flex gap-2">
+                    <form asp-action="ApproveTechnician" asp-route-id="@Model.Id" method="post" class="flex-grow-1">
+                        <button type="submit" class="btn-tk-success w-100" disabled="@(!hasNationalId)"><i data-lucide="check"></i> @L["Approve"]</button>
+                    </form>
+                    <form asp-action="RejectTechnician" asp-route-id="@Model.Id" method="post" class="flex-grow-1">
+                        <button type="submit" class="btn-tk-danger w-100"><i data-lucide="x"></i> @L["Reject"]</button>
+                    </form>
+                </div>
+            }
+            else if (Model.ApprovalStatus == ApprovalStatus.Approved)
+            {
+                <form asp-action="SuspendTechnician" asp-route-id="@Model.Id" method="post">
+                    <button type="submit" class="btn-tk-danger w-100"><i data-lucide="ban"></i> @L["Suspend"]</button>
+                </form>
+            }
+            else if (Model.ApprovalStatus == ApprovalStatus.Suspended)
+            {
+                <form asp-action="ReactivateTechnician" asp-route-id="@Model.Id" method="post">
+                    <button type="submit" class="btn-tk-success w-100"><i data-lucide="rotate-ccw"></i> @L["Reactivate"]</button>
+                </form>
+            }
+            else
+            {
+                <p class="tk-muted small mb-0">@L["Rejected. The technician can re-apply after the waiting period."]</p>
+            }
+        </div>
+    </div>
+</div>

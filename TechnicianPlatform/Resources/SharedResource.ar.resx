@@ -1,0 +1,1917 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="{0} cannot exceed {1} characters." xml:space="preserve">
+    <value>{0} لا يمكن أن يزيد عن {1} حرف.</value>
+  </data>
+  <data name="{0} does not match {1}." xml:space="preserve">
+    <value>{0} غير مطابق لـ {1}.</value>
+  </data>
+  <data name="{0} is not valid." xml:space="preserve">
+    <value>{0} غير صالح.</value>
+  </data>
+  <data name="{0} is required." xml:space="preserve">
+    <value>{0} مطلوب.</value>
+  </data>
+  <data name="{0} must be between {1} and {2}." xml:space="preserve">
+    <value>{0} يجب أن يكون بين {1} و{2}.</value>
+  </data>
+  <data name="A category with this name already exists." xml:space="preserve">
+    <value>يوجد قسم بنفس الاسم بالفعل.</value>
+  </data>
+  <data name="A national ID document is required before approval." xml:space="preserve">
+    <value>يجب رفع البطاقة الشخصية قبل الموافقة.</value>
+  </data>
+  <data name="A new verification code was sent to your email." xml:space="preserve">
+    <value>تم إرسال كود تحقق جديد إلى بريدك الإلكتروني.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>نبذة</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>قبول</value>
+  </data>
+  <data name="Accepted" xml:space="preserve">
+    <value>مقبول</value>
+  </data>
+  <data name="Access Restricted" xml:space="preserve">
+    <value>الوصول مرفوض</value>
+  </data>
+  <data name="Account activated." xml:space="preserve">
+    <value>تم تفعيل الحساب.</value>
+  </data>
+  <data name="Account created! We sent a verification code to your email." xml:space="preserve">
+    <value>تم إنشاء الحساب! أرسلنا كود التحقق إلى بريدك الإلكتروني.</value>
+  </data>
+  <data name="Account deactivated." xml:space="preserve">
+    <value>تم إيقاف الحساب.</value>
+  </data>
+  <data name="Account Information" xml:space="preserve">
+    <value>بيانات الحساب</value>
+  </data>
+  <data name="Account is not verified. Please verify your email via OTP." xml:space="preserve">
+    <value>الحساب غير مُفعّل. من فضلك أكّد بريدك الإلكتروني بكود التحقق.</value>
+  </data>
+  <data name="Account is temporarily locked. Try again later." xml:space="preserve">
+    <value>الحساب مقفول مؤقتًا. حاول مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="Account Phone Number" xml:space="preserve">
+    <value>رقم هاتف الحساب</value>
+  </data>
+  <data name="Account Status" xml:space="preserve">
+    <value>حالة الحساب</value>
+  </data>
+  <data name="Account suspended" xml:space="preserve">
+    <value>الحساب موقوف</value>
+  </data>
+  <data name="Action Taken" xml:space="preserve">
+    <value>الإجراء المتخذ</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>تفعيل</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="Active job" xml:space="preserve">
+    <value>الطلب الجاري</value>
+  </data>
+  <data name="Active Requests" xml:space="preserve">
+    <value>طلبات جارية</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="Add Photo" xml:space="preserve">
+    <value>إضافة صورة</value>
+  </data>
+  <data name="Add Service" xml:space="preserve">
+    <value>إضافة خدمة</value>
+  </data>
+  <data name="ADMIN PANEL" xml:space="preserve">
+    <value>لوحة الإدارة</value>
+  </data>
+  <data name="Admin Response" xml:space="preserve">
+    <value>رد الإدارة</value>
+  </data>
+  <data name="Administrator" xml:space="preserve">
+    <value>مدير النظام</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Allow location access to see the nearest technicians." xml:space="preserve">
+    <value>اسمح بالوصول لموقعك لعرض أقرب الفنيين.</value>
+  </data>
+  <data name="Allow location access to send the request." xml:space="preserve">
+    <value>اسمح بالوصول لموقعك لإرسال الطلب.</value>
+  </data>
+  <data name="Already have an account?" xml:space="preserve">
+    <value>لديك حساب بالفعل؟</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>المبلغ</value>
+  </data>
+  <data name="An Admin has suspended your account. Please contact support." xml:space="preserve">
+    <value>تم إيقاف حسابك من الإدارة. من فضلك تواصل مع الدعم.</value>
+  </data>
+  <data name="An Admin is reviewing your profile. Customers cannot see you until it is approved." xml:space="preserve">
+    <value>الإدارة تراجع ملفك. لن يراك العملاء حتى تتم الموافقة.</value>
+  </data>
+  <data name="Application rejected" xml:space="preserve">
+    <value>تم رفض الطلب</value>
+  </data>
+  <data name="Application under review" xml:space="preserve">
+    <value>الطلب قيد المراجعة</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>موافقة</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>معتمد</value>
+  </data>
+  <data name="Are you a technician?" xml:space="preserve">
+    <value>هل أنت فني؟</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Back to Home" xml:space="preserve">
+    <value>العودة للرئيسية</value>
+  </data>
+  <data name="Back to Sign In" xml:space="preserve">
+    <value>العودة لتسجيل الدخول</value>
+  </data>
+  <data name="Basic Information" xml:space="preserve">
+    <value>البيانات الأساسية</value>
+  </data>
+  <data name="Bio" xml:space="preserve">
+    <value>نبذة شخصية</value>
+  </data>
+  <data name="Book a Technician In Minutes." xml:space="preserve">
+    <value>احجز فنيًا في دقائق.</value>
+  </data>
+  <data name="Call" xml:space="preserve">
+    <value>اتصال</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Cancel Request" xml:space="preserve">
+    <value>إلغاء الطلب</value>
+  </data>
+  <data name="Cancellation Reason" xml:space="preserve">
+    <value>سبب الإلغاء</value>
+  </data>
+  <data name="Cancellations" xml:space="preserve">
+    <value>الإلغاءات</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>ملغي</value>
+  </data>
+  <data name="Cancelled by" xml:space="preserve">
+    <value>ألغاه</value>
+  </data>
+  <data name="Card Number" xml:space="preserve">
+    <value>رقم البطاقة</value>
+  </data>
+  <data name="Cardholder Name" xml:space="preserve">
+    <value>اسم حامل البطاقة</value>
+  </data>
+  <data name="Cash" xml:space="preserve">
+    <value>نقدًا</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>الأقسام</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>القسم</value>
+  </data>
+  <data name="Category not found." xml:space="preserve">
+    <value>القسم غير موجود.</value>
+  </data>
+  <data name="Category saved." xml:space="preserve">
+    <value>تم حفظ القسم.</value>
+  </data>
+  <data name="Certificate" xml:space="preserve">
+    <value>شهادة</value>
+  </data>
+  <data name="Change theme" xml:space="preserve">
+    <value>تغيير المظهر</value>
+  </data>
+  <data name="Changes to approved profiles waiting for review." xml:space="preserve">
+    <value>تعديلات الملفات المعتمدة في انتظار المراجعة.</value>
+  </data>
+  <data name="Chat" xml:space="preserve">
+    <value>المحادثة</value>
+  </data>
+  <data name="Chat is available after the technician accepts the request." xml:space="preserve">
+    <value>المحادثة متاحة بعد قبول الفني للطلب.</value>
+  </data>
+  <data name="Chat is closed for this request." xml:space="preserve">
+    <value>المحادثة مغلقة لهذا الطلب.</value>
+  </data>
+  <data name="Chat opens after the technician accepts the request." xml:space="preserve">
+    <value>تُفتح المحادثة بعد قبول الفني للطلب.</value>
+  </data>
+  <data name="Choose a service category" xml:space="preserve">
+    <value>اختر قسم الخدمة</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>مغلقة</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>تعليق</value>
+  </data>
+  <data name="Complaint" xml:space="preserve">
+    <value>شكوى</value>
+  </data>
+  <data name="Complaint answered and closed." xml:space="preserve">
+    <value>تم الرد على الشكوى وإغلاقها.</value>
+  </data>
+  <data name="Complaint is already closed." xml:space="preserve">
+    <value>الشكوى مغلقة بالفعل.</value>
+  </data>
+  <data name="Complaint not found." xml:space="preserve">
+    <value>الشكوى غير موجودة.</value>
+  </data>
+  <data name="complaint(s)" xml:space="preserve">
+    <value>شكوى</value>
+  </data>
+  <data name="Complaints" xml:space="preserve">
+    <value>الشكاوى</value>
+  </data>
+  <data name="Complete Job" xml:space="preserve">
+    <value>إنهاء العمل</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>مكتمل</value>
+  </data>
+  <data name="Confirm &amp; Complete" xml:space="preserve">
+    <value>تأكيد وإنهاء</value>
+  </data>
+  <data name="Confirm Cancellation" xml:space="preserve">
+    <value>تأكيد الإلغاء</value>
+  </data>
+  <data name="Confirm Password" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Confirm Payment" xml:space="preserve">
+    <value>تأكيد الدفع</value>
+  </data>
+  <data name="Contact Phone" xml:space="preserve">
+    <value>رقم التواصل</value>
+  </data>
+  <data name="Could not send the verification email. Please try again later." xml:space="preserve">
+    <value>تعذر إرسال بريد التحقق. حاول مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>الحالي</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>عميل</value>
+  </data>
+  <data name="Customer account not found." xml:space="preserve">
+    <value>حساب العميل غير موجود.</value>
+  </data>
+  <data name="Customer Reviews" xml:space="preserve">
+    <value>تقييمات العملاء</value>
+  </data>
+  <data name="customer(s)" xml:space="preserve">
+    <value>عميل</value>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>العملاء</value>
+  </data>
+  <data name="Customers can find you and send you requests." xml:space="preserve">
+    <value>يمكن للعملاء العثور عليك وإرسال طلبات لك.</value>
+  </data>
+  <data name="CVV" xml:space="preserve">
+    <value>CVV</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Day Off" xml:space="preserve">
+    <value>إجازة</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Decision" xml:space="preserve">
+    <value>القرار</value>
+  </data>
+  <data name="Decision date" xml:space="preserve">
+    <value>تاريخ القرار</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Delete this service?" xml:space="preserve">
+    <value>حذف هذه الخدمة؟</value>
+  </data>
+  <data name="Describe the problem in your own words" xml:space="preserve">
+    <value>اشرح المشكلة بأسلوبك</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="Display Name" xml:space="preserve">
+    <value>الاسم المعروض</value>
+  </data>
+  <data name="Document File" xml:space="preserve">
+    <value>ملف المستند</value>
+  </data>
+  <data name="Document Type" xml:space="preserve">
+    <value>نوع المستند</value>
+  </data>
+  <data name="Don't have an account?" xml:space="preserve">
+    <value>ليس لديك حساب؟</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Edit Basic Data" xml:space="preserve">
+    <value>تعديل البيانات الأساسية</value>
+  </data>
+  <data name="Edit Category" xml:space="preserve">
+    <value>تعديل القسم</value>
+  </data>
+  <data name="Edit Profile" xml:space="preserve">
+    <value>تعديل الملف الشخصي</value>
+  </data>
+  <data name="Edit request approved." xml:space="preserve">
+    <value>تمت الموافقة على طلب التعديل.</value>
+  </data>
+  <data name="Edit request not found." xml:space="preserve">
+    <value>طلب التعديل غير موجود.</value>
+  </data>
+  <data name="Edit request rejected." xml:space="preserve">
+    <value>تم رفض طلب التعديل.</value>
+  </data>
+  <data name="Edit Requests" xml:space="preserve">
+    <value>طلبات التعديل</value>
+  </data>
+  <data name="EGP" xml:space="preserve">
+    <value>ج.م</value>
+  </data>
+  <data name="Email Address" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Email is already registered." xml:space="preserve">
+    <value>البريد الإلكتروني مسجل بالفعل.</value>
+  </data>
+  <data name="Email or Phone Number" xml:space="preserve">
+    <value>البريد الإلكتروني أو رقم الهاتف</value>
+  </data>
+  <data name="Email verified successfully! You can now sign in." xml:space="preserve">
+    <value>تم تأكيد البريد الإلكتروني! يمكنك تسجيل الدخول الآن.</value>
+  </data>
+  <data name="End Time" xml:space="preserve">
+    <value>وقت النهاية</value>
+  </data>
+  <data name="Enter your details to request home maintenance" xml:space="preserve">
+    <value>أدخل بياناتك لطلب صيانة منزلية</value>
+  </data>
+  <data name="Expiry Date (MM/YY)" xml:space="preserve">
+    <value>تاريخ الانتهاء (شهر/سنة)</value>
+  </data>
+  <data name="Final Price" xml:space="preserve">
+    <value>السعر النهائي</value>
+  </data>
+  <data name="Final Price (EGP)" xml:space="preserve">
+    <value>السعر النهائي (ج.م)</value>
+  </data>
+  <data name="Final price cannot be negative." xml:space="preserve">
+    <value>السعر النهائي لا يمكن أن يكون سالبًا.</value>
+  </data>
+  <data name="Finance" xml:space="preserve">
+    <value>المالية</value>
+  </data>
+  <data name="Find a Technician" xml:space="preserve">
+    <value>ابحث عن فني</value>
+  </data>
+  <data name="Find approved technicians near you, send a request and follow it until it is done." xml:space="preserve">
+    <value>اعثر على فنيين معتمدين بالقرب منك، أرسل طلبك وتابعه حتى ينتهي.</value>
+  </data>
+  <data name="Find maintenance near you" xml:space="preserve">
+    <value>اعثر على الصيانة بالقرب منك</value>
+  </data>
+  <data name="Friday" xml:space="preserve">
+    <value>الجمعة</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="Full Name" xml:space="preserve">
+    <value>الاسم بالكامل</value>
+  </data>
+  <data name="Get Started" xml:space="preserve">
+    <value>ابدأ الآن</value>
+  </data>
+  <data name="Handled by" xml:space="preserve">
+    <value>تمت المعالجة بواسطة</value>
+  </data>
+  <data name="Here is what is happening on the platform." xml:space="preserve">
+    <value>هذا ما يحدث على المنصة.</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Home maintenance at your fingertips" xml:space="preserve">
+    <value>الصيانة المنزلية في متناول يدك</value>
+  </data>
+  <data name="Home Services" xml:space="preserve">
+    <value>خدمات المنزل</value>
+  </data>
+  <data name="Home services on demand" xml:space="preserve">
+    <value>خدمات المنزل عند الطلب</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>غير نشط</value>
+  </data>
+  <data name="Incoming Jobs" xml:space="preserve">
+    <value>الطلبات الواردة</value>
+  </data>
+  <data name="InProgress" xml:space="preserve">
+    <value>جاري العمل</value>
+  </data>
+  <data name="Invalid login credentials." xml:space="preserve">
+    <value>بيانات الدخول غير صحيحة.</value>
+  </data>
+  <data name="Invalid or expired OTP code." xml:space="preserve">
+    <value>كود التحقق غير صحيح أو منتهي.</value>
+  </data>
+  <data name="Invalid service category." xml:space="preserve">
+    <value>قسم الخدمة غير صالح.</value>
+  </data>
+  <data name="Job completed! Final price recorded." xml:space="preserve">
+    <value>تم إنهاء العمل وتسجيل السعر النهائي!</value>
+  </data>
+  <data name="job(s)" xml:space="preserve">
+    <value>طلب</value>
+  </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="Join as Technician" xml:space="preserve">
+    <value>انضم كفني</value>
+  </data>
+  <data name="Join Taska" xml:space="preserve">
+    <value>انضم إلى Taska</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>تاريخ الانضمام</value>
+  </data>
+  <data name="JPG, PNG or WEBP, up to 5 MB." xml:space="preserve">
+    <value>JPG أو PNG أو WEBP، حتى 5 ميجا.</value>
+  </data>
+  <data name="km" xml:space="preserve">
+    <value>كم</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Last decision" xml:space="preserve">
+    <value>آخر قرار</value>
+  </data>
+  <data name="Latest requests" xml:space="preserve">
+    <value>أحدث الطلبات</value>
+  </data>
+  <data name="Latitude" xml:space="preserve">
+    <value>خط العرض</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="Longitude" xml:space="preserve">
+    <value>خط الطول</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>إدارة</value>
+  </data>
+  <data name="Management" xml:space="preserve">
+    <value>الإدارة</value>
+  </data>
+  <data name="Member since" xml:space="preserve">
+    <value>عضو منذ</value>
+  </data>
+  <data name="Message is required." xml:space="preserve">
+    <value>الرسالة مطلوبة.</value>
+  </data>
+  <data name="Monday" xml:space="preserve">
+    <value>الاثنين</value>
+  </data>
+  <data name="My Complaints" xml:space="preserve">
+    <value>شكاواي</value>
+  </data>
+  <data name="My Requests" xml:space="preserve">
+    <value>طلباتي</value>
+  </data>
+  <data name="My Services" xml:space="preserve">
+    <value>خدماتي</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Name is required." xml:space="preserve">
+    <value>الاسم مطلوب.</value>
+  </data>
+  <data name="National ID uploaded" xml:space="preserve">
+    <value>تم رفع البطاقة الشخصية</value>
+  </data>
+  <data name="NationalId" xml:space="preserve">
+    <value>البطاقة الشخصية</value>
+  </data>
+  <data name="nearest first" xml:space="preserve">
+    <value>الأقرب أولًا</value>
+  </data>
+  <data name="Need this service?" xml:space="preserve">
+    <value>تحتاج هذه الخدمة؟</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="New Category" xml:space="preserve">
+    <value>قسم جديد</value>
+  </data>
+  <data name="New Complaint" xml:space="preserve">
+    <value>شكوى جديدة</value>
+  </data>
+  <data name="New technician accounts start as Pending. Upload your national ID from your profile for Admin review." xml:space="preserve">
+    <value>حسابات الفنيين الجديدة تبدأ قيد المراجعة. ارفع بطاقتك الشخصية من ملفك لتراجعها الإدارة.</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="No complaints yet." xml:space="preserve">
+    <value>لا توجد شكاوى بعد.</value>
+  </data>
+  <data name="No customers found" xml:space="preserve">
+    <value>لا يوجد عملاء</value>
+  </data>
+  <data name="No documents uploaded yet." xml:space="preserve">
+    <value>لم يتم رفع مستندات بعد.</value>
+  </data>
+  <data name="No edit requests." xml:space="preserve">
+    <value>لا توجد طلبات تعديل.</value>
+  </data>
+  <data name="No jobs found" xml:space="preserve">
+    <value>لا توجد طلبات</value>
+  </data>
+  <data name="No messages yet." xml:space="preserve">
+    <value>لا توجد رسائل بعد.</value>
+  </data>
+  <data name="No payments yet." xml:space="preserve">
+    <value>لا توجد مدفوعات بعد.</value>
+  </data>
+  <data name="No rating yet." xml:space="preserve">
+    <value>لا يوجد تقييم بعد.</value>
+  </data>
+  <data name="No requests found" xml:space="preserve">
+    <value>لا توجد طلبات</value>
+  </data>
+  <data name="No requests yet." xml:space="preserve">
+    <value>لا توجد طلبات بعد.</value>
+  </data>
+  <data name="No reviews yet." xml:space="preserve">
+    <value>لا توجد تقييمات بعد.</value>
+  </data>
+  <data name="No services added yet." xml:space="preserve">
+    <value>لم تتم إضافة خدمات بعد.</value>
+  </data>
+  <data name="No services listed. The final price is set after inspection." xml:space="preserve">
+    <value>لا توجد خدمات مسجلة. يتحدد السعر النهائي بعد المعاينة.</value>
+  </data>
+  <data name="No technicians found" xml:space="preserve">
+    <value>لا يوجد فنيون</value>
+  </data>
+  <data name="No working hours yet." xml:space="preserve">
+    <value>لم يتم تحديد مواعيد عمل بعد.</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>بطاقة</value>
+  </data>
+  <data name="Only a pending edit request can be reviewed." xml:space="preserve">
+    <value>يمكن مراجعة طلبات التعديل المعلقة فقط.</value>
+  </data>
+  <data name="Only a pending technician can be approved." xml:space="preserve">
+    <value>يمكن الموافقة على الفني قيد المراجعة فقط.</value>
+  </data>
+  <data name="Only a pending technician can be rejected." xml:space="preserve">
+    <value>يمكن رفض الفني قيد المراجعة فقط.</value>
+  </data>
+  <data name="Only a suspended technician can be reactivated." xml:space="preserve">
+    <value>يمكن إعادة تفعيل الفني الموقوف فقط.</value>
+  </data>
+  <data name="Only an approved technician can be suspended." xml:space="preserve">
+    <value>يمكن إيقاف الفني المعتمد فقط.</value>
+  </data>
+  <data name="Only rejected profiles can re-apply." xml:space="preserve">
+    <value>يمكن إعادة التقديم للملفات المرفوضة فقط.</value>
+  </data>
+  <data name="Only the customer can process payment for this request." xml:space="preserve">
+    <value>العميل فقط يمكنه دفع هذا الطلب.</value>
+  </data>
+  <data name="Only the customer of this request can submit a rating." xml:space="preserve">
+    <value>عميل هذا الطلب فقط يمكنه التقييم.</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>مفتوحة</value>
+  </data>
+  <data name="Open job" xml:space="preserve">
+    <value>فتح الطلب</value>
+  </data>
+  <data name="optional" xml:space="preserve">
+    <value>اختياري</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>الصفحات</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>تاريخ الدفع</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Password must be at least 8 characters and include uppercase, lowercase, a number and a symbol." xml:space="preserve">
+    <value>كلمة المرور يجب ألا تقل عن 8 خانات وتحتوي على حرف كبير وحرف صغير ورقم ورمز.</value>
+  </data>
+  <data name="Pay Now" xml:space="preserve">
+    <value>ادفع الآن</value>
+  </data>
+  <data name="Payable to" xml:space="preserve">
+    <value>مستحق لـ</value>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>الدفع</value>
+  </data>
+  <data name="Payment can only be recorded for completed requests." xml:space="preserve">
+    <value>يمكن تسجيل الدفع للطلبات المكتملة فقط.</value>
+  </data>
+  <data name="Payment has already been recorded for this request." xml:space="preserve">
+    <value>تم تسجيل الدفع لهذا الطلب بالفعل.</value>
+  </data>
+  <data name="Payment is not applicable for this request." xml:space="preserve">
+    <value>الدفع غير متاح لهذا الطلب.</value>
+  </data>
+  <data name="Payment Method" xml:space="preserve">
+    <value>طريقة الدفع</value>
+  </data>
+  <data name="payment(s)" xml:space="preserve">
+    <value>عملية دفع</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>المدفوعات</value>
+  </data>
+  <data name="PDF, JPG or PNG, up to 5 MB." xml:space="preserve">
+    <value>PDF أو JPG أو PNG، حتى 5 ميجا.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="Phone Number" xml:space="preserve">
+    <value>رقم الهاتف</value>
+  </data>
+  <data name="Phone number is already associated with another account." xml:space="preserve">
+    <value>رقم الهاتف مرتبط بحساب آخر.</value>
+  </data>
+  <data name="Phone number is already registered." xml:space="preserve">
+    <value>رقم الهاتف مسجل بالفعل.</value>
+  </data>
+  <data name="Photo not found." xml:space="preserve">
+    <value>الصورة غير موجودة.</value>
+  </data>
+  <data name="Photo removed." xml:space="preserve">
+    <value>تم حذف الصورة.</value>
+  </data>
+  <data name="Please upload a JPG, PNG or WEBP image up to 5 MB." xml:space="preserve">
+    <value>من فضلك ارفع صورة JPG أو PNG أو WEBP حتى 5 ميجا.</value>
+  </data>
+  <data name="Please upload a PDF, JPG or PNG file up to 5 MB." xml:space="preserve">
+    <value>من فضلك ارفع ملف PDF أو JPG أو PNG حتى 5 ميجا.</value>
+  </data>
+  <data name="Portfolio Photo" xml:space="preserve">
+    <value>صورة من الأعمال</value>
+  </data>
+  <data name="Portfolio photo uploaded successfully!" xml:space="preserve">
+    <value>تم رفع الصورة بنجاح!</value>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>التفضيلات</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="Price (EGP)" xml:space="preserve">
+    <value>السعر (ج.م)</value>
+  </data>
+  <data name="Price must be greater than zero." xml:space="preserve">
+    <value>السعر يجب أن يكون أكبر من صفر.</value>
+  </data>
+  <data name="Price pending" xml:space="preserve">
+    <value>السعر لم يتحدد</value>
+  </data>
+  <data name="Problem Description" xml:space="preserve">
+    <value>وصف المشكلة</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>الملف الشخصي</value>
+  </data>
+  <data name="Profile Data" xml:space="preserve">
+    <value>بيانات الملف</value>
+  </data>
+  <data name="Profile details updated successfully!" xml:space="preserve">
+    <value>تم تحديث بيانات الملف بنجاح!</value>
+  </data>
+  <data name="Profile not found." xml:space="preserve">
+    <value>الملف غير موجود.</value>
+  </data>
+  <data name="Profile updated successfully!" xml:space="preserve">
+    <value>تم تحديث الملف بنجاح!</value>
+  </data>
+  <data name="Proposed" xml:space="preserve">
+    <value>المقترح</value>
+  </data>
+  <data name="Public View" xml:space="preserve">
+    <value>العرض العام</value>
+  </data>
+  <data name="Rate Now" xml:space="preserve">
+    <value>قيّم الآن</value>
+  </data>
+  <data name="Rate Service" xml:space="preserve">
+    <value>تقييم الخدمة</value>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>التقييم</value>
+  </data>
+  <data name="Rating is not applicable for this request." xml:space="preserve">
+    <value>التقييم غير متاح لهذا الطلب.</value>
+  </data>
+  <data name="Rating is only allowed after the service request is completed." xml:space="preserve">
+    <value>التقييم متاح فقط بعد اكتمال الطلب.</value>
+  </data>
+  <data name="Rating stars must be between 1 and 5." xml:space="preserve">
+    <value>التقييم يجب أن يكون من 1 إلى 5 نجوم.</value>
+  </data>
+  <data name="Ratings" xml:space="preserve">
+    <value>التقييمات</value>
+  </data>
+  <data name="Reactivate" xml:space="preserve">
+    <value>إعادة تفعيل</value>
+  </data>
+  <data name="Re-apply for Review" xml:space="preserve">
+    <value>إعادة التقديم للمراجعة</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>السبب</value>
+  </data>
+  <data name="Recent Requests" xml:space="preserve">
+    <value>أحدث الطلبات</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>تسجيل</value>
+  </data>
+  <data name="Register as an independent service provider" xml:space="preserve">
+    <value>سجّل كمقدم خدمة مستقل</value>
+  </data>
+  <data name="Register as Technician" xml:space="preserve">
+    <value>التسجيل كفني</value>
+  </data>
+  <data name="Registered" xml:space="preserve">
+    <value>تاريخ التسجيل</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>رفض</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>مرفوض</value>
+  </data>
+  <data name="Rejected. The technician can re-apply after the waiting period." xml:space="preserve">
+    <value>مرفوض. يمكن للفني إعادة التقديم بعد فترة الانتظار.</value>
+  </data>
+  <data name="Remember me" xml:space="preserve">
+    <value>تذكرني</value>
+  </data>
+  <data name="Request" xml:space="preserve">
+    <value>طلب</value>
+  </data>
+  <data name="Request accepted successfully!" xml:space="preserve">
+    <value>تم قبول الطلب بنجاح!</value>
+  </data>
+  <data name="Request cancelled successfully." xml:space="preserve">
+    <value>تم إلغاء الطلب بنجاح.</value>
+  </data>
+  <data name="Request cannot be completed at this stage." xml:space="preserve">
+    <value>لا يمكن إنهاء الطلب في هذه المرحلة.</value>
+  </data>
+  <data name="Request not found." xml:space="preserve">
+    <value>الطلب غير موجود.</value>
+  </data>
+  <data name="Request number (optional)" xml:space="preserve">
+    <value>رقم الطلب (اختياري)</value>
+  </data>
+  <data name="Request rejected." xml:space="preserve">
+    <value>تم رفض الطلب.</value>
+  </data>
+  <data name="Request Service" xml:space="preserve">
+    <value>اطلب الخدمة</value>
+  </data>
+  <data name="request(s)" xml:space="preserve">
+    <value>طلب</value>
+  </data>
+  <data name="Requests" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="Resend code" xml:space="preserve">
+    <value>إعادة إرسال الكود</value>
+  </data>
+  <data name="Respond" xml:space="preserve">
+    <value>رد</value>
+  </data>
+  <data name="Respond &amp; Close" xml:space="preserve">
+    <value>الرد والإغلاق</value>
+  </data>
+  <data name="Response and action are required." xml:space="preserve">
+    <value>الرد والإجراء مطلوبان.</value>
+  </data>
+  <data name="result(s)" xml:space="preserve">
+    <value>نتيجة</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>مراجعة</value>
+  </data>
+  <data name="review(s)" xml:space="preserve">
+    <value>تقييم</value>
+  </data>
+  <data name="Reviewed" xml:space="preserve">
+    <value>تمت المراجعة</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>التقييمات</value>
+  </data>
+  <data name="Saturday" xml:space="preserve">
+    <value>السبت</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Search by name" xml:space="preserve">
+    <value>ابحث بالاسم</value>
+  </data>
+  <data name="Search customers..." xml:space="preserve">
+    <value>ابحث عن عميل...</value>
+  </data>
+  <data name="Select your specialty" xml:space="preserve">
+    <value>اختر تخصصك</value>
+  </data>
+  <data name="Selected service specialty is invalid or inactive." xml:space="preserve">
+    <value>التخصص المختار غير صالح أو غير نشط.</value>
+  </data>
+  <data name="Selected technician is not available to receive requests." xml:space="preserve">
+    <value>الفني المختار غير متاح لاستقبال الطلبات.</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Send a request with your location. The technician will accept or reject it." xml:space="preserve">
+    <value>أرسل طلبًا بموقعك، وسيقبله الفني أو يرفضه.</value>
+  </data>
+  <data name="Send Request" xml:space="preserve">
+    <value>إرسال الطلب</value>
+  </data>
+  <data name="Service added successfully!" xml:space="preserve">
+    <value>تمت إضافة الخدمة بنجاح!</value>
+  </data>
+  <data name="Service Location" xml:space="preserve">
+    <value>موقع الخدمة</value>
+  </data>
+  <data name="Service marked as In Progress!" xml:space="preserve">
+    <value>تم بدء العمل!</value>
+  </data>
+  <data name="Service Name" xml:space="preserve">
+    <value>اسم الخدمة</value>
+  </data>
+  <data name="Service not found or unauthorized." xml:space="preserve">
+    <value>الخدمة غير موجودة أو غير مسموح.</value>
+  </data>
+  <data name="Service removed successfully!" xml:space="preserve">
+    <value>تم حذف الخدمة بنجاح!</value>
+  </data>
+  <data name="Service request submitted successfully! The technician has been notified." xml:space="preserve">
+    <value>تم إرسال الطلب بنجاح!</value>
+  </data>
+  <data name="Service Specialty" xml:space="preserve">
+    <value>التخصص</value>
+  </data>
+  <data name="Service types that customers search by." xml:space="preserve">
+    <value>أنواع الخدمات التي يبحث بها العملاء.</value>
+  </data>
+  <data name="Services" xml:space="preserve">
+    <value>الخدمات</value>
+  </data>
+  <data name="Services &amp; Prices" xml:space="preserve">
+    <value>الخدمات والأسعار</value>
+  </data>
+  <data name="Show the nearest technicians" xml:space="preserve">
+    <value>عرض أقرب الفنيين</value>
+  </data>
+  <data name="Sign In" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Sign Out" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Stars" xml:space="preserve">
+    <value>النجوم</value>
+  </data>
+  <data name="Start Time" xml:space="preserve">
+    <value>وقت البداية</value>
+  </data>
+  <data name="Start Work" xml:space="preserve">
+    <value>بدء العمل</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Stop sorting by distance" xml:space="preserve">
+    <value>إيقاف الترتيب بالمسافة</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>الموضوع</value>
+  </data>
+  <data name="Subject and details are required." xml:space="preserve">
+    <value>الموضوع والتفاصيل مطلوبان.</value>
+  </data>
+  <data name="Submit for Admin Review" xml:space="preserve">
+    <value>إرسال لمراجعة الإدارة</value>
+  </data>
+  <data name="Submit Rating" xml:space="preserve">
+    <value>إرسال التقييم</value>
+  </data>
+  <data name="Sunday" xml:space="preserve">
+    <value>الأحد</value>
+  </data>
+  <data name="Support" xml:space="preserve">
+    <value>الدعم</value>
+  </data>
+  <data name="Suspend" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>موقوف</value>
+  </data>
+  <data name="Technician" xml:space="preserve">
+    <value>فني</value>
+  </data>
+  <data name="Technician account registered! We sent a verification code to your email." xml:space="preserve">
+    <value>تم تسجيل حساب الفني! أرسلنا كود التحقق إلى بريدك الإلكتروني.</value>
+  </data>
+  <data name="Technician approved." xml:space="preserve">
+    <value>تمت الموافقة على الفني.</value>
+  </data>
+  <data name="Technician not found." xml:space="preserve">
+    <value>الفني غير موجود.</value>
+  </data>
+  <data name="Technician profile not found." xml:space="preserve">
+    <value>ملف الفني غير موجود.</value>
+  </data>
+  <data name="Technician reactivated." xml:space="preserve">
+    <value>تمت إعادة تفعيل الفني.</value>
+  </data>
+  <data name="Technician Registration" xml:space="preserve">
+    <value>تسجيل فني</value>
+  </data>
+  <data name="Technician rejected." xml:space="preserve">
+    <value>تم رفض الفني.</value>
+  </data>
+  <data name="Technician suspended." xml:space="preserve">
+    <value>تم إيقاف الفني.</value>
+  </data>
+  <data name="technician(s)" xml:space="preserve">
+    <value>فني</value>
+  </data>
+  <data name="Technicians" xml:space="preserve">
+    <value>الفنيون</value>
+  </data>
+  <data name="Tell us about any problem. An Admin will respond." xml:space="preserve">
+    <value>أخبرنا بأي مشكلة وسترد الإدارة.</value>
+  </data>
+  <data name="Tell us about the problem. An Admin will respond." xml:space="preserve">
+    <value>أخبرنا بالمشكلة وسترد الإدارة.</value>
+  </data>
+  <data name="Thank you for your rating and feedback!" xml:space="preserve">
+    <value>شكرًا على تقييمك!</value>
+  </data>
+  <data name="The waiting period has passed. You can apply again." xml:space="preserve">
+    <value>انتهت فترة الانتظار. يمكنك التقديم مرة أخرى.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="This chat is read-only now." xml:space="preserve">
+    <value>هذه المحادثة للقراءة فقط الآن.</value>
+  </data>
+  <data name="You will be taken to Stripe's secure page to pay by card. Card details are never entered on Taska." xml:space="preserve">
+    <value>هيتم تحويلك لصفحة Stripe الآمنة للدفع بالبطاقة. بيانات البطاقة لا تُكتب على Taska أبدًا.</value>
+  </data>
+  <data name="This is the amount the customer will pay." xml:space="preserve">
+    <value>هذا هو المبلغ الذي سيدفعه العميل.</value>
+  </data>
+  <data name="This job was already accepted: cancelling it adds 1 to your cancellations count shown on your profile. Your rating does not change." xml:space="preserve">
+    <value>هذا الطلب مقبول بالفعل: إلغاؤه سيزيد عدد إلغاءاتك الظاهر في ملفك بواحد، ولن يتغير تقييمك.</value>
+  </data>
+  <data name="This technician is not available to receive requests at this time." xml:space="preserve">
+    <value>هذا الفني غير متاح لاستقبال الطلبات حاليًا.</value>
+  </data>
+  <data name="Thursday" xml:space="preserve">
+    <value>الخميس</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Total Amount" xml:space="preserve">
+    <value>المبلغ الإجمالي</value>
+  </data>
+  <data name="Total Requests" xml:space="preserve">
+    <value>إجمالي الطلبات</value>
+  </data>
+  <data name="Total Revenue" xml:space="preserve">
+    <value>إجمالي الإيرادات</value>
+  </data>
+  <data name="Try another name or category." xml:space="preserve">
+    <value>جرّب اسمًا أو قسمًا آخر.</value>
+  </data>
+  <data name="Tuesday" xml:space="preserve">
+    <value>الثلاثاء</value>
+  </data>
+  <data name="Type a message..." xml:space="preserve">
+    <value>اكتب رسالة...</value>
+  </data>
+  <data name="Unauthorized action." xml:space="preserve">
+    <value>إجراء غير مسموح.</value>
+  </data>
+  <data name="Unauthorized to cancel this request." xml:space="preserve">
+    <value>غير مسموح لك بإلغاء هذا الطلب.</value>
+  </data>
+  <data name="Upload Document" xml:space="preserve">
+    <value>رفع مستند</value>
+  </data>
+  <data name="Upload Documents" xml:space="preserve">
+    <value>رفع المستندات</value>
+  </data>
+  <data name="Use My Location" xml:space="preserve">
+    <value>استخدم موقعي</value>
+  </data>
+  <data name="User not found." xml:space="preserve">
+    <value>المستخدم غير موجود.</value>
+  </data>
+  <data name="Verification Code" xml:space="preserve">
+    <value>كود التحقق</value>
+  </data>
+  <data name="Verification Documents" xml:space="preserve">
+    <value>مستندات التحقق</value>
+  </data>
+  <data name="Verify &amp; Continue" xml:space="preserve">
+    <value>تأكيد ومتابعة</value>
+  </data>
+  <data name="Verify Email" xml:space="preserve">
+    <value>تأكيد البريد الإلكتروني</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="View all" xml:space="preserve">
+    <value>عرض الكل</value>
+  </data>
+  <data name="View on Map" xml:space="preserve">
+    <value>عرض على الخريطة</value>
+  </data>
+  <data name="View Status" xml:space="preserve">
+    <value>عرض الحالة</value>
+  </data>
+  <data name="Waiting for the customer's payment." xml:space="preserve">
+    <value>في انتظار دفع العميل.</value>
+  </data>
+  <data name="We have sent a 6-digit code to" xml:space="preserve">
+    <value>أرسلنا كودًا من 6 أرقام إلى</value>
+  </data>
+  <data name="Wednesday" xml:space="preserve">
+    <value>الأربعاء</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>مرحبًا</value>
+  </data>
+  <data name="Welcome back," xml:space="preserve">
+    <value>مرحبًا بعودتك،</value>
+  </data>
+  <data name="Welcome to Taska" xml:space="preserve">
+    <value>مرحبًا بك في Taska</value>
+  </data>
+  <data name="Work Area" xml:space="preserve">
+    <value>منطقة العمل</value>
+  </data>
+  <data name="Work photo" xml:space="preserve">
+    <value>صورة من الأعمال</value>
+  </data>
+  <data name="Work Photos" xml:space="preserve">
+    <value>صور الأعمال</value>
+  </data>
+  <data name="Working Hours" xml:space="preserve">
+    <value>مواعيد العمل</value>
+  </data>
+  <data name="Working hours saved successfully!" xml:space="preserve">
+    <value>تم حفظ مواعيد العمل بنجاح!</value>
+  </data>
+  <data name="You can re-apply after the waiting period. Days left:" xml:space="preserve">
+    <value>يمكنك إعادة التقديم بعد فترة الانتظار. الأيام المتبقية:</value>
+  </data>
+  <data name="You cannot send a request to yourself." xml:space="preserve">
+    <value>لا يمكنك إرسال طلب لنفسك.</value>
+  </data>
+  <data name="You do not have permission to open this page." xml:space="preserve">
+    <value>ليس لديك صلاحية لفتح هذه الصفحة.</value>
+  </data>
+  <data name="You have already rated this request." xml:space="preserve">
+    <value>لقد قيّمت هذا الطلب بالفعل.</value>
+  </data>
+  <data name="Your account has been deactivated." xml:space="preserve">
+    <value>تم إيقاف حسابك.</value>
+  </data>
+  <data name="Your account is approved" xml:space="preserve">
+    <value>تمت الموافقة على حسابك</value>
+  </data>
+  <data name="Your account is not approved yet, so customers cannot see you." xml:space="preserve">
+    <value>حسابك لم تتم الموافقة عليه بعد، لذلك لا يراك العملاء.</value>
+  </data>
+  <data name="Your application has been resubmitted and is now pending Admin review!" xml:space="preserve">
+    <value>تمت إعادة تقديم طلبك وهو الآن في انتظار مراجعة الإدارة!</value>
+  </data>
+  <data name="Your basic profile updates were submitted and are pending Admin review. Customers will continue seeing your existing data until approved." xml:space="preserve">
+    <value>تم إرسال تعديلات بياناتك الأساسية لمراجعة الإدارة. سيستمر العملاء في رؤية بياناتك الحالية حتى الموافقة.</value>
+  </data>
+  <data name="Your complaint was sent. An Admin will respond." xml:space="preserve">
+    <value>تم إرسال شكواك وسترد الإدارة.</value>
+  </data>
+  <data name="Your profile edit is waiting for Admin review. Customers still see your current data." xml:space="preserve">
+    <value>تعديل ملفك في انتظار مراجعة الإدارة. العملاء ما زالوا يرون بياناتك الحالية.</value>
+  </data>
+  <data name="Your profile is approved: these changes go to Admin review, and customers keep seeing your current data until the Admin approves them." xml:space="preserve">
+    <value>ملفك معتمد: هذه التعديلات تذهب لمراجعة الإدارة، والعملاء يرون بياناتك الحالية حتى توافق الإدارة.</value>
+  </data>
+  <data name="{0} must be at least {1} characters." xml:space="preserve">
+    <value>{0} يجب ألا يقل عن {1} حروف.</value>
+  </data>
+  <data name="{0} must contain letters and spaces only." xml:space="preserve">
+    <value>{0} يجب أن يحتوي على حروف ومسافات فقط.</value>
+  </data>
+  <data name="{0} can have at most 2 decimal places." xml:space="preserve">
+    <value>{0} يجب ألا يزيد عن رقمين بعد العلامة العشرية.</value>
+  </data>
+  <data name="Latitude and Longitude must be entered together." xml:space="preserve">
+    <value>يجب إدخال خط العرض وخط الطول معًا.</value>
+  </data>
+  <data name="Each day can appear only once." xml:space="preserve">
+    <value>لا يمكن تكرار نفس اليوم.</value>
+  </data>
+  <data name="End time must be after start time." xml:space="preserve">
+    <value>وقت النهاية يجب أن يكون بعد وقت البداية.</value>
+  </data>
+  <data name="Message cannot exceed 2000 characters." xml:space="preserve">
+    <value>يجب ألا تزيد الرسالة عن 2000 حرف.</value>
+  </data>
+  <data name="Each working day needs a start time and an end time." xml:space="preserve">
+    <value>كل يوم عمل يحتاج وقت بداية ووقت نهاية.</value>
+  </data>
+  <data name="Please enter 3-digit CVV." xml:space="preserve">
+    <value>من فضلك أدخل رمز CVV المكون من 3 أرقام.</value>
+  </data>
+  <data name="Please enter a valid card number." xml:space="preserve">
+    <value>من فضلك أدخل رقم بطاقة صحيح.</value>
+  </data>
+  <data name="Please enter card expiry date." xml:space="preserve">
+    <value>من فضلك أدخل تاريخ انتهاء البطاقة.</value>
+  </data>
+  <data name="Only a request in progress can be completed." xml:space="preserve">
+    <value>لا يمكن إنهاء الطلب إلا وهو جاري العمل.</value>
+  </data>
+  <data name="This request can no longer be accepted." xml:space="preserve">
+    <value>لم يعد من الممكن قبول هذا الطلب.</value>
+  </data>
+  <data name="This request can no longer be cancelled." xml:space="preserve">
+    <value>لم يعد من الممكن إلغاء هذا الطلب.</value>
+  </data>
+  <data name="This request can no longer be rejected." xml:space="preserve">
+    <value>لم يعد من الممكن رفض هذا الطلب.</value>
+  </data>
+  <data name="Work can only start on an accepted request." xml:space="preserve">
+    <value>لا يمكن بدء العمل إلا على طلب مقبول.</value>
+  </data>
+  <data name="You can re-apply after the waiting period ends." xml:space="preserve">
+    <value>يمكنك إعادة التقديم بعد انتهاء فترة الانتظار.</value>
+  </data>
+  <data name="Payment recorded successfully." xml:space="preserve">
+    <value>تم تسجيل الدفع بنجاح.</value>
+  </data>
+  <data name="National ID uploaded for Admin review." xml:space="preserve">
+    <value>تم رفع البطاقة الشخصية لمراجعة الإدارة.</value>
+  </data>
+  <data name="Certificate uploaded for Admin review." xml:space="preserve">
+    <value>تم رفع الشهادة لمراجعة الإدارة.</value>
+  </data>
+  <data name="The value '{0}' is not valid." xml:space="preserve">
+    <value>القيمة '{0}' غير صالحة.</value>
+  </data>
+  <data name="The value is not valid." xml:space="preserve">
+    <value>القيمة غير صالحة.</value>
+  </data>
+  <data name="Please enter a valid number." xml:space="preserve">
+    <value>من فضلك أدخل رقمًا صحيحًا.</value>
+  </data>
+  <data name="This field is required." xml:space="preserve">
+    <value>هذا الحقل مطلوب.</value>
+  </data>
+  <data name="Electricity" xml:space="preserve">
+    <value>كهرباء</value>
+  </data>
+  <data name="Plumbing" xml:space="preserve">
+    <value>سباكة</value>
+  </data>
+  <data name="Air Conditioning" xml:space="preserve">
+    <value>تكييف</value>
+  </data>
+  <data name="Gas" xml:space="preserve">
+    <value>غاز</value>
+  </data>
+  <data name="Carpentry" xml:space="preserve">
+    <value>نجارة</value>
+  </data>
+  <data name="Service" xml:space="preserve">
+    <value>خدمة</value>
+  </data>
+  <data name="Invalid credentials." xml:space="preserve">
+    <value>بيانات الدخول غير صحيحة.</value>
+  </data>
+  <data name="Registration failed." xml:space="preserve">
+    <value>فشل التسجيل.</value>
+  </data>
+  <data name="Invalid verification code." xml:space="preserve">
+    <value>كود التحقق غير صحيح.</value>
+  </data>
+  <data name="Failed to update profile." xml:space="preserve">
+    <value>تعذر تحديث الملف.</value>
+  </data>
+  <data name="Failed to submit service request." xml:space="preserve">
+    <value>تعذر إرسال الطلب.</value>
+  </data>
+  <data name="Failed to complete job." xml:space="preserve">
+    <value>تعذر إنهاء العمل.</value>
+  </data>
+  <data name="Failed to submit rating." xml:space="preserve">
+    <value>تعذر إرسال التقييم.</value>
+  </data>
+  <data name="Failed to record payment." xml:space="preserve">
+    <value>تعذر تسجيل الدفع.</value>
+  </data>
+  <data name="Admin Registration" xml:space="preserve">
+    <value>تسجيل أدمن</value>
+  </data>
+  <data name="Enter your details and the admin code" xml:space="preserve">
+    <value>أدخل بياناتك وكود الأدمن</value>
+  </data>
+  <data name="Admin Code" xml:space="preserve">
+    <value>كود الأدمن</value>
+  </data>
+  <data name="Create Admin Account" xml:space="preserve">
+    <value>إنشاء حساب أدمن</value>
+  </data>
+  <data name="Invalid admin code." xml:space="preserve">
+    <value>كود الأدمن غير صحيح.</value>
+  </data>
+  <data name="Admin account created." xml:space="preserve">
+    <value>تم إنشاء حساب الأدمن.</value>
+  </data>
+  <data name="Are you an admin?" xml:space="preserve">
+    <value>هل أنت أدمن؟</value>
+  </data>
+  <data name="Account created! You can now sign in." xml:space="preserve">
+    <value>تم إنشاء الحساب! يمكنك تسجيل الدخول الآن.</value>
+  </data>
+  <data name="The verification code is invalid." xml:space="preserve">
+    <value>رمز التحقق غير صحيح.</value>
+  </data>
+  <data name="The recovery code is invalid." xml:space="preserve">
+    <value>رمز الاسترداد غير صحيح.</value>
+  </data>
+  <data name="The verification code must be 6 digits." xml:space="preserve">
+    <value>رمز التحقق يجب أن يكون 6 أرقام.</value>
+  </data>
+  <data name="Remember this device for 30 days" xml:space="preserve">
+    <value>تذكّر هذا الجهاز لمدة 30 يومًا</value>
+  </data>
+  <data name="Recovery Code" xml:space="preserve">
+    <value>رمز الاسترداد</value>
+  </data>
+  <data name="Recovery Codes" xml:space="preserve">
+    <value>رموز الاسترداد</value>
+  </data>
+  <data name="Two-Factor Authentication" xml:space="preserve">
+    <value>التحقق بخطوتين</value>
+  </data>
+  <data name="Open your authenticator app and enter the 6-digit code for Taska." xml:space="preserve">
+    <value>افتح تطبيق المصادقة وأدخل الرمز المكوّن من 6 أرقام الخاص بـ Taska.</value>
+  </data>
+  <data name="Verify" xml:space="preserve">
+    <value>تحقق</value>
+  </data>
+  <data name="No access to your phone?" xml:space="preserve">
+    <value>لا يمكنك الوصول إلى هاتفك؟</value>
+  </data>
+  <data name="Use a recovery code" xml:space="preserve">
+    <value>استخدم رمز استرداد</value>
+  </data>
+  <data name="Enter one of the recovery codes you saved when you turned on two-factor authentication. Each code works once." xml:space="preserve">
+    <value>أدخل أحد رموز الاسترداد التي حفظتها عند تفعيل التحقق بخطوتين. كل رمز يعمل مرة واحدة فقط.</value>
+  </data>
+  <data name="Set up two-factor authentication" xml:space="preserve">
+    <value>إعداد التحقق بخطوتين</value>
+  </data>
+  <data name="Two-factor authentication is required for Admin accounts." xml:space="preserve">
+    <value>التحقق بخطوتين إجباري لحسابات المسؤولين.</value>
+  </data>
+  <data name="Install an authenticator app on your phone, such as Google Authenticator or Microsoft Authenticator." xml:space="preserve">
+    <value>ثبّت تطبيق مصادقة على هاتفك، مثل Google Authenticator أو Microsoft Authenticator.</value>
+  </data>
+  <data name="In the app, add an account and scan this QR code." xml:space="preserve">
+    <value>من التطبيق أضف حسابًا وامسح رمز QR هذا.</value>
+  </data>
+  <data name="Cannot scan it? Type this key in the app instead:" xml:space="preserve">
+    <value>لا يمكنك مسحه؟ اكتب هذا المفتاح في التطبيق بدلًا منه:</value>
+  </data>
+  <data name="Enter the 6-digit code the app shows." xml:space="preserve">
+    <value>أدخل الرمز المكوّن من 6 أرقام الذي يظهر في التطبيق.</value>
+  </data>
+  <data name="Verify and turn on" xml:space="preserve">
+    <value>تحقق وفعّل</value>
+  </data>
+  <data name="Save these codes in a safe place. If you lose your phone, each code lets you sign in once. They will not be shown again." xml:space="preserve">
+    <value>احفظ هذه الرموز في مكان آمن. إذا فقدت هاتفك، كل رمز يتيح لك تسجيل الدخول مرة واحدة. لن تظهر مرة أخرى.</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>طباعة</value>
+  </data>
+  <data name="I saved my codes, continue" xml:space="preserve">
+    <value>حفظت الرموز، متابعة</value>
+  </data>
+  <data name="After your password, Taska also asks for a code from an authenticator app on your phone." xml:space="preserve">
+    <value>بعد كلمة المرور، يطلب Taska أيضًا رمزًا من تطبيق المصادقة على هاتفك.</value>
+  </data>
+  <data name="Two-factor authentication is on." xml:space="preserve">
+    <value>التحقق بخطوتين مفعّل.</value>
+  </data>
+  <data name="Two-factor authentication is off." xml:space="preserve">
+    <value>التحقق بخطوتين غير مفعّل.</value>
+  </data>
+  <data name="Two-factor authentication is now on." xml:space="preserve">
+    <value>تم تفعيل التحقق بخطوتين.</value>
+  </data>
+  <data name="Two-factor authentication is now off." xml:space="preserve">
+    <value>تم إيقاف التحقق بخطوتين.</value>
+  </data>
+  <data name="Two-factor authentication is not enabled." xml:space="preserve">
+    <value>التحقق بخطوتين غير مفعّل.</value>
+  </data>
+  <data name="Recovery codes left:" xml:space="preserve">
+    <value>رموز الاسترداد المتبقية:</value>
+  </data>
+  <data name="Create new recovery codes" xml:space="preserve">
+    <value>إنشاء رموز استرداد جديدة</value>
+  </data>
+  <data name="New recovery codes were created. The old ones no longer work." xml:space="preserve">
+    <value>تم إنشاء رموز استرداد جديدة. الرموز القديمة لم تعد تعمل.</value>
+  </data>
+  <data name="Turn off two-factor authentication" xml:space="preserve">
+    <value>إيقاف التحقق بخطوتين</value>
+  </data>
+  <data name="Turn on two-factor authentication" xml:space="preserve">
+    <value>تفعيل التحقق بخطوتين</value>
+  </data>
+  <data name="Account created! We sent a confirmation link to your email." xml:space="preserve">
+    <value>تم إنشاء الحساب! أرسلنا رابط التأكيد إلى بريدك الإلكتروني.</value>
+  </data>
+  <data name="We could not send the email. Please try again later." xml:space="preserve">
+    <value>تعذّر إرسال البريد الإلكتروني. حاول مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="We sent a new confirmation link to your email." xml:space="preserve">
+    <value>أرسلنا رابط تأكيد جديدًا إلى بريدك الإلكتروني.</value>
+  </data>
+  <data name="Welcome to Taska! Please confirm your email address by clicking the button below." xml:space="preserve">
+    <value>مرحبًا بك في Taska! من فضلك أكّد بريدك الإلكتروني بالضغط على الزر بالأسفل.</value>
+  </data>
+  <data name="Confirm Email" xml:space="preserve">
+    <value>تأكيد البريد الإلكتروني</value>
+  </data>
+  <data name="If you did not create this account, you can ignore this email." xml:space="preserve">
+    <value>إذا لم تنشئ هذا الحساب، يمكنك تجاهل هذه الرسالة.</value>
+  </data>
+  <data name="Confirm your Taska email" xml:space="preserve">
+    <value>أكّد بريدك الإلكتروني على Taska</value>
+  </data>
+  <data name="Confirm your email" xml:space="preserve">
+    <value>أكّد بريدك الإلكتروني</value>
+  </data>
+  <data name="We sent a confirmation link to:" xml:space="preserve">
+    <value>أرسلنا رابط التأكيد إلى:</value>
+  </data>
+  <data name="Open the link in the email to start using Taska. Check your spam folder if you do not see it." xml:space="preserve">
+    <value>افتح الرابط الموجود في الرسالة لتبدأ استخدام Taska. راجع مجلد الرسائل غير المرغوب فيها إذا لم تجدها.</value>
+  </data>
+  <data name="I have confirmed my email" xml:space="preserve">
+    <value>أكّدت بريدي الإلكتروني</value>
+  </data>
+  <data name="Resend the email" xml:space="preserve">
+    <value>إعادة إرسال الرسالة</value>
+  </data>
+  <data name="Email confirmed" xml:space="preserve">
+    <value>تم تأكيد البريد الإلكتروني</value>
+  </data>
+  <data name="Link not valid" xml:space="preserve">
+    <value>الرابط غير صالح</value>
+  </data>
+  <data name="Your email address is confirmed. You can now use Taska." xml:space="preserve">
+    <value>تم تأكيد بريدك الإلكتروني. يمكنك الآن استخدام Taska.</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>متابعة</value>
+  </data>
+  <data name="Send a new link" xml:space="preserve">
+    <value>إرسال رابط جديد</value>
+  </data>
+  <data name="The link is invalid or has expired." xml:space="preserve">
+    <value>الرابط غير صالح أو انتهت صلاحيته.</value>
+  </data>
+  <data name="Forgot your password?" xml:space="preserve">
+    <value>نسيت كلمة المرور؟</value>
+  </data>
+  <data name="Enter your email and we will send you a link to choose a new password." xml:space="preserve">
+    <value>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لاختيار كلمة مرور جديدة.</value>
+  </data>
+  <data name="Send reset link" xml:space="preserve">
+    <value>إرسال رابط إعادة التعيين</value>
+  </data>
+  <data name="Reset Password" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور</value>
+  </data>
+  <data name="New Password" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="We received a request to reset your Taska password. Click the button below to choose a new one." xml:space="preserve">
+    <value>وصلنا طلب لإعادة تعيين كلمة مرورك على Taska. اضغط على الزر بالأسفل لاختيار كلمة مرور جديدة.</value>
+  </data>
+  <data name="If you did not ask for this, you can ignore this email; your password stays the same." xml:space="preserve">
+    <value>إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة؛ كلمة مرورك لن تتغير.</value>
+  </data>
+  <data name="Reset your Taska password" xml:space="preserve">
+    <value>إعادة تعيين كلمة مرورك على Taska</value>
+  </data>
+  <data name="If an account exists for this email, we sent a password reset link to it." xml:space="preserve">
+    <value>إذا كان هناك حساب بهذا البريد الإلكتروني، فقد أرسلنا إليه رابط إعادة تعيين كلمة المرور.</value>
+  </data>
+  <data name="Your password has been reset. You can now sign in." xml:space="preserve">
+    <value>تمت إعادة تعيين كلمة المرور. يمكنك الآن تسجيل الدخول.</value>
+  </data>
+  <data name="Please enter a valid email address." xml:space="preserve">
+    <value>من فضلك أدخل بريدًا إلكترونيًا صحيحًا.</value>
+  </data>
+  <data name="or" xml:space="preserve">
+    <value>أو</value>
+  </data>
+  <data name="Continue with Google" xml:space="preserve">
+    <value>المتابعة باستخدام Google</value>
+  </data>
+  <data name="Google sign-in was cancelled or failed." xml:space="preserve">
+    <value>تم إلغاء تسجيل الدخول بـ Google أو فشل.</value>
+  </data>
+  <data name="Google did not share your email address." xml:space="preserve">
+    <value>لم يشارك Google بريدك الإلكتروني.</value>
+  </data>
+  <data name="Complete your account" xml:space="preserve">
+    <value>أكمل حسابك</value>
+  </data>
+  <data name="You signed in with Google. Add your phone number to finish creating your customer account." xml:space="preserve">
+    <value>سجّلت الدخول باستخدام Google. أضف رقم هاتفك لإكمال إنشاء حساب العميل.</value>
+  </data>
+  <data name="Create Account" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="Scheduled" xml:space="preserve">
+    <value>موعد محدد</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>منتهي</value>
+  </data>
+  <data name="NoShow" xml:space="preserve">
+    <value>لم يحضر الفني</value>
+  </data>
+  <data name="ApproveTechnician" xml:space="preserve">
+    <value>قبول فني</value>
+  </data>
+  <data name="RejectTechnician" xml:space="preserve">
+    <value>رفض فني</value>
+  </data>
+  <data name="SuspendTechnician" xml:space="preserve">
+    <value>إيقاف فني</value>
+  </data>
+  <data name="ReactivateTechnician" xml:space="preserve">
+    <value>إعادة تفعيل فني</value>
+  </data>
+  <data name="DeactivateUser" xml:space="preserve">
+    <value>إيقاف حساب</value>
+  </data>
+  <data name="ReactivateUser" xml:space="preserve">
+    <value>تفعيل حساب</value>
+  </data>
+  <data name="ApproveEditRequest" xml:space="preserve">
+    <value>قبول طلب تعديل</value>
+  </data>
+  <data name="RejectEditRequest" xml:space="preserve">
+    <value>رفض طلب تعديل</value>
+  </data>
+  <data name="RespondComplaint" xml:space="preserve">
+    <value>الرد على شكوى</value>
+  </data>
+  <data name="SaveCategory" xml:space="preserve">
+    <value>حفظ قسم</value>
+  </data>
+  <data name="RestoreAccount" xml:space="preserve">
+    <value>استرجاع حساب</value>
+  </data>
+  <data name="You have a new service request. Answer within 30 minutes." xml:space="preserve">
+    <value>وصلك طلب خدمة جديد. رد عليه خلال 30 دقيقة.</value>
+  </data>
+  <data name="The technician proposed an appointment and an estimated price. Please confirm it." xml:space="preserve">
+    <value>الفني اقترح ميعادًا وسعرًا تقريبيًا. من فضلك أكّده.</value>
+  </data>
+  <data name="The customer confirmed the appointment." xml:space="preserve">
+    <value>العميل أكّد الميعاد.</value>
+  </data>
+  <data name="The technician rejected your request." xml:space="preserve">
+    <value>الفني رفض طلبك.</value>
+  </data>
+  <data name="The technician arrived and started the work." xml:space="preserve">
+    <value>الفني وصل وبدأ الشغل.</value>
+  </data>
+  <data name="The job is completed. You can now pay and rate the technician." xml:space="preserve">
+    <value>الشغل خلص. تقدر دلوقتي تدفع وتقيّم الفني.</value>
+  </data>
+  <data name="A request was cancelled by the other party." xml:space="preserve">
+    <value>الطرف الآخر ألغى الطلب.</value>
+  </data>
+  <data name="Your request expired because the technician did not answer. Try another technician." xml:space="preserve">
+    <value>انتهى طلبك لأن الفني لم يرد. جرّب فنيًا آخر.</value>
+  </data>
+  <data name="The technician did not arrive at the appointment. The Admin has been informed." xml:space="preserve">
+    <value>الفني لم يحضر في الميعاد. تم إبلاغ الإدارة.</value>
+  </data>
+  <data name="You missed a confirmed appointment. It was recorded on your profile." xml:space="preserve">
+    <value>لم تحضر في ميعاد مؤكد، وتم تسجيل ذلك في ملفك.</value>
+  </data>
+  <data name="A technician did not arrive at a confirmed appointment." xml:space="preserve">
+    <value>فني لم يحضر في ميعاد مؤكد.</value>
+  </data>
+  <data name="A user tried to share contact details or move the conversation outside Taska." xml:space="preserve">
+    <value>مستخدم حاول مشاركة بيانات تواصل أو نقل المحادثة خارج Taska.</value>
+  </data>
+  <data name="You have a new chat message." xml:space="preserve">
+    <value>وصلتك رسالة جديدة في المحادثة.</value>
+  </data>
+  <data name="Your technician account was approved. Customers can now find you." xml:space="preserve">
+    <value>تم قبول حسابك كفني. العملاء يقدروا يلاقوك دلوقتي.</value>
+  </data>
+  <data name="Your technician account was rejected. You can apply again after the waiting period." xml:space="preserve">
+    <value>تم رفض حسابك كفني. تقدر تقدّم تاني بعد فترة الانتظار.</value>
+  </data>
+  <data name="Your technician account was suspended by the Admin." xml:space="preserve">
+    <value>الإدارة أوقفت حسابك كفني.</value>
+  </data>
+  <data name="Your technician account was reactivated." xml:space="preserve">
+    <value>تم إعادة تفعيل حسابك كفني.</value>
+  </data>
+  <data name="Your profile changes were approved." xml:space="preserve">
+    <value>تم قبول تعديلات ملفك.</value>
+  </data>
+  <data name="Your profile changes were rejected." xml:space="preserve">
+    <value>تم رفض تعديلات ملفك.</value>
+  </data>
+  <data name="The Admin responded to your complaint." xml:space="preserve">
+    <value>الإدارة ردت على شكواك.</value>
+  </data>
+  <data name="Your account was restored. Welcome back!" xml:space="preserve">
+    <value>تم استرجاع حسابك. أهلًا بعودتك!</value>
+  </data>
+  <data name="A user asked to restore a deleted account." xml:space="preserve">
+    <value>مستخدم طلب استرجاع حساب محذوف.</value>
+  </data>
+  <data name="This technician has not set his working hours yet." xml:space="preserve">
+    <value>هذا الفني لم يحدد مواعيد عمله بعد.</value>
+  </data>
+  <data name="The technician is outside his working hours now. Try again during his working hours." xml:space="preserve">
+    <value>الفني خارج مواعيد عمله الآن. حاول مرة أخرى خلال مواعيد عمله.</value>
+  </data>
+  <data name="The technician is busy with another job now. Try again later." xml:space="preserve">
+    <value>الفني مشغول في شغل آخر الآن. حاول لاحقًا.</value>
+  </data>
+  <data name="You already have an open request with this technician." xml:space="preserve">
+    <value>لديك طلب مفتوح بالفعل مع هذا الفني.</value>
+  </data>
+  <data name="You can add up to 3 photos." xml:space="preserve">
+    <value>يمكنك إضافة 3 صور بحد أقصى.</value>
+  </data>
+  <data name="The appointment must be in the future." xml:space="preserve">
+    <value>الميعاد يجب أن يكون في المستقبل.</value>
+  </data>
+  <data name="The appointment can be at most 7 days ahead." xml:space="preserve">
+    <value>الميعاد يكون خلال 7 أيام بحد أقصى.</value>
+  </data>
+  <data name="The appointment must be inside the technician's working hours." xml:space="preserve">
+    <value>الميعاد يجب أن يكون داخل مواعيد عمل الفني.</value>
+  </data>
+  <data name="Please enter the estimated price." xml:space="preserve">
+    <value>من فضلك أدخل السعر التقريبي.</value>
+  </data>
+  <data name="An appointment can only be proposed for a pending request." xml:space="preserve">
+    <value>لا يمكن اقتراح ميعاد إلا لطلب قيد الانتظار.</value>
+  </data>
+  <data name="There is no appointment to confirm." xml:space="preserve">
+    <value>لا يوجد ميعاد لتأكيده.</value>
+  </data>
+  <data name="The proposed time has already passed. Ask the technician for a new one." xml:space="preserve">
+    <value>الميعاد المقترح فات. اطلب من الفني ميعادًا جديدًا.</value>
+  </data>
+  <data name="Work can only start on a scheduled request." xml:space="preserve">
+    <value>لا يبدأ الشغل إلا لطلب له ميعاد مؤكد.</value>
+  </data>
+  <data name="Finish your current job first." xml:space="preserve">
+    <value>أنهِ الشغل الحالي أولًا.</value>
+  </data>
+  <data name="Sharing phone numbers, emails, links or other apps is not allowed. Keep the conversation inside Taska." xml:space="preserve">
+    <value>غير مسموح بمشاركة أرقام الهاتف أو الإيميلات أو الروابط أو تطبيقات أخرى. خلّي المحادثة داخل Taska.</value>
+  </data>
+  <data name="The password is not correct." xml:space="preserve">
+    <value>كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="You cannot delete your account while you have an open request." xml:space="preserve">
+    <value>لا يمكنك حذف حسابك وعندك طلب مفتوح.</value>
+  </data>
+  <data name="The last Admin account cannot be deleted." xml:space="preserve">
+    <value>لا يمكن حذف آخر حساب أدمن.</value>
+  </data>
+  <data name="Photos must be JPG, PNG or WEBP, up to 5 MB each." xml:space="preserve">
+    <value>الصور يجب أن تكون JPG أو PNG أو WEBP، وحجم كل صورة 5 ميجا بحد أقصى.</value>
+  </data>
+  <data name="Please enter the appointment and the estimated price." xml:space="preserve">
+    <value>من فضلك أدخل الميعاد والسعر التقريبي.</value>
+  </data>
+  <data name="Appointment proposed. Waiting for the customer to confirm." xml:space="preserve">
+    <value>تم اقتراح الميعاد. في انتظار تأكيد العميل.</value>
+  </data>
+  <data name="Appointment confirmed." xml:space="preserve">
+    <value>تم تأكيد الميعاد.</value>
+  </data>
+  <data name="You are now at the job. Other customers cannot send you requests until you finish." xml:space="preserve">
+    <value>أنت الآن في الشغل. العملاء الآخرون لا يستطيعون إرسال طلبات لك حتى تنتهي.</value>
+  </data>
+  <data name="Too many attempts. Please wait a little and try again." xml:space="preserve">
+    <value>محاولات كثيرة. انتظر قليلًا وحاول مرة أخرى.</value>
+  </data>
+  <data name="Please confirm that you want to delete your account." xml:space="preserve">
+    <value>من فضلك أكّد أنك تريد حذف حسابك.</value>
+  </data>
+  <data name="Your account was deleted. Your data is kept; sign in again to ask for it back." xml:space="preserve">
+    <value>تم حذف حسابك. بياناتك محفوظة؛ سجّل الدخول مرة أخرى لطلب استرجاعه.</value>
+  </data>
+  <data name="Your request was sent. An Admin will restore your account; then sign in again." xml:space="preserve">
+    <value>تم إرسال طلبك. سيقوم أحد المسؤولين باسترجاع حسابك؛ ثم سجّل الدخول مرة أخرى.</value>
+  </data>
+  <data name="Account restored." xml:space="preserve">
+    <value>تم استرجاع الحساب.</value>
+  </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+  <data name="notification(s)" xml:space="preserve">
+    <value>إشعار</value>
+  </data>
+  <data name="Mark all as read" xml:space="preserve">
+    <value>تعليم الكل كمقروء</value>
+  </data>
+  <data name="No notifications yet." xml:space="preserve">
+    <value>لا توجد إشعارات بعد.</value>
+  </data>
+  <data name="Restore Requests" xml:space="preserve">
+    <value>طلبات الاسترجاع</value>
+  </data>
+  <data name="Deleted accounts whose owners asked to restore them. All their data is kept." xml:space="preserve">
+    <value>حسابات محذوفة طلب أصحابها استرجاعها. كل بياناتها محفوظة.</value>
+  </data>
+  <data name="Deleted on" xml:space="preserve">
+    <value>تاريخ الحذف</value>
+  </data>
+  <data name="Asked on" xml:space="preserve">
+    <value>تاريخ الطلب</value>
+  </data>
+  <data name="Accept and restore" xml:space="preserve">
+    <value>قبول واسترجاع</value>
+  </data>
+  <data name="No restore requests." xml:space="preserve">
+    <value>لا توجد طلبات استرجاع.</value>
+  </data>
+  <data name="Decisions Log" xml:space="preserve">
+    <value>سجل القرارات</value>
+  </data>
+  <data name="decision(s)" xml:space="preserve">
+    <value>قرار</value>
+  </data>
+  <data name="All Admins" xml:space="preserve">
+    <value>كل المسؤولين</value>
+  </data>
+  <data name="All decisions" xml:space="preserve">
+    <value>كل القرارات</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>المسؤول</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>على</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>ملاحظة</value>
+  </data>
+  <data name="No decisions recorded yet." xml:space="preserve">
+    <value>لا توجد قرارات مسجلة بعد.</value>
+  </data>
+  <data name="Photo of the problem" xml:space="preserve">
+    <value>صورة المشكلة</value>
+  </data>
+  <data name="Appointment" xml:space="preserve">
+    <value>الميعاد</value>
+  </data>
+  <data name="Customer's preferred time" xml:space="preserve">
+    <value>الوقت المفضل للعميل</value>
+  </data>
+  <data name="As soon as possible" xml:space="preserve">
+    <value>في أقرب وقت</value>
+  </data>
+  <data name="Confirmed appointment" xml:space="preserve">
+    <value>الميعاد المؤكد</value>
+  </data>
+  <data name="Proposed appointment" xml:space="preserve">
+    <value>الميعاد المقترح</value>
+  </data>
+  <data name="Estimated Price" xml:space="preserve">
+    <value>السعر التقريبي</value>
+  </data>
+  <data name="Confirm appointment and estimated price" xml:space="preserve">
+    <value>تأكيد الميعاد والسعر التقريبي</value>
+  </data>
+  <data name="Not suitable? Agree on another time in the chat and the technician will send a new proposal." xml:space="preserve">
+    <value>غير مناسب؟ اتفق على وقت آخر في المحادثة وسيرسل الفني اقتراحًا جديدًا.</value>
+  </data>
+  <data name="Send a new proposal" xml:space="preserve">
+    <value>إرسال اقتراح جديد</value>
+  </data>
+  <data name="Propose an appointment" xml:space="preserve">
+    <value>اقتراح ميعاد</value>
+  </data>
+  <data name="Inside your working hours, up to 7 days ahead. Answer within 30 minutes of the request or it expires." xml:space="preserve">
+    <value>داخل مواعيد عملك، وخلال 7 أيام بحد أقصى. رد خلال 30 دقيقة من الطلب وإلا سينتهي.</value>
+  </data>
+  <data name="Send proposal" xml:space="preserve">
+    <value>إرسال الاقتراح</value>
+  </data>
+  <data name="Account deleted" xml:space="preserve">
+    <value>حساب محذوف</value>
+  </data>
+  <data name="I arrived, start work" xml:space="preserve">
+    <value>وصلت، ابدأ الشغل</value>
+  </data>
+  <data name="Request again" xml:space="preserve">
+    <value>اطلبه مرة أخرى</value>
+  </data>
+  <data name="Agree on the appointment here. Sharing phone numbers or moving the conversation outside Taska is not allowed." xml:space="preserve">
+    <value>اتفقوا على الميعاد هنا. غير مسموح بمشاركة أرقام الهاتف أو نقل المحادثة خارج Taska.</value>
+  </data>
+  <data name="Photos of the problem" xml:space="preserve">
+    <value>صور المشكلة</value>
+  </data>
+  <data name="optional, up to 3" xml:space="preserve">
+    <value>اختياري، حتى 3 صور</value>
+  </data>
+  <data name="Preferred Time" xml:space="preserve">
+    <value>الوقت المفضل</value>
+  </data>
+  <data name="At a specific time" xml:space="preserve">
+    <value>في وقت محدد</value>
+  </data>
+  <data name="The time must be inside the technician's working hours. You will agree on the final appointment in the chat." xml:space="preserve">
+    <value>الوقت يجب أن يكون داخل مواعيد عمل الفني. ستتفقان على الميعاد النهائي في المحادثة.</value>
+  </data>
+  <data name="Answer and propose a time" xml:space="preserve">
+    <value>الرد واقتراح ميعاد</value>
+  </data>
+  <data name="Available now only" xml:space="preserve">
+    <value>المتاحين الآن فقط</value>
+  </data>
+  <data name="Busy now" xml:space="preserve">
+    <value>مشغول الآن</value>
+  </data>
+  <data name="Available now" xml:space="preserve">
+    <value>متاح الآن</value>
+  </data>
+  <data name="Outside working hours" xml:space="preserve">
+    <value>خارج مواعيد العمل</value>
+  </data>
+  <data name="Missed appointments" xml:space="preserve">
+    <value>مرات عدم الحضور</value>
+  </data>
+  <data name="Set your working hours. Customers cannot find you or send you requests without them." xml:space="preserve">
+    <value>حدد مواعيد عملك. العملاء لا يستطيعون إيجادك أو إرسال طلبات لك بدونها.</value>
+  </data>
+  <data name="Send a request with your location. You will agree on the appointment with the technician in the chat." xml:space="preserve">
+    <value>ابعت طلب بموقعك، وهتتفق على الميعاد مع الفني في المحادثة.</value>
+  </data>
+  <data name="Delete Account" xml:space="preserve">
+    <value>حذف الحساب</value>
+  </data>
+  <data name="You will be signed out and nobody will find your account. Your requests, ratings and payments are kept, so you can ask an Admin to restore it later." xml:space="preserve">
+    <value>سيتم تسجيل خروجك ولن يجد أحد حسابك. طلباتك وتقييماتك ومدفوعاتك محفوظة، ويمكنك طلب استرجاعه من الإدارة لاحقًا.</value>
+  </data>
+  <data name="I understand that my account will be closed." xml:space="preserve">
+    <value>أفهم أن حسابي سيتم إغلاقه.</value>
+  </data>
+  <data name="Delete my account" xml:space="preserve">
+    <value>احذف حسابي</value>
+  </data>
+  <data name="Your account is deleted" xml:space="preserve">
+    <value>حسابك محذوف</value>
+  </data>
+  <data name="You already asked to restore it. An Admin will review your request; then sign in again." xml:space="preserve">
+    <value>لقد طلبت استرجاعه بالفعل. سيراجع أحد المسؤولين طلبك؛ ثم سجّل الدخول مرة أخرى.</value>
+  </data>
+  <data name="All your data is kept. Ask an Admin to restore your account with its rating and history." xml:space="preserve">
+    <value>كل بياناتك محفوظة. اطلب من الإدارة استرجاع حسابك بتقييمه وسجله.</value>
+  </data>
+  <data name="Ask to restore my account" xml:space="preserve">
+    <value>اطلب استرجاع حسابي</value>
+  </data>
+  <data name="Account created successfully." xml:space="preserve">
+    <value>تم إنشاء الحساب بنجاح.</value>
+  </data>
+  <data name="Card payments are confirmed by Stripe." xml:space="preserve">
+    <value>الدفع بالبطاقة يتم تأكيده من Stripe.</value>
+  </data>
+  <data name="This request has no final price to pay." xml:space="preserve">
+    <value>هذا الطلب ليس له سعر نهائي للدفع.</value>
+  </data>
+  <data name="Card payment is not available right now. Try again later or pay cash." xml:space="preserve">
+    <value>الدفع بالبطاقة غير متاح الآن. حاول لاحقًا أو ادفع نقدًا.</value>
+  </data>
+  <data name="Your payment is being confirmed. Refresh the page in a few seconds." xml:space="preserve">
+    <value>جاري تأكيد الدفع. حدّث الصفحة بعد ثوانٍ.</value>
+  </data>
+</root>

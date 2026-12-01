@@ -1,0 +1,50 @@
+﻿@model SimulatedPaymentViewModel
+@{
+    // BR-18 / screen 27: cash, or card on Stripe's own checkout page (test mode). Card data never reaches Taska.
+    ViewData["Title"] = L["Payment"].Value;
+}
+
+<div class="tk-topbar">
+    <div class="d-flex align-items-center gap-2">
+        <a asp-action="Details" asp-route-id="@Model.ServiceRequestId" class="btn-icon"><i data-lucide="arrow-left" class="tk-flip-rtl"></i></a>
+        <h1 class="tk-page-title">@L["Payment"]</h1>
+    </div>
+</div>
+
+<div class="tk-card" style="max-width:600px">
+    <div class="text-center p-3 rounded-4 mb-3" style="background:var(--primary-soft)">
+        <span class="tk-muted small d-block">@L["Total Amount"]</span>
+        <span class="fs-2 fw-bold font-mono">@L["EGP"] @Model.Amount.ToString("0.##")</span>
+        <span class="tk-muted small d-block">@L["Payable to"]: <strong>@Model.DisplayName</strong></span>
+    </div>
+
+    <div class="tk-alert tk-alert-info small">
+        <i data-lucide="info"></i>
+        <span>@L["You will be taken to Stripe's secure page to pay by card. Card details are never entered on Taska."]</span>
+    </div>
+
+    <form asp-action="Payment" asp-route-id="@Model.ServiceRequestId" method="post" novalidate>
+        <input type="hidden" asp-for="ServiceRequestId" />
+        <input type="hidden" asp-for="DisplayName" />
+        <input type="hidden" asp-for="Amount" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <label class="form-label">@L["Payment Method"]</label>
+        <div class="row g-2 mb-4">
+            <div class="col-6">
+                <input type="radio" class="btn-check" name="Method" id="methodCard" value="@PaymentMethod.Card" @(Model.Method == PaymentMethod.Card ? "checked" : "") />
+                <label class="btn-tk-outline w-100 py-3" for="methodCard"><i data-lucide="credit-card"></i> @L["Card"]</label>
+            </div>
+            <div class="col-6">
+                <input type="radio" class="btn-check" name="Method" id="methodCash" value="@PaymentMethod.Cash" @(Model.Method == PaymentMethod.Cash ? "checked" : "") />
+                <label class="btn-tk-outline w-100 py-3" for="methodCash"><i data-lucide="banknote"></i> @L["Cash"]</label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-tk w-100 py-3"><i data-lucide="lock"></i> @L["Confirm Payment"]</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,13 @@
+@* Success / error / warning banners from TempData, same look on every page. *@
+@if (TempData["SuccessMessage"] is string success)
+{
+    <div class="tk-alert tk-alert-success" role="alert"><i data-lucide="check-circle-2"></i><span>@L[success]</span></div>
+}
+@if (TempData["ErrorMessage"] is string error)
+{
+    <div class="tk-alert tk-alert-danger" role="alert"><i data-lucide="alert-triangle"></i><span>@L[error]</span></div>
+}
+@if (TempData["WarningMessage"] is string warning)
+{
+    <div class="tk-alert tk-alert-warning" role="alert"><i data-lucide="info"></i><span>@L[warning]</span></div>
+}

@@ -1,0 +1,50 @@
+@model TechnicianPlatform.BLL.DTOs.PagedResult<TechnicianPlatform.DAL.Entities.User>
+@{
+    // Deleted accounts whose owner asked to get them back (team decision: an Admin accepts the request).
+    ViewData["Title"] = L["Restore Requests"].Value;
+    var pager = new PagerViewModel { Action = "RestoreRequests", Page = Model.Page, TotalPages = Model.TotalPages };
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["Restore Requests"]</h1>
+        <p class="tk-page-sub">@L["Deleted accounts whose owners asked to restore them. All their data is kept."]</p>
+    </div>
+</div>
+
+<div class="tk-card">
+    @if (Model.Items.Any())
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr><th>@L["Name"]</th><th>@L["Email Address"]</th><th>@L["Phone Number"]</th><th>@L["Deleted on"]</th><th>@L["Asked on"]</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model.Items)
+                    {
+                        <tr>
+                            <td class="fw-bold">@u.FullName</td>
+                            <td>@u.Email</td>
+                            <td class="font-mono">@u.PhoneNumber</td>
+                            <td class="tk-muted small">@DateText.Date(u.DeletedAt)</td>
+                            <td class="tk-muted small">@DateText.DateTime(u.RestoreRequestedAt)</td>
+                            <td>
+                                <form asp-action="RestoreAccount" method="post">
+                                    <input type="hidden" name="id" value="@u.Id" />
+                                    <input type="hidden" name="page" value="@Model.Page" />
+                                    <button type="submit" class="btn-tk-success py-1 px-3">@L["Accept and restore"]</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="tk-muted text-center py-4 mb-0">@L["No restore requests."]</p>
+    }
+</div>
+<partial name="_Pager" model="pager" />

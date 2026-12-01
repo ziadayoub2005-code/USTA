@@ -1,0 +1,87 @@
+@model RegisterTechnicianViewModel
+@{
+    ViewData["Title"] = L["Technician Registration"].Value;
+    Layout = "_AuthLayout";
+}
+
+<div class="tk-auth-card wide">
+    <div class="text-center mb-4">
+        <div class="tk-logo tk-logo-md mb-2"><partial name="_Logo" model="@("auto")" /></div>
+        <h1 class="tk-auth-title">@L["Technician Registration"]</h1>
+        <p class="tk-muted small mb-0">@L["Register as an independent service provider"]</p>
+    </div>
+
+    <form asp-action="RegisterTechnician" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <div class="row g-2">
+            <div class="col-md-6 tk-input">
+                <i data-lucide="user"></i>
+                <input asp-for="FullName" class="form-control" placeholder="@L["Full Name"]" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 tk-input">
+                <i data-lucide="mail"></i>
+                <input asp-for="Email" class="form-control" placeholder="@L["Email Address"]" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 tk-input">
+                <i data-lucide="smartphone"></i>
+                <input asp-for="PhoneNumber" class="form-control" placeholder="@L["Account Phone Number"]" inputmode="numeric" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 tk-input">
+                <i data-lucide="phone"></i>
+                <input asp-for="ContactPhone" class="form-control" placeholder="@L["Contact Phone"]" inputmode="numeric" />
+                <span asp-validation-for="ContactPhone" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="tk-input">
+            <i data-lucide="shapes"></i>
+            <select asp-for="CategoryId" asp-items="Model.AvailableCategories" class="form-select">
+                <option value="">@L["Select your specialty"]</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+        <div class="tk-input">
+            <i data-lucide="map-pin"></i>
+            <input asp-for="WorkArea" class="form-control" placeholder="@L["Work Area"]" />
+            <span asp-validation-for="WorkArea" class="text-danger"></span>
+        </div>
+        <div class="tk-input">
+            <i data-lucide="file-text"></i>
+            <textarea asp-for="Bio" class="form-control" rows="2" placeholder="@L["Bio"]"></textarea>
+            <span asp-validation-for="Bio" class="text-danger"></span>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-md-6 tk-input">
+                <i data-lucide="lock"></i>
+                <input asp-for="Password" class="form-control" placeholder="@L["Password"]" autocomplete="new-password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 tk-input">
+                <i data-lucide="shield-check"></i>
+                <input asp-for="ConfirmPassword" class="form-control" placeholder="@L["Confirm Password"]" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="tk-alert tk-alert-info small">
+            <i data-lucide="info"></i>
+            <span>@L["New technician accounts start as Pending. Upload your national ID from your profile for Admin review."]</span>
+        </div>
+
+        <button type="submit" class="btn-tk w-100">@L["Register as Technician"]</button>
+
+        <p class="text-center small mt-4 mb-0">
+            <span class="tk-muted">@L["Already have an account?"]</span>
+            <a asp-action="Login" class="fw-bold">@L["Sign In"]</a>
+        </p>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

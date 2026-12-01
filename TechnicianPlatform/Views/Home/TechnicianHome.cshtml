@@ -1,0 +1,83 @@
+﻿@model TechnicianHomeViewModel
+@{
+    // T-01 / screen 35: stats, active job, latest requests. No online switch and no bidding (ق20).
+    ViewData["Title"] = L["Home"].Value;
+}
+
+<div class="tk-hero text-start" style="text-align:start">
+    <div class="d-flex align-items-center gap-3">
+        <span class="tk-avatar" style="background:rgba(255,255,255,.2)">@(string.IsNullOrEmpty(Model.DisplayName) ? "T" : Model.DisplayName.Substring(0, 1).ToUpper())</span>
+        <div>
+            <div class="small" style="opacity:.8">@L["Welcome back,"]</div>
+            <div class="fw-bold fs-5">@Model.DisplayName</div>
+        </div>
+    </div>
+    <div class="tk-stat-grid mt-4">
+        <div class="tk-stat"><i data-lucide="clipboard-check"></i><strong>@Model.CompletedJobsCount</strong><span>@L["Completed"]</span></div>
+        <div class="tk-stat"><i data-lucide="star"></i><strong>@(Model.AverageRating > 0 ? Model.AverageRating.ToString("0.0") : "—")</strong><span>@L["Rating"]</span></div>
+        <div class="tk-stat"><i data-lucide="banknote"></i><strong>@L["EGP"] @Model.TodayEarnings.ToString("0.##")</strong><span>@L["Today"]</span></div>
+    </div>
+</div>
+
+@if (!Model.HasWorkingHours)
+{
+    <div class="tk-alert tk-alert-warning">
+        <i data-lucide="clock"></i>
+        <span>@L["Set your working hours. Customers cannot find you or send you requests without them."]</span>
+        <a asp-controller="Profile" asp-action="ManageWorkingHours" class="ms-auto fw-bold">@L["Working Hours"]</a>
+    </div>
+}
+
+@if (Model.NoShowCount > 0)
+{
+    <div class="tk-alert tk-alert-danger">
+        <i data-lucide="user-x"></i>
+        <span>@L["Missed appointments"]: @Model.NoShowCount</span>
+    </div>
+}
+
+@if (Model.ApprovalStatus != ApprovalStatus.Approved)
+{
+    <div class="tk-alert tk-alert-warning">
+        <i data-lucide="clock"></i>
+        <span>@L["Your account is not approved yet, so customers cannot see you."]</span>
+        <a asp-controller="TechnicianStatus" asp-action="Index" class="ms-auto fw-bold">@L["View Status"]</a>
+    </div>
+}
+
+@if (Model.ActiveJob != null)
+{
+    <div class="tk-active-job mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <strong>@L["Active job"]</strong>
+            <span class="tk-badge" style="background:rgba(255,255,255,.25);color:#fff">@L[Model.ActiveJob.Status.ToString()]</span>
+        </div>
+        <p class="small mb-3">@Model.ActiveJob.FullName · @Model.ActiveJob.Description</p>
+        <a asp-controller="ServiceRequest" asp-action="Details" asp-route-id="@Model.ActiveJob.Id" class="btn-tk-light w-100 d-block text-center text-decoration-none">@L["Open job"]</a>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="tk-section-title mb-0">@L["Latest requests"]</h2>
+    <a asp-controller="ServiceRequest" asp-action="TechnicianJobs" class="small fw-bold">@L["View all"]</a>
+</div>
+
+@if (Model.Jobs.Any())
+{
+    <div class="tk-card">
+        @foreach (var job in Model.Jobs)
+        {
+            <a class="tk-list-item text-decoration-none text-reset" asp-controller="ServiceRequest" asp-action="Details" asp-route-id="@job.Id">
+                <div class="min-w-0">
+                    <div class="fw-bold">@job.FullName</div>
+                    <div class="tk-muted small text-truncate" style="max-width:420px">@job.Description</div>
+                </div>
+                <partial name="_StatusBadge" model="job.Status" />
+            </a>
+        }
+    </div>
+}
+else
+{
+    <div class="tk-card text-center py-4 tk-muted">@L["No requests yet."]</div>
+}

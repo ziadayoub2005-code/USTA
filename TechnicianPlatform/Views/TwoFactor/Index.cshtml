@@ -1,0 +1,42 @@
+@model TwoFactorIndexViewModel
+@{
+    ViewData["Title"] = L["Two-Factor Authentication"].Value;
+    Layout = "_AuthLayout";
+}
+
+@* The user's two-factor sign-in status (optional for customers and technicians, required for Admins). *@
+<div class="tk-auth-card">
+    <div class="text-center mb-4">
+        <span class="btn-icon mb-3" style="width:64px;height:64px"><i data-lucide="shield-check" class="tk-icon-lg"></i></span>
+        <h1 class="tk-auth-title">@L["Two-Factor Authentication"]</h1>
+        <p class="tk-muted small mb-0">@L["After your password, Taska also asks for a code from an authenticator app on your phone."]</p>
+    </div>
+
+    @if (Model.IsEnabled)
+    {
+        <p class="text-center fw-bold" style="color:var(--success)">@L["Two-factor authentication is on."]</p>
+        <p class="text-center small tk-muted">@L["Recovery codes left:"] <span class="fw-bold">@Model.RecoveryCodesLeft</span></p>
+
+        <form asp-action="RegenerateRecoveryCodes" method="post" class="mt-3">
+            <button type="submit" class="btn-tk-outline w-100">@L["Create new recovery codes"]</button>
+        </form>
+
+        @if (Model.IsRequired)
+        {
+            <p class="text-center small tk-muted mt-3 mb-0">@L["Two-factor authentication is required for Admin accounts."]</p>
+        }
+        else
+        {
+            <form asp-action="Disable" method="post" class="mt-3">
+                <button type="submit" class="btn-tk-danger w-100">@L["Turn off two-factor authentication"]</button>
+            </form>
+        }
+    }
+    else
+    {
+        <p class="text-center fw-bold tk-muted">@L["Two-factor authentication is off."]</p>
+        <a asp-action="Setup" class="btn-tk w-100 mt-2 text-center">@L["Turn on two-factor authentication"]</a>
+    }
+
+    <p class="text-center small mt-4 mb-0"><a asp-controller="Home" asp-action="Index">@L["Back to Home"]</a></p>
+</div>

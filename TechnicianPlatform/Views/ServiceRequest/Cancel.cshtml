@@ -1,0 +1,46 @@
+﻿@model CancelRequestViewModel
+@{
+    // BR-12: cancel while Pending, Scheduled or InProgress; reason optional. BR-13 notice for technicians.
+    ViewData["Title"] = L["Cancel Request"].Value;
+}
+
+<div class="tk-topbar">
+    <div class="d-flex align-items-center gap-2">
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn-icon"><i data-lucide="arrow-left" class="tk-flip-rtl"></i></a>
+        <h1 class="tk-page-title">@L["Cancel Request"] <span class="font-mono">#@Model.Id</span></h1>
+    </div>
+</div>
+
+<div class="tk-card" style="max-width:640px">
+    <p class="p-3 rounded-4 mb-4" style="background:var(--surface-alt)">@Model.Description</p>
+
+    @if (Model.WillCountTowardsCancellations)
+    {
+        <div class="tk-alert tk-alert-warning">
+            <i data-lucide="alert-triangle"></i>
+            <span>@L["This job was already accepted: cancelling it adds 1 to your cancellations count shown on your profile. Your rating does not change."]</span>
+        </div>
+    }
+
+    <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" novalidate>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Description" />
+        <input type="hidden" asp-for="IsTechnician" />
+        <input type="hidden" asp-for="WillCountTowardsCancellations" />
+
+        <div class="mb-4">
+            <label asp-for="CancellationReason" class="form-label">@L["Cancellation Reason"] (@L["optional"])</label>
+            <textarea asp-for="CancellationReason" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="CancellationReason" class="text-danger small"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger flex-grow-1 fw-bold" style="border-radius:var(--radius);padding:12px">@L["Confirm Cancellation"]</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn-tk-outline">@L["Back"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,30 @@
+﻿@model TechnicianPlatform.DAL.Entities.ServiceRequest
+@{
+    // A-05 / screen 05: request details for the Admin.
+    ViewData["Title"] = L["Request"].Value + " #" + Model.Id;
+}
+
+<div class="tk-topbar">
+    <div class="d-flex align-items-center gap-2">
+        <a asp-action="Requests" class="btn-icon"><i data-lucide="arrow-left" class="tk-flip-rtl"></i></a>
+        <h1 class="tk-page-title">@L["Request"] <span class="font-mono">#@Model.Id</span></h1>
+    </div>
+    <partial name="_StatusBadge" model="Model.Status" />
+</div>
+
+<div class="tk-card" style="max-width:760px">
+    <div class="tk-list-item"><span class="tk-muted">@L["Customer"]</span><strong>@Model.Customer?.FullName <span class="font-mono tk-muted small">@Model.Customer?.PhoneNumber</span></strong></div>
+    <div class="tk-list-item"><span class="tk-muted">@L["Technician"]</span><strong>@Model.TechnicianProfile?.DisplayName</strong></div>
+    <div class="tk-list-item"><span class="tk-muted">@L["Category"]</span><strong>@L[Model.TechnicianProfile?.Category?.Name ?? ""]</strong></div>
+    <div class="tk-list-item d-block"><span class="tk-muted d-block">@L["Problem Description"]</span>@Model.Description</div>
+    <div class="tk-list-item"><span class="tk-muted">@L["Service Location"]</span><span class="font-mono small">@Model.Latitude.ToString("0.00000", CultureInfo.InvariantCulture), @Model.Longitude.ToString("0.00000", CultureInfo.InvariantCulture)</span></div>
+    <div class="tk-list-item"><span class="tk-muted">@L["Final Price"]</span><strong class="font-mono">@(Model.FinalPrice.HasValue ? L["EGP"].Value + " " + Model.FinalPrice.Value.ToString("0.##") : "—")</strong></div>
+    <div class="tk-list-item"><span class="tk-muted">@L["Payment"]</span><span>@(Model.Payment != null ? L[Model.Payment.Method.ToString()].Value + " · " + L["EGP"].Value + " " + Model.Payment.Amount.ToString("0.##") : "—")</span></div>
+    <div class="tk-list-item"><span class="tk-muted">@L["Rating"]</span><span class="tk-stars">@(Model.Review != null ? new string('★', Model.Review.Stars) : "—")</span></div>
+    @if (Model.Status == RequestStatus.Cancelled)
+    {
+        <div class="tk-list-item"><span class="tk-muted">@L["Cancelled by"]</span><span>@Model.CancelledByUser?.FullName</span></div>
+        <div class="tk-list-item"><span class="tk-muted">@L["Reason"]</span><span>@(Model.CancellationReason ?? "—")</span></div>
+    }
+    <div class="tk-list-item"><span class="tk-muted">@L["Date"]</span><span>@DateText.DateTime(Model.CreatedAt)</span></div>
+</div>

@@ -1,0 +1,41 @@
+﻿@model TechnicianPlatform.BLL.DTOs.PagedResult<TechnicianPlatform.DAL.Entities.Payment>
+@{
+    // A-13 / screen 13: recorded payments (cash or simulated). No refunds in the MVP.
+    ViewData["Title"] = L["Payments"].Value;
+    var pager = new PagerViewModel { Action = "Payments", Page = Model.Page, TotalPages = Model.TotalPages };
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["Payments"]</h1>
+        <p class="tk-page-sub">@Model.TotalCount @L["payment(s)"]</p>
+    </div>
+</div>
+
+<div class="tk-card">
+    @if (Model.Items.Any())
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>@L["Request"]</th><th>@L["Customer"]</th><th>@L["Payment Method"]</th><th>@L["Amount"]</th><th>@L["Paid At"]</th></tr></thead>
+                <tbody>
+                    @foreach (var p in Model.Items)
+                    {
+                        <tr>
+                            <td><a asp-action="RequestDetails" asp-route-id="@p.ServiceRequestId" class="font-mono fw-bold">#@p.ServiceRequestId</a></td>
+                            <td>@p.ServiceRequest?.Customer?.FullName</td>
+                            <td><span class="tk-badge tk-badge-@(p.Method == PaymentMethod.Cash ? "pending" : "accepted")">@L[p.Method.ToString()]</span></td>
+                            <td class="font-mono fw-bold" style="color:var(--success)">@L["EGP"] @p.Amount.ToString("0.##")</td>
+                            <td class="tk-muted small">@DateText.DateTime(p.PaidAt)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="tk-muted text-center py-4 mb-0">@L["No payments yet."]</p>
+    }
+</div>
+<partial name="_Pager" model="pager" />

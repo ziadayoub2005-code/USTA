@@ -1,0 +1,67 @@
+@model TwoFactorSetupViewModel
+@{
+    ViewData["Title"] = L["Set up two-factor authentication"].Value;
+    Layout = "_AuthLayout";
+}
+
+@* Scan the QR code (or type the key) in an authenticator app, then type the 6-digit code it shows. *@
+<div class="tk-auth-card">
+    <div class="text-center mb-3">
+        <span class="btn-icon mb-3" style="width:64px;height:64px"><i data-lucide="shield-check" class="tk-icon-lg"></i></span>
+        <h1 class="tk-auth-title">@L["Set up two-factor authentication"]</h1>
+        @if (Model.IsRequired)
+        {
+            <p class="small mb-0" style="color:var(--danger)">@L["Two-factor authentication is required for Admin accounts."]</p>
+        }
+    </div>
+
+    <ol class="small ps-3">
+        <li class="mb-2">@L["Install an authenticator app on your phone, such as Google Authenticator or Microsoft Authenticator."]</li>
+        <li class="mb-2">@L["In the app, add an account and scan this QR code."]</li>
+    </ol>
+
+    <div class="text-center mb-3">
+        <div id="qrCode" data-uri="@Model.AuthenticatorUri" class="d-inline-block p-2 rounded" style="background:#fff"></div>
+    </div>
+
+    <p class="small tk-muted mb-1">@L["Cannot scan it? Type this key in the app instead:"]</p>
+    <p class="text-center fw-bold mb-3" dir="ltr" style="letter-spacing:1px"><code>@Model.SharedKey</code></p>
+
+    <ol class="small ps-3" start="3">
+        <li class="mb-2">@L["Enter the 6-digit code the app shows."]</li>
+    </ol>
+
+    <form asp-action="Setup" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <div class="tk-input">
+            <i data-lucide="key-round"></i>
+            <input asp-for="Code" class="form-control" placeholder="@L["Verification Code"]" autocomplete="one-time-code" inputmode="numeric" maxlength="7" />
+            <span asp-validation-for="Code" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-tk w-100 mt-2">@L["Verify and turn on"]</button>
+    </form>
+
+    @if (Model.IsRequired)
+    {
+        <form asp-controller="Account" asp-action="Logout" method="post" class="text-center mt-3">
+            <button type="submit" class="btn btn-link small">@L["Sign Out"]</button>
+        </form>
+    }
+    else
+    {
+        <p class="text-center small mt-3 mb-0"><a asp-action="Index">@L["Cancel"]</a></p>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/qrcodejs/qrcode.min.js"></script>
+    <script>
+        (function () {
+            var box = document.getElementById("qrCode");
+            new QRCode(box, { text: box.getAttribute("data-uri"), width: 180, height: 180 });
+        })();
+    </script>
+}

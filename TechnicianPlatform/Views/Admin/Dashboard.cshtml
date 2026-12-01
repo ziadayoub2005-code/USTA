@@ -1,0 +1,43 @@
+@model AdminDashboardViewModel
+@{
+    // A-01 / screen 02 (MVP figures only, OQ-15 open): KPI cards + latest 10 requests.
+    ViewData["Title"] = L["Dashboard"].Value;
+    var s = Model.Stats;
+    var cards = new (string Icon, string Color, string Value, string Label)[]
+    {
+        ("users", "var(--admin-accent)", s.CustomersCount.ToString(), "Customers"),
+        ("hard-hat", "var(--success)", s.TechniciansCount.ToString(), "Technicians"),
+        ("clipboard-list", "var(--info)", s.TotalRequests.ToString(), "Total Requests"),
+        ("hourglass", "var(--warning)", s.PendingRequests.ToString(), "Pending"),
+        ("loader", "var(--purple)", s.ActiveRequests.ToString(), "Active Requests"),
+        ("check-circle-2", "var(--success)", s.CompletedRequests.ToString(), "Completed"),
+        ("banknote", "var(--warning)", L["EGP"].Value + " " + s.TotalRevenue.ToString("0.##"), "Total Revenue")
+    };
+}
+
+<div class="tk-topbar">
+    <div>
+        <h1 class="tk-page-title">@L["Dashboard"]</h1>
+        <p class="tk-page-sub">@L["Here is what is happening on the platform."]</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    @foreach (var card in cards)
+    {
+        <div class="col-sm-6 col-xl-3">
+            <div class="tk-card tk-kpi">
+                <span class="tk-kpi-icon" style="background:color-mix(in srgb, @card.Color 15%, transparent);color:@card.Color"><i data-lucide="@card.Icon"></i></span>
+                <div><strong class="font-mono">@card.Value</strong><span>@L[card.Label]</span></div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="tk-card">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="tk-section-title mb-0">@L["Recent Requests"]</h2>
+        <a asp-action="Requests" class="small fw-bold">@L["View all"]</a>
+    </div>
+    <partial name="_RequestsTable" model="Model.RecentRequests" />
+</div>
