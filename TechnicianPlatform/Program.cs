@@ -228,6 +228,17 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Security headers on every response: the site cannot be shown inside another site's frame (clickjacking),
+// the browser does not guess file types, and other sites only see our domain in the Referer.
+app.Use(async (context, next) =>
+{
+    var headers = context.Response.Headers;
+    headers["X-Frame-Options"] = "DENY";
+    headers["X-Content-Type-Options"] = "nosniff";
+    headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    await next();
+});
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
