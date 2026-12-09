@@ -1,4 +1,4 @@
-﻿// Taska: theme switch (Light / Dark) and icons.
+﻿// Usta: theme switch (Light / Dark) and icons.
 // The theme is kept in the browser (localStorage) and applied in <head> before the page paints.
 (function () {
     function setTheme(theme) {

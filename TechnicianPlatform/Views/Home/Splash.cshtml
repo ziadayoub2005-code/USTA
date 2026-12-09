@@ -14,9 +14,18 @@
         <div class="d-flex justify-content-end gap-2 p-3"><partial name="_Preferences" /></div>
 
         <div class="tk-splash-hero">
-            <div class="tk-logo tk-logo-lg"><partial name="_Logo" model="@("white")" /></div>
-            <div class="tk-splash-tag">@L["Home services on demand"]</div>
+            <h1 class="tk-logo tk-logo-lg m-0"><partial name="_Logo" model="@("white")" /></h1>
+            <p class="tk-splash-tag">@L["Home services on demand"]</p>
+            @* The five seeded trades, with the same icons as the category cards on the customer home. *@
+            <div class="tk-splash-trades">
+                <span><i data-lucide="droplet"></i>@L["Plumbing"]</span>
+                <span><i data-lucide="zap"></i>@L["Electricity"]</span>
+                <span><i data-lucide="hammer"></i>@L["Carpentry"]</span>
+                <span><i data-lucide="snowflake"></i>@L["Air Conditioning"]</span>
+                <span><i data-lucide="flame"></i>@L["Gas"]</span>
+            </div>
         </div>
+        <div class="tk-tape" aria-hidden="true"></div>
 
         <div class="tk-splash-panel">
             <h2>@L["Book a Technician In Minutes."]</h2>

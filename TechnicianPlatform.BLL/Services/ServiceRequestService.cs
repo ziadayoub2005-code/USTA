@@ -493,7 +493,7 @@ namespace TechnicianPlatform.BLL.Services
 
             var quote = GetPaymentQuote(request.FinalPrice.Value);
             var url = await _paymentGateway.CreateCheckoutUrlAsync(new CheckoutRequest(
-                CheckoutPurpose.Request, requestId, quote.FinalPrice, $"Taska request #{requestId}", successUrl, cancelUrl));
+                CheckoutPurpose.Request, requestId, quote.FinalPrice, $"Usta request #{requestId}", successUrl, cancelUrl));
             return ServiceResult<string>.Success(url);
         }
 

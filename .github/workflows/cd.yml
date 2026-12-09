@@ -1,0 +1,37 @@
+name: CD
+
+# Publishes the site to MonsterASP after CI passes on main (or by hand from the Actions tab).
+on:
+  workflow_run:
+    workflows: [ CI ]
+    types: [ completed ]
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet publish TechnicianPlatform/TechnicianPlatform.csproj -c Release -o publish
+      - name: Deploy to MonsterASP (Web Deploy)
+        shell: pwsh
+        env:
+          SITE: ${{ secrets.MONSTERASP_SITE }}
+          PASSWORD: ${{ secrets.MONSTERASP_PASSWORD }}
+        run: |
+          $exe = "C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe"
+          if (-not (Test-Path $exe)) { choco install webdeploy -y --no-progress }
+          # App_Data (documents, request photos, sign-in keys) and wwwroot/uploads are never touched by a deploy.
+          & $exe -verb:sync "-source:contentPath=$PWD\publish" `
+            "-dest:contentPath=$env:SITE,computerName=https://$env:SITE.siteasp.net:8172/msdeploy.axd?site=$env:SITE,userName=$env:SITE,password=$env:PASSWORD,authtype=Basic,includeAcls=False" `
+            -allowUntrusted -enableRule:AppOffline -enableRule:DoNotDeleteRule `
+            "-skip:objectName=dirPath,absolutePath=App_Data" "-skip:objectName=dirPath,absolutePath=wwwroot\\uploads" `
+            -disableLink:AppPoolExtension -disableLink:ContentExtension -disableLink:CertificateExtension
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

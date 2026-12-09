@@ -42,7 +42,7 @@ namespace TechnicianPlatform.BLL.Services
                 return ServiceResult<string>.Failure("The amount must be between 50 and 100000 EGP.");
 
             var url = await _paymentGateway.CreateCheckoutUrlAsync(new CheckoutRequest(
-                CheckoutPurpose.TopUp, userId, Math.Round(amount, 2), "Taska wallet top-up", successUrl, cancelUrl));
+                CheckoutPurpose.TopUp, userId, Math.Round(amount, 2), "Usta wallet top-up", successUrl, cancelUrl));
             return ServiceResult<string>.Success(url);
         }
 

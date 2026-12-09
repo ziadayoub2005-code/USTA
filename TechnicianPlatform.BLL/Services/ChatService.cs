@@ -9,7 +9,7 @@ namespace TechnicianPlatform.BLL.Services
 {
     // In-request chat between the customer and the technician (BR-17, changed by team decision):
     // open from the moment the request is sent (Pending) so they can agree on the appointment, until it ends;
-    // read-only afterwards. Contact details or moving the conversation outside Taska are refused and reported to the Admins.
+    // read-only afterwards. Contact details or moving the conversation outside Usta are refused and reported to the Admins.
     public class ChatService : IChatService
     {
         private const int MaxBodyLength = 2000;
@@ -64,12 +64,12 @@ namespace TechnicianPlatform.BLL.Services
             if (!IsOpen(request.Status))
                 return ServiceResult.Failure("Chat is closed for this request.");
 
-            // Team decision: no contact outside Taska. The message is not saved and the Admins are told at once.
+            // Team decision: no contact outside Usta. The message is not saved and the Admins are told at once.
             if (ChatContentFilter.ContainsContactInfo(body))
             {
                 await _notificationService.NotifyAdminsAsync(
-                    "A user tried to share contact details or move the conversation outside Taska.", request.Id, true);
-                return ServiceResult.Failure("Sharing phone numbers, emails, links or other apps is not allowed. Keep the conversation inside Taska.");
+                    "A user tried to share contact details or move the conversation outside Usta.", request.Id, true);
+                return ServiceResult.Failure("Sharing phone numbers, emails, links or other apps is not allowed. Keep the conversation inside Usta.");
             }
 
             bool senderIsTechnician = senderId == request.TechnicianProfile.UserId;

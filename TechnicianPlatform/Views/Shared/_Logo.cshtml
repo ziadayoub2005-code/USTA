@@ -1,15 +1,21 @@
 @model string
 @*
-    TASKA logo (taken from the UI screenshots PDF). Model = "auto" (default): navy in light mode, white in dark mode.
+    USTA (أسطى) logo, brand "H" family (December 2026): every letter is a tool. U = sink trap pipe, S = cable with a plug, T = hammer, A = ladder.
+    Model = "auto" (default): navy wordmark in light mode, white wordmark in dark mode.
     Model = "white": always white, for dark backgrounds (splash, dark card).
+    Model = "mark": the square app icon (the U pipe on yellow).
     Size comes from the parent class (.tk-logo-sm / .tk-logo-md / .tk-logo-lg).
 *@
 @if (Model == "white")
 {
-    <img src="~/images/taska-logo-white.png" alt="Taska" class="tk-logo-img" />
+    <img src="~/images/usta-logo-white.svg" alt="@L["Usta"]" class="tk-logo-img" />
+}
+else if (Model == "mark")
+{
+    <img src="~/images/usta-mark.svg" alt="@L["Usta"]" class="tk-logo-img tk-logo-mark" />
 }
 else
 {
-    <img src="~/images/taska-logo-navy.png" alt="Taska" class="tk-logo-img tk-logo-navy" />
-    <img src="~/images/taska-logo-white.png" alt="Taska" class="tk-logo-img tk-logo-white" />
+    <img src="~/images/usta-logo.svg" alt="@L["Usta"]" class="tk-logo-img tk-logo-navy" />
+    <img src="~/images/usta-logo-white.svg" alt="" class="tk-logo-img tk-logo-white" />
 }

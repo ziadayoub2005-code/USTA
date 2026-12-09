@@ -480,8 +480,8 @@
   <data name="Join as Technician" xml:space="preserve">
     <value>انضم كفني</value>
   </data>
-  <data name="Join Taska" xml:space="preserve">
-    <value>انضم إلى Taska</value>
+  <data name="Join Usta" xml:space="preserve">
+    <value>انضم إلى أسطى</value>
   </data>
   <data name="Joined" xml:space="preserve">
     <value>تاريخ الانضمام</value>
@@ -1047,8 +1047,8 @@
   <data name="This chat is read-only now." xml:space="preserve">
     <value>هذه المحادثة للقراءة فقط الآن.</value>
   </data>
-  <data name="You will be taken to Stripe's secure page to pay by card. Card details are never entered on Taska." xml:space="preserve">
-    <value>هيتم تحويلك لصفحة Stripe الآمنة للدفع بالبطاقة. بيانات البطاقة لا تُكتب على Taska أبدًا.</value>
+  <data name="You will be taken to Stripe's secure page to pay by card. Card details are never entered on Usta." xml:space="preserve">
+    <value>هيتم تحويلك لصفحة Stripe الآمنة للدفع بالبطاقة. بيانات البطاقة لا تُكتب على أسطى أبدًا.</value>
   </data>
   <data name="This is the amount the customer will pay." xml:space="preserve">
     <value>هذا هو المبلغ الذي سيدفعه العميل.</value>
@@ -1140,8 +1140,8 @@
   <data name="Welcome back," xml:space="preserve">
     <value>مرحبًا بعودتك،</value>
   </data>
-  <data name="Welcome to Taska" xml:space="preserve">
-    <value>مرحبًا بك في Taska</value>
+  <data name="Welcome to Usta" xml:space="preserve">
+    <value>مرحبًا بك في أسطى</value>
   </data>
   <data name="Work Area" xml:space="preserve">
     <value>منطقة العمل</value>
@@ -1353,8 +1353,8 @@
   <data name="Two-Factor Authentication" xml:space="preserve">
     <value>التحقق بخطوتين</value>
   </data>
-  <data name="Open your authenticator app and enter the 6-digit code for Taska." xml:space="preserve">
-    <value>افتح تطبيق المصادقة وأدخل الرمز المكوّن من 6 أرقام الخاص بـ Taska.</value>
+  <data name="Open your authenticator app and enter the 6-digit code for Usta." xml:space="preserve">
+    <value>افتح تطبيق المصادقة وأدخل الرمز المكوّن من 6 أرقام الخاص بأسطى.</value>
   </data>
   <data name="Verify" xml:space="preserve">
     <value>تحقق</value>
@@ -1398,8 +1398,8 @@
   <data name="I saved my codes, continue" xml:space="preserve">
     <value>حفظت الرموز، متابعة</value>
   </data>
-  <data name="After your password, Taska also asks for a code from an authenticator app on your phone." xml:space="preserve">
-    <value>بعد كلمة المرور، يطلب Taska أيضًا رمزًا من تطبيق المصادقة على هاتفك.</value>
+  <data name="After your password, Usta also asks for a code from an authenticator app on your phone." xml:space="preserve">
+    <value>بعد كلمة المرور، يطلب أسطى أيضًا رمزًا من تطبيق المصادقة على هاتفك.</value>
   </data>
   <data name="Two-factor authentication is on." xml:space="preserve">
     <value>التحقق بخطوتين مفعّل.</value>
@@ -1440,8 +1440,8 @@
   <data name="We sent a new confirmation link to your email." xml:space="preserve">
     <value>أرسلنا رابط تأكيد جديدًا إلى بريدك الإلكتروني.</value>
   </data>
-  <data name="Welcome to Taska! Please confirm your email address by clicking the button below." xml:space="preserve">
-    <value>مرحبًا بك في Taska! من فضلك أكّد بريدك الإلكتروني بالضغط على الزر بالأسفل.</value>
+  <data name="Welcome to Usta! Please confirm your email address by clicking the button below." xml:space="preserve">
+    <value>مرحبًا بك في أسطى! من فضلك أكّد بريدك الإلكتروني بالضغط على الزر بالأسفل.</value>
   </data>
   <data name="Confirm Email" xml:space="preserve">
     <value>تأكيد البريد الإلكتروني</value>
@@ -1449,8 +1449,8 @@
   <data name="If you did not create this account, you can ignore this email." xml:space="preserve">
     <value>إذا لم تنشئ هذا الحساب، يمكنك تجاهل هذه الرسالة.</value>
   </data>
-  <data name="Confirm your Taska email" xml:space="preserve">
-    <value>أكّد بريدك الإلكتروني على Taska</value>
+  <data name="Confirm your Usta email" xml:space="preserve">
+    <value>أكّد بريدك الإلكتروني على أسطى</value>
   </data>
   <data name="Confirm your email" xml:space="preserve">
     <value>أكّد بريدك الإلكتروني</value>
@@ -1458,8 +1458,8 @@
   <data name="We sent a confirmation link to:" xml:space="preserve">
     <value>أرسلنا رابط التأكيد إلى:</value>
   </data>
-  <data name="Open the link in the email to start using Taska. Check your spam folder if you do not see it." xml:space="preserve">
-    <value>افتح الرابط الموجود في الرسالة لتبدأ استخدام Taska. راجع مجلد الرسائل غير المرغوب فيها إذا لم تجدها.</value>
+  <data name="Open the link in the email to start using Usta. Check your spam folder if you do not see it." xml:space="preserve">
+    <value>افتح الرابط الموجود في الرسالة لتبدأ استخدام أسطى. راجع مجلد الرسائل غير المرغوب فيها إذا لم تجدها.</value>
   </data>
   <data name="I have confirmed my email" xml:space="preserve">
     <value>أكّدت بريدي الإلكتروني</value>
@@ -1473,8 +1473,8 @@
   <data name="Link not valid" xml:space="preserve">
     <value>الرابط غير صالح</value>
   </data>
-  <data name="Your email address is confirmed. You can now use Taska." xml:space="preserve">
-    <value>تم تأكيد بريدك الإلكتروني. يمكنك الآن استخدام Taska.</value>
+  <data name="Your email address is confirmed. You can now use Usta." xml:space="preserve">
+    <value>تم تأكيد بريدك الإلكتروني. يمكنك الآن استخدام أسطى.</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>متابعة</value>
@@ -1500,14 +1500,14 @@
   <data name="New Password" xml:space="preserve">
     <value>كلمة المرور الجديدة</value>
   </data>
-  <data name="We received a request to reset your Taska password. Click the button below to choose a new one." xml:space="preserve">
-    <value>وصلنا طلب لإعادة تعيين كلمة مرورك على Taska. اضغط على الزر بالأسفل لاختيار كلمة مرور جديدة.</value>
+  <data name="We received a request to reset your Usta password. Click the button below to choose a new one." xml:space="preserve">
+    <value>وصلنا طلب لإعادة تعيين كلمة مرورك على أسطى. اضغط على الزر بالأسفل لاختيار كلمة مرور جديدة.</value>
   </data>
   <data name="If you did not ask for this, you can ignore this email; your password stays the same." xml:space="preserve">
     <value>إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة؛ كلمة مرورك لن تتغير.</value>
   </data>
-  <data name="Reset your Taska password" xml:space="preserve">
-    <value>إعادة تعيين كلمة مرورك على Taska</value>
+  <data name="Reset your Usta password" xml:space="preserve">
+    <value>إعادة تعيين كلمة مرورك على أسطى</value>
   </data>
   <data name="If an account exists for this email, we sent a password reset link to it." xml:space="preserve">
     <value>إذا كان هناك حساب بهذا البريد الإلكتروني، فقد أرسلنا إليه رابط إعادة تعيين كلمة المرور.</value>
@@ -1614,8 +1614,11 @@
   <data name="A technician did not arrive at a confirmed appointment." xml:space="preserve">
     <value>فني لم يحضر في ميعاد مؤكد.</value>
   </data>
-  <data name="A user tried to share contact details or move the conversation outside Taska." xml:space="preserve">
-    <value>مستخدم حاول مشاركة بيانات تواصل أو نقل المحادثة خارج Taska.</value>
+  <data name="A user tried to share contact details or move the conversation outside Usta." xml:space="preserve">
+    <value>مستخدم حاول مشاركة بيانات تواصل أو نقل المحادثة خارج أسطى.</value>
+  </data>
+  <data name="A user tried to share contact details or move the conversation outside Usta." xml:space="preserve">
+    <value>مستخدم حاول مشاركة بيانات تواصل أو نقل المحادثة خارج أسطى.</value>
   </data>
   <data name="You have a new chat message." xml:space="preserve">
     <value>وصلتك رسالة جديدة في المحادثة.</value>
@@ -1689,8 +1692,8 @@
   <data name="Finish your current job first." xml:space="preserve">
     <value>أنهِ الشغل الحالي أولًا.</value>
   </data>
-  <data name="Sharing phone numbers, emails, links or other apps is not allowed. Keep the conversation inside Taska." xml:space="preserve">
-    <value>غير مسموح بمشاركة أرقام الهاتف أو الإيميلات أو الروابط أو تطبيقات أخرى. خلّي المحادثة داخل Taska.</value>
+  <data name="Sharing phone numbers, emails, links or other apps is not allowed. Keep the conversation inside Usta." xml:space="preserve">
+    <value>غير مسموح بمشاركة أرقام الهاتف أو الإيميلات أو الروابط أو تطبيقات أخرى. خلّي المحادثة داخل أسطى.</value>
   </data>
   <data name="The password is not correct." xml:space="preserve">
     <value>كلمة المرور غير صحيحة.</value>
@@ -1833,8 +1836,8 @@
   <data name="Request again" xml:space="preserve">
     <value>اطلبه مرة أخرى</value>
   </data>
-  <data name="Agree on the appointment here. Sharing phone numbers or moving the conversation outside Taska is not allowed." xml:space="preserve">
-    <value>اتفقوا على الميعاد هنا. غير مسموح بمشاركة أرقام الهاتف أو نقل المحادثة خارج Taska.</value>
+  <data name="Agree on the appointment here. Sharing phone numbers or moving the conversation outside Usta is not allowed." xml:space="preserve">
+    <value>اتفقوا على الميعاد هنا. غير مسموح بمشاركة أرقام الهاتف أو نقل المحادثة خارج أسطى.</value>
   </data>
   <data name="Photos of the problem" xml:space="preserve">
     <value>صور المشكلة</value>
@@ -1920,8 +1923,8 @@
   <data name="Balance" xml:space="preserve">
     <value>الرصيد</value>
   </data>
-  <data name="You owe the platform money. Add money to your wallet to keep using Taska." xml:space="preserve">
-    <value>عليك مبلغ للمنصة. أضف رصيدًا لمحفظتك لتكمل استخدام Taska.</value>
+  <data name="You owe the platform money. Add money to your wallet to keep using Usta." xml:space="preserve">
+    <value>عليك مبلغ للمنصة. أضف رصيدًا لمحفظتك لتكمل استخدام أسطى.</value>
   </data>
   <data name="Add money by card (EGP)" xml:space="preserve">
     <value>إضافة رصيد بالبطاقة (جنيه)</value>
@@ -2060,5 +2063,8 @@
   </data>
   <data name="minimum 50" xml:space="preserve">
     <value>الحد الأدنى 50</value>
+  </data>
+  <data name="Usta" xml:space="preserve">
+    <value>أسطى</value>
   </data>
 </root>

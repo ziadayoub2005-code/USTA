@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace TechnicianPlatform.BLL.Helpers
 {
-    // Team decision: customer and technician talk only inside Taska. A chat message that shares a phone number,
+    // Team decision: customer and technician talk only inside Usta. A chat message that shares a phone number,
     // an email, a link or asks to move to another app is refused, and the Admins are notified at once.
     public static class ChatContentFilter
     {

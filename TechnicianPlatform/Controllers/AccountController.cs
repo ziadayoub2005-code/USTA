@@ -353,12 +353,12 @@ namespace TechnicianPlatform.Controllers
                 var link = Url.Action(nameof(ResetPassword), "Account", new { email = user.Email, code = EncodeToken(token) }, Request.Scheme)!;
 
                 var body = EmailBody(
-                    this.Localize("We received a request to reset your Taska password. Click the button below to choose a new one."),
+                    this.Localize("We received a request to reset your Usta password. Click the button below to choose a new one."),
                     this.Localize("Reset Password"),
                     link,
                     this.Localize("If you did not ask for this, you can ignore this email; your password stays the same."));
 
-                if (!await _emailService.SendAsync(user.Email!, this.Localize("Reset your Taska password"), body))
+                if (!await _emailService.SendAsync(user.Email!, this.Localize("Reset your Usta password"), body))
                 {
                     TempData["ErrorMessage"] = "We could not send the email. Please try again later.";
                     return RedirectToAction(nameof(ForgotPassword));
@@ -655,9 +655,9 @@ namespace TechnicianPlatform.Controllers
             var dir = System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
             return
                 $"<div dir=\"{html.Encode(dir)}\" style=\"font-family:Arial,sans-serif;font-size:15px;color:#1f2937;max-width:520px\">" +
-                "<h2 style=\"color:#385270\">Taska</h2>" +
+                "<h2 style=\"color:#1D2B44\">Usta · أسطى</h2>" +
                 $"<p>{html.Encode(intro)}</p>" +
-                $"<p><a href=\"{html.Encode(link)}\" style=\"display:inline-block;background:#385270;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none\">{html.Encode(buttonText)}</a></p>" +
+                $"<p><a href=\"{html.Encode(link)}\" style=\"display:inline-block;background:#FFC400;color:#1D2B44;font-weight:bold;padding:10px 22px;border-radius:8px;text-decoration:none\">{html.Encode(buttonText)}</a></p>" +
                 $"<p style=\"color:#6b7280;font-size:13px\">{html.Encode(note)}</p>" +
                 "</div>";
         }

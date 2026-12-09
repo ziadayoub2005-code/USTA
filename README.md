@@ -1,65 +1,59 @@
-# Taska — Engineering Deliverables & University Documentation
+<p align="center">
+  <img src="TechnicianPlatform/wwwroot/images/usta-logo.svg" alt="Usta" width="260">
+</p>
 
-Welcome to the central documentation hub for **Taska** (**TASKA** / **taska.io**).
+# Usta (أسطى)
 
-This directory houses all engineering specifications, system architecture documentation, project management backlogs, UI/UX interaction design maps, and repository setup instructions required for university and academic evaluation.
+A web platform that connects customers with verified technicians near them. A customer picks a service (electricity, plumbing, air conditioning, gas, carpentry), shares his location and sees the approved technicians nearest to him. He sends a request, agrees on an appointment and a price in the chat, pays by card or cash, and rates the job. An Admin reviews every technician before he becomes visible and supervises the platform.
 
----
+Graduation project, 6 students, 3 weeks, built from scratch in ASP.NET Core (.NET 8). Arabic and English, light and dark themes.
 
-## Deliverables Directory Structure
+## Roles
+
+| Role | What they do |
+| --- | --- |
+| Customer | Search nearby technicians, send and cancel requests, chat, pay (cash or card), rate, complain, wallet |
+| Technician | Build a profile (services, prices, photos, working hours, documents), wait for approval, handle requests, confirm cash, wallet |
+| Admin | Approve / reject / suspend technicians, manage categories, customers, requests, payments, reviews and complaints, statistics, decisions log |
+
+## Main features
+
+- Registration and login by email or phone, Google sign-in, password reset by email, two-factor sign-in (required for Admins)
+- Nearby search by category, name and browser location, nearest first, with live availability (working hours, busy)
+- Request lifecycle: Pending → Scheduled (appointment and estimated price agreed in the chat) → InProgress → Completed, with Rejected, Cancelled, Expired (30 minutes without an answer) and NoShow
+- In-app chat; phone numbers, emails, links and other apps are refused and reported to the Admins
+- Notifications: bell and email
+- Card payments with Stripe Checkout (test mode) confirmed by a signed webhook, cash confirmed by the technician
+- 10% platform commission from the technician, wallets with top-up and withdrawal (Stripe Connect)
+- Ratings, complaints, account deletion with Admin restore, Admin decisions log
+
+## Tech stack
+
+ASP.NET Core MVC (.NET 8) · SQL Server · Entity Framework Core 8 (Code First) · ASP.NET Core Identity · FluentValidation · Stripe.net · Bootstrap 5 · xUnit + Moq · GitHub Actions (CI + CD) · MonsterASP.NET hosting
+
+N-Tier: `TechnicianPlatform` (Web), `TechnicianPlatform.BLL` (business rules), `TechnicianPlatform.DAL` (data access), `TechnicianPlatform.Tests` (103 unit tests).
+
+## Run it
 
 ```
-documentation/
-├── README.md                                                      # Central documentation index (this file)
-│
-├── SRS/                                                           # Deliverable 3: Software Requirements Specification (MVP)
-│   └── Technician-Services-Platform-SRS-MVP.pdf                   # MVP SRS specification (42 active FRs, BRs, NFRs, Open Questions)
-│
-├── Classes/                                                       # Domain Model & Class Specifications
-│   └── Technician-Services-Platform-Classes-Specifications.pdf    # 13 MVP classes, enums, attributes, relationships, FR/BR mapping
-│
-├── UI-UX/                                                         # Deliverable 4: UI/UX Design & Architecture
-│   ├── UI-UX.md                                                   # Design tokens, color system, component catalog, screen specs
-│   ├── User-Flows.md                                              # Complete sequence & interaction journey maps
-│   └── Sitemap.md                                                 # Information architecture & route mapping
-│
-├── Project-Management/                                            # Deliverable 2: Agile Project Management (Jira / Trello)
-│   ├── Trello-Jira-Backlog.md                                     # Epics, User Stories, Acceptance Criteria, Kanban Board
-│   └── tasks.csv                                                  # Direct importable CSV for Jira / Trello / Linear
-│
-└── Repository/                                                    # Deliverable 1: Repository Technical Documentation
-    └── Repository-Documentation.md                                # Codebase anatomy, environment, APIs, WebSockets, DB schema
+dotnet ef database update --project TechnicianPlatform.DAL --startup-project TechnicianPlatform
+dotnet run --project TechnicianPlatform
+dotnet test TechnicianPlatform.Tests
 ```
 
----
+Secrets (Gmail, Google, Stripe) go in User Secrets, never in Git. Full setup: [Repository documentation](Repository/Repository-Documentation.md).
 
-## Deliverables Summary
+## Documentation
 
-### 1. Repository & Technical Infrastructure Documentation
-- **Location:** [Repository-Documentation.md](Repository/Repository-Documentation.md)
-- **Covers:** Multi-client monorepo structure (`Taska.Api`, `taska-resident`, `taska-technician`, `admin-react`), .NET 8 & ASP.NET Core Web API backend (C# 12), Entity Framework Core 8 Code-First migrations, ASP.NET Core SignalR real-time hubs, React 18/19 & TypeScript frontends, MySQL/SQL Server database schema, environment configuration, and execution verification.
+| Document | Link |
+| --- | --- |
+| Requirements (SRS) | [SRS/Usta-SRS-MVP.md](SRS/Usta-SRS-MVP.md) ([PDF](SRS/Usta-SRS-MVP.pdf)) |
+| Classes specifications | [Classes/Usta-Classes-Specifications.md](Classes/Usta-Classes-Specifications.md) ([PDF](Classes/Usta-Classes-Specifications.pdf)) |
+| UI / UX, sitemap, user flows | [UI-UX](UI-UX/UI-UX.md) |
+| Project management (backlog, Jira, Trello) | [Project-Management](Project-Management/PROJECT-MANAGEMENT.md) |
+| Repository, setup and deployment | [Repository](Repository/Repository-Documentation.md) |
+| Rules for contributors | [AGENTS.md](AGENTS.md) |
 
-### 2. Project Management Space (Jira / Trello)
-- **Documentation:** [Trello-Jira-Backlog.md](Project-Management/Trello-Jira-Backlog.md)
-- **CSV Data File:** [tasks.csv](Project-Management/tasks.csv)
-- **Covers:** 10 core engineering Epics (`EPC-01` to `EPC-10`), granular user stories and technical tasks, acceptance criteria, dependencies, priority classifications, and Kanban lifecycle distribution (`Backlog`, `To Do`, `In Progress`, `Testing / QA`, `Done`).
+## Team
 
-### 3. Software Requirements Specification (SRS) & Classes Specifications
-- **SRS Location (PDF):** [Technician-Services-Platform-SRS-MVP.pdf](SRS/Technician-Services-Platform-SRS-MVP.pdf)
-- **Classes Specifications (PDF):** [Technician-Services-Platform-Classes-Specifications.pdf](Classes/Technician-Services-Platform-Classes-Specifications.pdf)
-- **Covers:** MVP vs. Later scope, Actors (`Guest`, `Customer`, `Technician`, `Admin`), 42 active Functional Requirements (`FR-01` to `FR-43`, `FR-15` removed), Business Rules (`BR-01` to `BR-18`, `BR-06` removed), Non-Functional Requirements (`NFR-01` to `NFR-07` — ASP.NET Core MVC on .NET 8, N-Tier EF Core Code First, SQL Server, ASP.NET Core Identity), Out of Scope & Open Questions (`OQ-01` to `OQ-16`), and complete domain model specifications for the 13 MVP classes and 7 enums.
-
-### 4. UI/UX Interaction & Information Architecture
-- **Master UI/UX Screenshots Dossier (PDF):** [Taska_Complete_UI-UX_Screenshots.pdf](Taska_Complete_UI-UX_Screenshots.pdf) — Complete 41-page high-resolution dossier featuring the .NET 8 backend blueprint & 39 real Retina 2x screenshots across all 3 portals.
-- **UI/UX Specification:** [UI-UX.md](UI-UX/UI-UX.md)
-- **User Flows & Journeys:** [User-Flows.md](UI-UX/User-Flows.md)
-- **System Sitemap:** [Sitemap.md](UI-UX/Sitemap.md)
-- **Covers:** Color palettes, design tokens, typography, screen-by-screen breakdown across all 3 client applications, component catalog, responsive mobile shell behavior, interaction flows, sequence diagrams, and route-to-feature matrices.
-
----
-
-## Primary Quick References
-
-- **Root Project README:** [../../README.md](../../README.md)
-- **Master Documentation Index:** [../../MASTER-DOCUMENTATION.md](../../MASTER-DOCUMENTATION.md)
-- **Process Launch Commands:** [../../run.md](../../run.md)
+Hager Maher · Menna Mohamed · Sara Beshoi · Zeyad Mohamed · Loay Khalifa · Joo

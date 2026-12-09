@@ -1,6 +1,6 @@
 @model SimulatedPaymentViewModel
 @{
-    // BR-18 / screen 27: cash, or card on Stripe's own checkout page (test mode). Card data never reaches Taska.
+    // BR-18 / screen 27: cash, or card on Stripe's own checkout page (test mode). Card data never reaches Usta.
     ViewData["Title"] = L["Payment"].Value;
 }
 
@@ -20,7 +20,7 @@
 
     <div class="tk-alert tk-alert-info small">
         <i data-lucide="info"></i>
-        <span>@L["You will be taken to Stripe's secure page to pay by card. Card details are never entered on Taska."]</span>
+        <span>@L["You will be taken to Stripe's secure page to pay by card. Card details are never entered on Usta."]</span>
     </div>
 
     <form asp-action="Payment" asp-route-id="@Model.ServiceRequestId" method="post" novalidate>

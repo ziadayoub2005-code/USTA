@@ -50,7 +50,7 @@
     <div class="tk-active-job mb-4">
         <div class="d-flex justify-content-between align-items-center mb-2">
             <strong>@L["Active job"]</strong>
-            <span class="tk-badge" style="background:rgba(255,255,255,.25);color:#fff">@L[Model.ActiveJob.Status.ToString()]</span>
+            <span class="tk-badge" style="background:rgba(29,43,68,.12);color:var(--brand-navy)">@L[Model.ActiveJob.Status.ToString()]</span>
         </div>
         <p class="small mb-3">@Model.ActiveJob.FullName · @Model.ActiveJob.Description</p>
         <a asp-controller="ServiceRequest" asp-action="Details" asp-route-id="@Model.ActiveJob.Id" class="btn-tk-light w-100 d-block text-center text-decoration-none">@L["Open job"]</a>

@@ -88,13 +88,13 @@ namespace TechnicianPlatform.BLL.Services
             var link = HtmlEncoder.Default.Encode(_emailSettings.SiteUrl.TrimEnd('/') + "/notifications");
             var body =
                 "<div style=\"font-family:Arial,sans-serif;font-size:15px;color:#1f2937;max-width:520px\">" +
-                "<h2 style=\"color:#385270\">Taska</h2>" +
-                "<p dir=\"rtl\">لديك إشعار جديد على Taska. افتح الموقع لمعرفة التفاصيل.</p>" +
-                "<p dir=\"ltr\">You have a new notification on Taska. Open the site to see the details.</p>" +
-                $"<p><a href=\"{link}\" style=\"display:inline-block;background:#385270;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none\">Taska</a></p>" +
+                "<h2 style=\"color:#1D2B44\">Usta · أسطى</h2>" +
+                "<p dir=\"rtl\">لديك إشعار جديد على أسطى. افتح الموقع لمعرفة التفاصيل.</p>" +
+                "<p dir=\"ltr\">You have a new notification on Usta. Open the site to see the details.</p>" +
+                $"<p><a href=\"{link}\" style=\"display:inline-block;background:#FFC400;color:#1D2B44;font-weight:bold;padding:10px 22px;border-radius:8px;text-decoration:none\">أسطى / Usta</a></p>" +
                 "</div>";
 
-            await _emailService.SendAsync(user.Email, "Taska: إشعار جديد / New notification", body);
+            await _emailService.SendAsync(user.Email, "أسطى: إشعار جديد / Usta: New notification", body);
         }
     }
 }

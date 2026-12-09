@@ -1,10 +1,11 @@
-@* Common <head> content: bootstrap (LTR or RTL), local Inter font, Taska styles, and the saved theme. *@
+@* Common <head> content: bootstrap (LTR or RTL), local Alexandria font, Usta styles, icons and the saved theme. *@
 @{
     var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
 }
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>@ViewData["Title"] - Taska</title>
+<meta name="theme-color" content="#1D2B44" />
+<title>@ViewData["Title"] - @L["Usta"]</title>
 <script>
     // Apply the saved theme before the page paints (no light flash in dark mode).
     (function () {
@@ -21,5 +22,8 @@ else
 {
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 }
-<link rel="stylesheet" href="~/lib/inter/inter.css" />
+<link rel="icon" href="~/favicon.ico" sizes="48x48" />
+<link rel="icon" href="~/images/usta-mark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="~/images/usta-mark-180.png" />
+<link rel="stylesheet" href="~/lib/alexandria/alexandria.css" />
 <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />

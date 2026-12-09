@@ -4,6 +4,7 @@ using FluentValidation.AspNetCore;
 using TechnicianPlatform.Validators;
 using TechnicianPlatform.Authorization;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
@@ -189,7 +190,19 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.RequestCultureProviders = new List<IRequestCultureProvider> { new CookieRequestCultureProvider() };
 });
 
+// Keeps the sign-in cookie keys in App_Data/keys, so users stay signed in when the hosted site restarts.
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys")));
+
 var app = builder.Build();
+
+// On the hosted site (Production) pending EF Core migrations are applied at startup,
+// so every deploy brings the database up to date. Locally the team keeps using Update-Database.
+if (!app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.Migrate();
+}
 
 if (!app.Environment.IsDevelopment())
 {

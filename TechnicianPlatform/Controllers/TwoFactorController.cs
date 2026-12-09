@@ -16,7 +16,7 @@ namespace TechnicianPlatform.Controllers
     [Authorize]
     public class TwoFactorController : Controller
     {
-        private const string Issuer = "Taska";
+        private const string Issuer = "Usta";
 
         private readonly ITwoFactorService _twoFactorService;
         private readonly IAccountService _accountService;

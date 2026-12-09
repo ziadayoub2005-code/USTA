@@ -14,7 +14,7 @@ Graduation project: 6 students, 3 weeks, built from scratch. The final demo must
   FR-01 to FR-43 (FR-15 removed), BR-01 to BR-18 (BR-06 removed), NFR-01 to NFR-07, OQ-01 to OQ-16.
 - Classes Specifications: https://claude.ai/artifact/MtDBuGsCNziZYLBJnBAsFr
   The classes with attributes, validation, relationships and the FR/BR each serves.
-- UI reference: `Taska_Complete_UI_Screenshots.pdf` (logo, colors, screen layout). Only the screens that belong to the MVP are built.
+- Usta versions in this repository (version 2.0, 9 December 2026, updated from the code and the decisions below): `SRS/Usta-SRS-MVP.md` (+ PDF), `Classes/Usta-Classes-Specifications.md` (+ PDF), `UI-UX/` (UI-UX, Sitemap, User-Flows), `Project-Management/`, `Repository/Repository-Documentation.md`. The old Taska PDFs and screenshots were removed; new Usta screenshots are still to do.
 
 Status of both documents: draft, waiting for team approval. Where this file and the documents differ, the team decision recorded here wins.
 
@@ -25,6 +25,7 @@ Status of both documents: draft, waiting for team approval. Where this file and 
 - Work only inside the project folder. Do not search the rest of the machine.
 - Do not add folders, layers or patterns nobody asked for. A folder exists only if it holds code.
 - Keep the UI files and the logo as they are. Ask before touching the design.
+- Brand (team decision, December 2026): the product name shown to users is now **Usta / أسطى** (it was Taska). The logo keeps the "H" idea, every letter is a tool: U sink-trap pipe, S cable with plug, T hammer, A ladder. Files in `wwwroot/images` (`usta-logo.svg`, `usta-logo-white.svg`, `usta-mark.svg` app icon, PNG copies, `favicon.ico`); the old `taska-*` image files are no longer used. Colors: navy `#1D2B44` and yellow `#FFC400`; main buttons are yellow with navy text; in dark mode the interactive color is yellow. Font: Alexandria (Arabic + Latin). The tape-measure strip (`.tk-tape`) is the only decoration. All tokens are in `wwwroot/css/site.css`. The name in the interface comes from the resx key `Usta`. Code names (solution, projects, namespaces, `taska_theme`, the `taska:two_factor` claim, migrations) keep the old name on purpose.
 - Never write or store a real password, App Password, API key or token. The team enters them.
 - Do not push to GitHub or any remote unless the team asks in that conversation.
 - After running the site for a test, stop it. A running instance locks the DLLs and breaks the build in Visual Studio.
@@ -62,7 +63,7 @@ Status of both documents: draft, waiting for team approval. Where this file and 
 - Validation: FluentValidation 11 (`FluentValidation.AspNetCore`) for registration (customer, technician, admin), technician profile edit, adding a service, completing a job and working hours. Other forms keep Data Annotations. Both run on the server and in the browser.
 - Interface in Arabic (right to left) and English (NFR-05). In Arabic everything the interface shows is Arabic; in English everything is English. User content (names, descriptions, chat, comments, categories the Admin adds) stays as typed. The five seeded category names are translated.
 - Dark and light themes through CSS variables; the choice is kept in `localStorage` (`taska_theme`).
-- Front-end libraries are stored locally in `wwwroot/lib` (Bootstrap 5.1, jQuery validation, lucide icons, Inter font, qrcodejs 1.0.0 for the 2FA QR code). No CDN.
+- Front-end libraries are stored locally in `wwwroot/lib` (Bootstrap 5.1, jQuery validation, lucide icons, Alexandria font, qrcodejs 1.0.0 for the 2FA QR code). No CDN.
 - URLs (team decision): lowercase, short, resource then id, defined as custom routes in `Program.cs` before the default route: `/login`, `/logout`, `/register`, `/register/technician`, `/register/admin`, `/login/2fa`, `/login/recovery`, `/login/google`, `/forgot-password`, `/account/delete`, `/account/restore`, `/notifications`, `/reset-password`, `/two-factor`, `/technicians/{id}`, `/requests`, `/requests/new`, `/requests/{id}`, `/requests/{id}/{action}`, `/jobs`, `/profile/...`, `/account-status`, `/complaints`, `/chat/...`, `/admin/...`, `/privacy`, `/language`. The default `{controller}/{action}/{id?}` route still works.
 - A POST whose form carries an Id also takes `[FromRoute] int id`; when they differ the action returns `BadRequest` before any database query.
 - `[UniqueEmail]` and `[UniquePhone]` (custom `ValidationAttribute`, like the course demo's UniqueNameAttribute) show "already registered" under the field; they ask `IAccountService`, translate their own message, and the service still checks again when it creates the account.
@@ -120,7 +121,8 @@ Startup project: `TechnicianPlatform`. Never start the BLL or DAL project; they 
 - Migrations so far: `InitialCreate`, `TaskaMvp`, `BusinessFeatures`, `StripePayments`, `Wallets`, `RevenueCommission`. After pulling a new migration run `Update-Database` on every machine.
 
 - Tests: `dotnet test TechnicianPlatform.Tests` (xUnit, Moq, SQLite in memory: a new empty database per test with the real mapping and seed data; the development database is never touched). They cover BR-04, BR-11 to BR-14, BR-18, working hours / busy / one open request, appointments, expiry and no-show, the chat filter, card payments, commission, cash confirmation, wallets and debt blocking (Stripe gateway mocked), the request repository queries, the 2FA rules, `[UniqueEmail]`/`[UniquePhone]` and the authorization handlers.
-- CI (GitHub Actions, `.github/workflows/ci.yml`): on every push to `main` and every pull request, GitHub restores, builds (Release) and runs `dotnet test TechnicianPlatform.Tests`; a failing test marks the pull request red. It needs no secrets and no SQL Server. There is no CD yet (no hosting decision).
+- CI (GitHub Actions, `.github/workflows/ci.yml`): on every push to `main` and every pull request, GitHub restores, builds (Release) and runs `dotnet test TechnicianPlatform.Tests`; a failing test marks the pull request red. It needs no secrets and no SQL Server.
+- CD (team decision, free hosting on MonsterASP.NET, `.github/workflows/cd.yml`): after CI passes on `main` (or by hand from the Actions tab), GitHub publishes `TechnicianPlatform` and sends it with Web Deploy. GitHub secrets: `MONSTERASP_SITE` (the site id, `siteXXXXX`) and `MONSTERASP_PASSWORD` (Web Deploy password). A deploy never touches `App_Data` or `wwwroot/uploads`. On the hosted site (Production) pending migrations are applied at startup (`Database.Migrate()` in `Program.cs`) and the sign-in cookie keys are kept in `App_Data/keys`. The site's settings are MonsterASP environment variables (Scripting → Environment variables, `:` written as `__`): `ASPNETCORE_ENVIRONMENT=Production`, `ConnectionStrings__DefaultConnection`, `AdminRegistration__Code` (a secret code for the hosted site, because `appsettings.json` is public), `Email__Password`, `Email__SiteUrl`, `Stripe__SecretKey`, `Stripe__PublishableKey`, `Stripe__WebhookSecret` (from a webhook endpoint added in the Stripe dashboard), `Authentication__Google__ClientId`, `Authentication__Google__ClientSecret`. The free plan: HTTPS by support ticket, may not send email, sleeps after 3 hours without visits.
 - Secrets (User Secrets of `TechnicianPlatform`, stored per machine and per Windows user, never in `appsettings.json` or Git): `Email:Password` (Gmail App Password), `Authentication:Google:ClientId`, `Authentication:Google:ClientSecret`, `Stripe:SecretKey`, `Stripe:PublishableKey`, `Stripe:WebhookSecret` (test mode keys only).
 
 ## Scope
@@ -165,7 +167,7 @@ There are three roles. Before signing in, a person sees only the welcome page, l
 Admin accounts (team decision): there is no seeded Admin. An Admin registers himself at `/Account/RegisterAdmin` (link under the login page) with the admin code from `appsettings.json`:
 
 ```json
-"AdminRegistration": { "Code": "TASKA-ADMIN" }
+"AdminRegistration": { "Code": "USTA-ADMIN" }
 ```
 
 A wrong code is refused. The new Admin is signed in, then must set up two-factor sign-in before the Admin dashboard opens.

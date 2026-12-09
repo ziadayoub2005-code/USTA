@@ -1,19 +1,15 @@
-Name,Color,Category
-EPC-01,red,Epic
-EPC-02,orange,Epic
-EPC-03,yellow,Epic
-EPC-04,green,Epic
-EPC-05,teal,Epic
-EPC-06,blue,Epic
-EPC-07,purple,Epic
-EPC-08,pink,Epic
-EPC-09,lime,Epic
-EPC-10,sky,Epic
+﻿Name,Color,Category
+EPC-01 Accounts and security,red,Epic
+EPC-02 Technician profile and Admin review,orange,Epic
+EPC-03 Nearby search,yellow,Epic
+EPC-04 Service requests,green,Epic
+EPC-05 Chat and notifications,blue,Epic
+EPC-06 Payments and wallets,purple,Epic
+EPC-07 Ratings and complaints,pink,Epic
+EPC-08 Administration,sky,Epic
+EPC-09 Localization and brand,lime,Epic
+EPC-10 Quality and delivery,black,Epic
 Critical,red,Priority
 High,orange,Priority
 Medium,yellow,Priority
 Low,green,Priority
-taska-api,blue,Module
-taska-resident,purple,Module
-taska-technician,teal,Module
-admin-react,pink,Module

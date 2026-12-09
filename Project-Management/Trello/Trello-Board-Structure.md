@@ -1,26 +1,9 @@
-# TASKA — Trello Board Structure (Phased Roadmap)
+# Usta — Trello board structure
 
-## Board Name
-**TASKA — Project Management**
+Board name: **Usta (أسطى)**.
 
-## Project Phase
-**Design & Architecture Complete · Phased Implementation (Frontend & .NET Backend In Progress)**
+Lists, left to right: Backlog, To Do, In Progress, Testing/QA, Done.
 
-## Lists (Columns)
-| # | List Name | Description | Count |
-|---|-----------|-------------|:-----:|
-| 1 | **Backlog** | Future enhancements (Gate QR, Voice Notes, Translation Seeder) | 3 |
-| 2 | **To Do** | Scheduled next-phase features for Frontend & .NET Backend | 13 |
-| 3 | **In Progress** | Current sprint: Core authentication, initial order UI, duty toggle | 6 |
-| 4 | **Testing / QA** | Code complete under verification | 0 |
-| 5 | **Done** | Foundational architecture, initial layout prototypes & sandbox environment | 6 |
+Labels: one per epic (EPC-01 to EPC-10) and one per priority (Critical, High, Medium, Low), from `Trello-Labels.csv`.
 
-## Current Summary
-| Metric | Value |
-|--------|-------|
-| Total Cards | 28 |
-| Lists | 5 |
-| Done (Foundations) | 6 (21.4%) |
-| In Progress (Current Sprint) | 6 (21.4%) |
-| To Do (Next Phases) | 13 (46.4%) |
-| Backlog (Future Features) | 3 (10.7%) |
+Cards: one per task, from `Trello-Cards.csv`; the card title is the task, the description holds the epic and acceptance criteria.

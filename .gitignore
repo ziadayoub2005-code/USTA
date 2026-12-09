@@ -1,13 +1,11 @@
-# Operating System Files
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+publish/
+TechnicianPlatform/App_Data/
+TechnicianPlatform/wwwroot/uploads/
 .DS_Store
 Thumbs.db
-ehthumbs.db
-
-# Temporary & Cache Files
 *.tmp
-*.bak
-*~
-.cache/
-.vs/
-**/bin/
-**/obj/

@@ -9,7 +9,7 @@ using TechnicianPlatform.DAL.Repositories;
 
 namespace TechnicianPlatform.Tests.Services
 {
-    // Chat rules (BR-17 + team decisions): open from Pending, no contact outside Taska, the technician's first answer
+    // Chat rules (BR-17 + team decisions): open from Pending, no contact outside Usta, the technician's first answer
     // stops the 30-minute expiry.
     public class ChatServiceTests : IDisposable
     {
