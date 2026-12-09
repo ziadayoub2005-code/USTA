@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -161,6 +161,11 @@ namespace TechnicianPlatform.Controllers
                     EndTime = w.EndTime
                 }).ToList(),
                 PortfolioPhotoUrls = profile.PortfolioPhotos.Select(p => p.FilePath).ToList(),
+                PortfolioPhotos = profile.PortfolioPhotos.Select(p => new PortfolioPhotoItemViewModel
+                {
+                    Id = p.Id,
+                    FilePath = p.FilePath
+                }).ToList(),
                 Documents = profile.Documents.Select(d => new TechnicianDocumentItemViewModel
                 {
                     Id = d.Id,
@@ -469,7 +474,13 @@ namespace TechnicianPlatform.Controllers
             if (!result.Succeeded)
                 TempData["ErrorMessage"] = result.ErrorMessage;
             else
+            {
+                // The file is public under wwwroot, so it is deleted too: the old link stops working.
+                var file = Path.Combine(_environment.WebRootPath, "uploads", "portfolio", Path.GetFileName(result.Data!));
+                if (System.IO.File.Exists(file))
+                    System.IO.File.Delete(file);
                 TempData["SuccessMessage"] = "Photo removed.";
+            }
 
             return RedirectToAction(nameof(TechnicianProfile));
         }

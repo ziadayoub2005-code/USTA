@@ -219,19 +219,21 @@ namespace TechnicianPlatform.BLL.Services
             return ServiceResult.Success();
         }
 
-        public async Task<ServiceResult> RemovePortfolioPhotoAsync(int userId, int photoId)
+        // Returns the photo's path so the controller also deletes the file (work photos are public).
+        // Documents have no remove: once uploaded they stay for Admin review (team decision).
+        public async Task<ServiceResult<string>> RemovePortfolioPhotoAsync(int userId, int photoId)
         {
             var profile = await _technicianRepository.GetByUserIdAsync(userId);
             if (profile == null)
-                return ServiceResult.Failure("Technician profile not found.");
+                return ServiceResult<string>.Failure("Technician profile not found.");
 
             var photo = await _photoRepository.GetByIdAsync(photoId);
             if (photo == null || photo.TechnicianProfileId != profile.Id)
-                return ServiceResult.Failure("Photo not found.");
+                return ServiceResult<string>.Failure("Photo not found.");
 
             _photoRepository.Delete(photo);
             await _photoRepository.SaveChangesAsync();
-            return ServiceResult.Success();
+            return ServiceResult<string>.Success(photo.FilePath);
         }
 
         public async Task<ServiceResult> AddDocumentAsync(int userId, DocumentType documentType, string filePath)

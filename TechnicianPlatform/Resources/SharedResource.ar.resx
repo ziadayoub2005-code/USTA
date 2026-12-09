@@ -327,6 +327,15 @@
   <data name="Delete" xml:space="preserve">
     <value>حذف</value>
   </data>
+  <data name="Delete this photo? Customers will no longer see it." xml:space="preserve">
+    <value>حذف هذه الصورة؟ لن يراها العملاء بعد ذلك.</value>
+  </data>
+  <data name="Work photos are shown to every customer. Do not upload your national ID here. Upload this photo?" xml:space="preserve">
+    <value>صور الأعمال تظهر لكل العملاء. لا ترفع بطاقتك الشخصية هنا. هل تريد رفع هذه الصورة؟</value>
+  </data>
+  <data name="A document cannot be deleted after it is uploaded. Upload it for Admin review?" xml:space="preserve">
+    <value>لا يمكن حذف المستند بعد رفعه. هل تريد رفعه لمراجعة المسؤول؟</value>
+  </data>
   <data name="Delete this service?" xml:space="preserve">
     <value>حذف هذه الخدمة؟</value>
   </data>
