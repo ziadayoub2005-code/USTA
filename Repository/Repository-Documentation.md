@@ -38,6 +38,7 @@ Layer rules: a controller calls a service interface, never the DbContext; a serv
 
    | Key | Used for |
    | --- | --- |
+   | `AdminRegistration:Code` | Code needed to register an Admin |
    | `Email:Password` | Gmail App Password |
    | `Authentication:Google:ClientId`, `Authentication:Google:ClientSecret` | Google sign-in (the button is hidden without them) |
    | `Stripe:SecretKey`, `Stripe:PublishableKey` | Stripe test keys |
@@ -45,7 +46,7 @@ Layer rules: a controller calls a service interface, never the DbContext; a serv
 
 4. Run: `dotnet run --project TechnicianPlatform` (or F5 in Visual Studio with `TechnicianPlatform` as startup project). Site: https://localhost:7132.
 5. For card payments: `stripe listen --forward-to https://localhost:7132/payments/stripe/webhook --skip-verify`. Test card 4242 4242 4242 4242.
-6. First Admin: open `/register/admin` and use the admin code from `appsettings.json`.
+6. First Admin: set the secret `AdminRegistration:Code` (User Secrets, ask the team for it), then open `/register/admin` and type that code.
 7. Tests: `dotnet test TechnicianPlatform.Tests`.
 
 Migrations: `InitialCreate`, `TaskaMvp`, `BusinessFeatures`, `StripePayments`, `Wallets`, `RevenueCommission`. After pulling a new migration, run `Update-Database` on every machine.

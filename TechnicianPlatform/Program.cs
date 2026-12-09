@@ -94,7 +94,8 @@ builder.Services.AddScoped<IAuthorizationHandler, DocumentOwnerOrAdminHandler>()
 builder.Services.AddRouting(options => options.LowercaseUrls = true);
 
 
-// Admin self-registration code ("AdminRegistration:Code" in appsettings.json).
+// Admin self-registration code ("AdminRegistration:Code"). It is a secret: User Secrets on each machine,
+// an environment variable (AdminRegistration__Code) on the hosted site. Without it no Admin can register.
 builder.Services.AddSingleton(builder.Configuration.GetSection("AdminRegistration").Get<AdminRegistrationSettings>() ?? new AdminRegistrationSettings());
 
 // Gmail SMTP ("Email" in appsettings.json; the App Password only in User Secrets as Email:Password).
