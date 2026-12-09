@@ -1,4 +1,4 @@
-﻿@model TechnicianPublicProfileViewModel
+@model TechnicianPublicProfileViewModel
 @{
     // FR-20: public profile seen by signed-in users. The technician's phone is not shown here.
     ViewData["Title"] = Model.DisplayName;
@@ -45,14 +45,21 @@
             }
         </div>
 
-        @if (Model.PortfolioPhotoUrls.Any())
+        @if (!Model.CanSeeWorkPhotos)
+        {
+            <div class="tk-card mb-4">
+                <h2 class="tk-section-title"><i data-lucide="images"></i> @L["Work Photos"]</h2>
+                <p class="tk-muted small mb-0">@L["Work photos appear after you send a request to this technician."]</p>
+            </div>
+        }
+        else if (Model.PortfolioPhotos.Any())
         {
             <div class="tk-card mb-4">
                 <h2 class="tk-section-title"><i data-lucide="images"></i> @L["Work Photos"]</h2>
                 <div class="row g-2">
-                    @foreach (var url in Model.PortfolioPhotoUrls)
+                    @foreach (var photo in Model.PortfolioPhotos)
                     {
-                        <div class="col-4 col-md-3"><div class="ratio ratio-1x1 rounded-3 overflow-hidden"><img src="@url" alt="@L["Work photo"]" style="object-fit:cover" /></div></div>
+                        <div class="col-4 col-md-3"><div class="ratio ratio-1x1 rounded-3 overflow-hidden"><img src="@Url.Action("Photo", "Profile", new { id = photo.Id })" alt="@L["Work photo"]" style="object-fit:cover" /></div></div>
                     }
                 </div>
             </div>

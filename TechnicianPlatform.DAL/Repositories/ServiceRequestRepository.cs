@@ -106,6 +106,10 @@ namespace TechnicianPlatform.DAL.Repositories
             await _dbSet.AnyAsync(r => r.CustomerId == customerId && r.TechnicianProfileId == technicianProfileId
                 && (r.Status == RequestStatus.Pending || r.Status == RequestStatus.Scheduled || r.Status == RequestStatus.InProgress));
 
+        // Any request, in any status: used to show a technician's work photos only to his customers.
+        public async Task<bool> HasAnyRequestAsync(int customerId, int technicianProfileId) =>
+            await _dbSet.AnyAsync(r => r.CustomerId == customerId && r.TechnicianProfileId == technicianProfileId);
+
         // Busy = the technician is at a job now (InProgress).
         public async Task<bool> IsTechnicianBusyAsync(int technicianProfileId) =>
             await _dbSet.AnyAsync(r => r.TechnicianProfileId == technicianProfileId && r.Status == RequestStatus.InProgress);

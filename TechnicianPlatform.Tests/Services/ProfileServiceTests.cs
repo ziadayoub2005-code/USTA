@@ -76,5 +76,36 @@ namespace TechnicianPlatform.Tests.Services
             Assert.False(result.Succeeded);
             Assert.Equal("Photo not found.", result.ErrorMessage);
         }
+
+        // Work photos (team decision): the technician, an Admin, or a customer who has sent him a request.
+        [Fact]
+        public async Task CanViewPortfolio_OwnerAndAdmin_Yes()
+        {
+            Assert.True(await _service.CanViewPortfolioAsync(_db.TechnicianUserId, false, _db.TechnicianProfileId));
+            Assert.True(await _service.CanViewPortfolioAsync(_db.AdminId, true, _db.TechnicianProfileId));
+        }
+
+        [Fact]
+        public async Task CanViewPortfolio_CustomerWithoutRequest_No()
+        {
+            Assert.False(await _service.CanViewPortfolioAsync(_db.CustomerId, false, _db.TechnicianProfileId));
+        }
+
+        [Fact]
+        public async Task CanViewPortfolio_CustomerWithAnyRequest_Yes_OtherCustomer_No()
+        {
+            _db.Context.ServiceRequests.Add(new ServiceRequest
+            {
+                CustomerId = _db.CustomerId,
+                TechnicianProfileId = _db.TechnicianProfileId,
+                Description = "Broken socket",
+                Status = DAL.Enums.RequestStatus.Expired, // any status counts, even a finished one
+                CreatedAt = DateTime.UtcNow
+            });
+            _db.Context.SaveChanges();
+
+            Assert.True(await _service.CanViewPortfolioAsync(_db.CustomerId, false, _db.TechnicianProfileId));
+            Assert.False(await _service.CanViewPortfolioAsync(_db.OtherCustomerId, false, _db.TechnicianProfileId));
+        }
     }
 }

@@ -17,6 +17,8 @@ namespace TechnicianPlatform.BLL.Interfaces
         Task<ServiceResult> SaveWorkingHoursAsync(int userId, List<WorkingHourDto> hours);
         Task<ServiceResult> AddPortfolioPhotoAsync(int userId, string filePath);
         Task<ServiceResult<string>> RemovePortfolioPhotoAsync(int userId, int photoId);
+        Task<PortfolioPhoto?> GetPortfolioPhotoAsync(int photoId);
+        Task<bool> CanViewPortfolioAsync(int userId, bool isAdmin, int technicianProfileId);
         Task<ServiceResult> AddDocumentAsync(int userId, DocumentType documentType, string filePath);
         Task<TechnicianDocument?> GetDocumentAsync(int documentId);
         Task<int> GetCompletedJobsCountAsync(int technicianProfileId);

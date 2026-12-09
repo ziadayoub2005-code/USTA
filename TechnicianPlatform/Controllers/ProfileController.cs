@@ -160,7 +160,6 @@ namespace TechnicianPlatform.Controllers
                     StartTime = w.StartTime,
                     EndTime = w.EndTime
                 }).ToList(),
-                PortfolioPhotoUrls = profile.PortfolioPhotos.Select(p => p.FilePath).ToList(),
                 PortfolioPhotos = profile.PortfolioPhotos.Select(p => new PortfolioPhotoItemViewModel
                 {
                     Id = p.Id,
@@ -266,6 +265,8 @@ namespace TechnicianPlatform.Controllers
             var totalReviews = profile.Reviews.Count;
             var avgRating = totalReviews > 0 ? profile.Reviews.Average(r => r.Stars) : 0;
             var canReceive = await _requestService.CanReceiveRequestsAsync(profile.Id);
+            var canSeeWorkPhotos = await _profileService.CanViewPortfolioAsync(
+                GetCurrentUserId(), User.IsInRole(UserRole.Admin.ToString()), profile.Id);
 
             var model = new TechnicianPublicProfileViewModel
             {
@@ -294,7 +295,10 @@ namespace TechnicianPlatform.Controllers
                     StartTime = w.StartTime,
                     EndTime = w.EndTime
                 }).ToList(),
-                PortfolioPhotoUrls = profile.PortfolioPhotos.Select(p => p.FilePath).ToList(),
+                CanSeeWorkPhotos = canSeeWorkPhotos,
+                PortfolioPhotos = canSeeWorkPhotos
+                    ? profile.PortfolioPhotos.Select(p => new PortfolioPhotoItemViewModel { Id = p.Id, FilePath = p.FilePath }).ToList()
+                    : new List<PortfolioPhotoItemViewModel>(),
                 Reviews = profile.Reviews.OrderByDescending(r => r.CreatedAt).Select(r => new TechnicianReviewItemViewModel
                 {
                     FullName = r.Customer?.FullName ?? string.Empty,
@@ -442,7 +446,8 @@ namespace TechnicianPlatform.Controllers
                 return RedirectToAction(nameof(TechnicianProfile));
             }
 
-            var uploadsFolder = Path.Combine(_environment.WebRootPath, "uploads", "portfolio");
+            // Work photos are private (outside wwwroot): shown only through Photo() after the PortfolioViewer check.
+            var uploadsFolder = PortfolioFolder();
             Directory.CreateDirectory(uploadsFolder);
 
             var fileName = UploadRules.NewFileName(model.File);
@@ -453,9 +458,8 @@ namespace TechnicianPlatform.Controllers
                 await model.File.CopyToAsync(stream);
             }
 
-            var relativePath = $"/uploads/portfolio/{fileName}";
             var userId = GetCurrentUserId();
-            var result = await _profileService.AddPortfolioPhotoAsync(userId, relativePath);
+            var result = await _profileService.AddPortfolioPhotoAsync(userId, fileName);
 
             if (!result.Succeeded)
                 TempData["ErrorMessage"] = result.ErrorMessage;
@@ -475,8 +479,8 @@ namespace TechnicianPlatform.Controllers
                 TempData["ErrorMessage"] = result.ErrorMessage;
             else
             {
-                // The file is public under wwwroot, so it is deleted too: the old link stops working.
-                var file = Path.Combine(_environment.WebRootPath, "uploads", "portfolio", Path.GetFileName(result.Data!));
+                // The file is deleted too, not only the row.
+                var file = Path.Combine(PortfolioFolder(), Path.GetFileName(result.Data!));
                 if (System.IO.File.Exists(file))
                     System.IO.File.Delete(file);
                 TempData["SuccessMessage"] = "Photo removed.";
@@ -520,6 +524,28 @@ namespace TechnicianPlatform.Controllers
             return RedirectToAction(nameof(TechnicianProfile));
         }
 
+        // Opens a work photo only for the technician, an Admin or a customer who has sent him a request.
+        [HttpGet]
+        public async Task<IActionResult> Photo(int id)
+        {
+            var photo = await _profileService.GetPortfolioPhotoAsync(id);
+            if (photo == null)
+                return NotFound();
+
+            // Resource-based authorization (PortfolioViewerHandler).
+            if (!(await _authorizationService.AuthorizeAsync(User, photo, AuthPolicies.PortfolioViewer)).Succeeded)
+                return Forbid();
+
+            // Older rows kept "/uploads/portfolio/name"; only the file name is used.
+            var path = Path.Combine(PortfolioFolder(), Path.GetFileName(photo.FilePath));
+            if (!System.IO.File.Exists(path))
+                return NotFound();
+
+            if (!new FileExtensionContentTypeProvider().TryGetContentType(path, out var contentType))
+                contentType = "application/octet-stream";
+            return PhysicalFile(path, contentType);
+        }
+
         // Opens a document only for the technician who owns it or for an Admin.
         [HttpGet]
         public async Task<IActionResult> Document(int id)
@@ -541,6 +567,9 @@ namespace TechnicianPlatform.Controllers
 
             return PhysicalFile(path, contentType);
         }
+
+        private string PortfolioFolder() =>
+            Path.Combine(_environment.ContentRootPath, "App_Data", "portfolio");
 
         private string DocumentsFolder() =>
             Path.Combine(_environment.ContentRootPath, "App_Data", "documents");

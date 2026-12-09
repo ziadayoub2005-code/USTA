@@ -19,6 +19,7 @@ namespace TechnicianPlatform.DAL.Repositories
 
         // Sending rules and timeouts
         Task<bool> HasOpenRequestAsync(int customerId, int technicianProfileId);
+        Task<bool> HasAnyRequestAsync(int customerId, int technicianProfileId);
 
         // A Completed request of this customer with no payment yet.
         Task<bool> HasUnpaidCompletedAsync(int customerId);

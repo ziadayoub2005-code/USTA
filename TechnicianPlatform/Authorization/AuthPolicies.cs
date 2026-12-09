@@ -8,5 +8,6 @@ namespace TechnicianPlatform.Authorization
 
         // A technician document: only its owner or an Admin.
         public const string DocumentOwnerOrAdmin = "DocumentOwnerOrAdmin";
+        public const string PortfolioViewer = "PortfolioViewer";
     }
 }

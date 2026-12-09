@@ -37,7 +37,7 @@ jobs:
         run: |
           $exe = "C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe"
           if (-not (Test-Path $exe)) { choco install webdeploy -y --no-progress }
-          # App_Data (documents, request photos, sign-in keys) and wwwroot/uploads are never touched by a deploy.
+          # App_Data (documents, work photos, request photos, sign-in keys) and wwwroot/uploads are never touched by a deploy.
           & $exe -verb:sync "-source:contentPath=$PWD\publish" `
             "-dest:contentPath=$env:SITE,computerName=https://$env:SITE.siteasp.net:8172/msdeploy.axd?site=$env:SITE,userName=$env:SITE,password=$env:PASSWORD,authtype=Basic,includeAcls=False" `
             -allowUntrusted -enableRule:AppOffline -enableRule:DoNotDeleteRule `

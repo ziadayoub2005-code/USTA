@@ -28,7 +28,6 @@ namespace TechnicianPlatform.ViewModels.Profile
 
         public List<TechnicianServiceItemViewModel> Services { get; set; } = new();
         public List<WorkingHourItemViewModel> WorkingHours { get; set; } = new();
-        public List<string> PortfolioPhotoUrls { get; set; } = new();
         // Id + path of each work photo, so the owner can delete one.
         public List<PortfolioPhotoItemViewModel> PortfolioPhotos { get; set; } = new();
         public List<TechnicianDocumentItemViewModel> Documents { get; set; } = new();

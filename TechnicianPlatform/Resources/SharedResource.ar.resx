@@ -336,6 +336,9 @@
   <data name="A document cannot be deleted after it is uploaded. Upload it for Admin review?" xml:space="preserve">
     <value>لا يمكن حذف المستند بعد رفعه. هل تريد رفعه لمراجعة المسؤول؟</value>
   </data>
+  <data name="Work photos appear after you send a request to this technician." xml:space="preserve">
+    <value>تظهر صور الأعمال بعد إرسال طلب لهذا الفني.</value>
+  </data>
   <data name="Delete this service?" xml:space="preserve">
     <value>حذف هذه الخدمة؟</value>
   </data>

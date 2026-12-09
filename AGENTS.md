@@ -68,7 +68,7 @@ Status of both documents: draft, waiting for team approval. Where this file and 
 - A POST whose form carries an Id also takes `[FromRoute] int id`; when they differ the action returns `BadRequest` before any database query.
 - `[UniqueEmail]` and `[UniquePhone]` (custom `ValidationAttribute`, like the course demo's UniqueNameAttribute) show "already registered" under the field; they ask `IAccountService`, translate their own message, and the service still checks again when it creates the account.
 - Session (team decision): the customer's last search (category, name) and last location are kept in Session (30 minutes idle) and restored on a plain visit to the home page. Turning the location off removes the saved location.
-- Resource-based authorization (`IAuthorizationService` + `AuthorizationHandler`, folder `Authorization/`): `RequestParty` (only the customer or the technician of a service request) and `DocumentOwnerOrAdmin` (a technician document). Complaints have no page that shows one complaint to a user, so they need no handler.
+- Resource-based authorization (`IAuthorizationService` + `AuthorizationHandler`, folder `Authorization/`): `RequestParty` (only the customer or the technician of a service request), `DocumentOwnerOrAdmin` (a technician document) and `PortfolioViewer` (a work photo). Complaints have no page that shows one complaint to a user, so they need no handler.
 - `AccountGateFilter` (global action filter) sends an Admin without 2FA to `/two-factor/setup`, using a claim added by `AccountClaimsPrincipalFactory` (no database query per page). Creating the authenticator key or turning 2FA on/off changes the security stamp, so the controller refreshes the sign-in cookie right after.
 
 ## Layers
@@ -106,7 +106,7 @@ TechnicianPlatform.Tests/    xUnit + Moq + SQLite in memory
   Services/  Repositories/  Web/
 ```
 
-Uploaded documents are saved outside `wwwroot` (`App_Data/documents`) and served only to their owner and to Admins. Portfolio photos are in `wwwroot/uploads/portfolio`. Upload limit 5 MB; photos .jpg/.jpeg/.png/.webp; documents .pdf/.jpg/.jpeg/.png.
+Uploaded documents are saved outside `wwwroot` (`App_Data/documents`) and served only to their owner and to Admins. Work (portfolio) photos are private too (team decision): saved in `App_Data/portfolio`, served by `/profile/photo/{id}` only to the technician, Admins and customers who have sent him a request (`PortfolioViewer` handler, rule in `ProfileService.CanViewPortfolioAsync`); others see a message. Old files in `wwwroot/uploads/portfolio` are moved there at startup. The technician can delete a work photo (the file is deleted too); documents cannot be deleted after upload (team decision). Upload limit 5 MB; photos .jpg/.jpeg/.png/.webp; documents .pdf/.jpg/.jpeg/.png.
 
 ## Commands
 

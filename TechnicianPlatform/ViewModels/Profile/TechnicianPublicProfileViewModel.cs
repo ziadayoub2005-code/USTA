@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace TechnicianPlatform.ViewModels.Profile
@@ -24,7 +24,9 @@ namespace TechnicianPlatform.ViewModels.Profile
 
         public List<TechnicianServiceItemViewModel> Services { get; set; } = new();
         public List<WorkingHourItemViewModel> WorkingHours { get; set; } = new();
-        public List<string> PortfolioPhotoUrls { get; set; } = new();
+        // Work photos are shown only to the technician, Admins and customers who have sent him a request.
+        public bool CanSeeWorkPhotos { get; set; }
+        public List<PortfolioPhotoItemViewModel> PortfolioPhotos { get; set; } = new();
         public List<TechnicianReviewItemViewModel> Reviews { get; set; } = new();
     }
 }

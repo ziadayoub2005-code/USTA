@@ -129,7 +129,7 @@
                     @foreach (var photo in Model.PortfolioPhotos)
                     {
                         <div class="col-4 position-relative">
-                            <div class="ratio ratio-1x1 rounded-3 overflow-hidden"><img src="@photo.FilePath" alt="@L["Work photo"]" style="object-fit:cover" /></div>
+                            <div class="ratio ratio-1x1 rounded-3 overflow-hidden"><img src="@Url.Action("Photo", "Profile", new { id = photo.Id })" alt="@L["Work photo"]" style="object-fit:cover" /></div>
                             <form asp-action="RemovePortfolioPhoto" asp-route-id="@photo.Id" method="post" class="position-absolute top-0 end-0 m-1"
                                   onsubmit="return confirm('@L["Delete this photo? Customers will no longer see it."]');">
                                 <button type="submit" class="btn-icon text-danger" title="@L["Delete"]"><i data-lucide="trash-2"></i></button>

@@ -86,9 +86,11 @@ builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy(AuthPolicies.RequestParty, policy => policy.Requirements.Add(new RequestPartyRequirement()));
     options.AddPolicy(AuthPolicies.DocumentOwnerOrAdmin, policy => policy.Requirements.Add(new DocumentOwnerOrAdminRequirement()));
+    options.AddPolicy(AuthPolicies.PortfolioViewer, policy => policy.Requirements.Add(new PortfolioViewerRequirement()));
 });
 builder.Services.AddScoped<IAuthorizationHandler, RequestPartyHandler>();
 builder.Services.AddScoped<IAuthorizationHandler, DocumentOwnerOrAdminHandler>();
+builder.Services.AddScoped<IAuthorizationHandler, PortfolioViewerHandler>();
 
 // Every generated link is lowercase (/admin/technicians instead of /Admin/Technicians).
 builder.Services.AddRouting(options => options.LowercaseUrls = true);
@@ -203,6 +205,20 @@ if (!app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
     scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.Migrate();
+}
+
+// Work photos used to be saved in the public wwwroot/uploads/portfolio. They are now private (App_Data/portfolio,
+// served by /profile/photo/{id} after an authorization check), so any old file is moved there once at startup.
+var oldPortfolio = Path.Combine(app.Environment.WebRootPath, "uploads", "portfolio");
+if (Directory.Exists(oldPortfolio))
+{
+    var newPortfolio = Path.Combine(app.Environment.ContentRootPath, "App_Data", "portfolio");
+    Directory.CreateDirectory(newPortfolio);
+    foreach (var file in Directory.GetFiles(oldPortfolio))
+    {
+        var target = Path.Combine(newPortfolio, Path.GetFileName(file));
+        if (File.Exists(target)) File.Delete(file); else File.Move(file, target);
+    }
 }
 
 if (!app.Environment.IsDevelopment())

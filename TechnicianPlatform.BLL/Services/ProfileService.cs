@@ -236,6 +236,27 @@ namespace TechnicianPlatform.BLL.Services
             return ServiceResult<string>.Success(photo.FilePath);
         }
 
+        public async Task<PortfolioPhoto?> GetPortfolioPhotoAsync(int photoId)
+        {
+            return await _photoRepository.GetByIdAsync(photoId);
+        }
+
+        // Work photos (team decision): only the technician himself, an Admin, or a customer who has sent him
+        // a request (any status) sees them.
+        public async Task<bool> CanViewPortfolioAsync(int userId, bool isAdmin, int technicianProfileId)
+        {
+            if (isAdmin)
+                return true;
+
+            var profile = await _technicianRepository.GetByIdAsync(technicianProfileId);
+            if (profile == null)
+                return false;
+            if (profile.UserId == userId)
+                return true;
+
+            return await _requestRepository.HasAnyRequestAsync(userId, technicianProfileId);
+        }
+
         public async Task<ServiceResult> AddDocumentAsync(int userId, DocumentType documentType, string filePath)
         {
             var profile = await _technicianRepository.GetByUserIdAsync(userId);
