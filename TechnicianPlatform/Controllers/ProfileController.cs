@@ -440,9 +440,9 @@ namespace TechnicianPlatform.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UploadPortfolioPhoto(UploadPortfolioPhotoViewModel model)
         {
-            if (!ModelState.IsValid || !UploadRules.IsValid(model.File, UploadRules.PhotoTypes))
+            if (!ModelState.IsValid || !UploadRules.IsValid(model.File, UploadRules.PhotoTypes, UploadRules.SmallMaxBytes))
             {
-                TempData["ErrorMessage"] = "Please upload a JPG, PNG or WEBP image up to 5 MB.";
+                TempData["ErrorMessage"] = "Please upload a JPG, PNG or WEBP image up to 1 MB.";
                 return RedirectToAction(nameof(TechnicianProfile));
             }
 
@@ -493,9 +493,9 @@ namespace TechnicianPlatform.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UploadDocument(UploadDocumentViewModel model)
         {
-            if (!ModelState.IsValid || !UploadRules.IsValid(model.File, UploadRules.DocumentTypes))
+            if (!ModelState.IsValid || !UploadRules.IsValid(model.File, UploadRules.DocumentTypes, UploadRules.SmallMaxBytes))
             {
-                TempData["ErrorMessage"] = "Please upload a PDF, JPG or PNG file up to 5 MB.";
+                TempData["ErrorMessage"] = "Please upload a PDF, JPG or PNG file up to 1 MB.";
                 return RedirectToAction(nameof(TechnicianProfile));
             }
 

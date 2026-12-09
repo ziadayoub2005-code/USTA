@@ -339,6 +339,12 @@
   <data name="Work photos appear after you send a request to this technician." xml:space="preserve">
     <value>تظهر صور الأعمال بعد إرسال طلب لهذا الفني.</value>
   </data>
+  <data name="Upload a clear photo or PDF of your national ID (front and back) and your certificates. Only you and the Admins can see them." xml:space="preserve">
+    <value>ارفع صورة واضحة أو ملف PDF لبطاقتك الشخصية (الوجه والظهر) وشهاداتك. لا يراها غيرك أنت والمسؤولون.</value>
+  </data>
+  <data name="Photos of jobs you have finished. Customers who send you a request can see them. Do not upload your ID or any personal papers here." xml:space="preserve">
+    <value>صور أعمال قمت بتنفيذها. يراها العملاء الذين يرسلون لك طلبًا. لا ترفع بطاقتك أو أي أوراق شخصية هنا.</value>
+  </data>
   <data name="Delete this service?" xml:space="preserve">
     <value>حذف هذه الخدمة؟</value>
   </data>
@@ -498,8 +504,8 @@
   <data name="Joined" xml:space="preserve">
     <value>تاريخ الانضمام</value>
   </data>
-  <data name="JPG, PNG or WEBP, up to 5 MB." xml:space="preserve">
-    <value>JPG أو PNG أو WEBP، حتى 5 ميجا.</value>
+  <data name="JPG, PNG or WEBP, up to 1 MB. Photos are made smaller automatically." xml:space="preserve">
+    <value>JPG أو PNG أو WEBP، حتى 1 ميجابايت. يتم تصغير الصور تلقائيًا.</value>
   </data>
   <data name="km" xml:space="preserve">
     <value>كم</value>
@@ -702,8 +708,8 @@
   <data name="Payments" xml:space="preserve">
     <value>المدفوعات</value>
   </data>
-  <data name="PDF, JPG or PNG, up to 5 MB." xml:space="preserve">
-    <value>PDF أو JPG أو PNG، حتى 5 ميجا.</value>
+  <data name="PDF, JPG or PNG, up to 1 MB. Photos are made smaller automatically." xml:space="preserve">
+    <value>PDF أو JPG أو PNG، حتى 1 ميجابايت. يتم تصغير الصور تلقائيًا.</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>قيد الانتظار</value>
@@ -723,11 +729,11 @@
   <data name="Photo removed." xml:space="preserve">
     <value>تم حذف الصورة.</value>
   </data>
-  <data name="Please upload a JPG, PNG or WEBP image up to 5 MB." xml:space="preserve">
-    <value>من فضلك ارفع صورة JPG أو PNG أو WEBP حتى 5 ميجا.</value>
+  <data name="Please upload a JPG, PNG or WEBP image up to 1 MB." xml:space="preserve">
+    <value>يرجى رفع صورة JPG أو PNG أو WEBP حتى 1 ميجابايت.</value>
   </data>
-  <data name="Please upload a PDF, JPG or PNG file up to 5 MB." xml:space="preserve">
-    <value>من فضلك ارفع ملف PDF أو JPG أو PNG حتى 5 ميجا.</value>
+  <data name="Please upload a PDF, JPG or PNG file up to 1 MB." xml:space="preserve">
+    <value>يرجى رفع ملف PDF أو JPG أو PNG حتى 1 ميجابايت.</value>
   </data>
   <data name="Portfolio Photo" xml:space="preserve">
     <value>صورة من الأعمال</value>

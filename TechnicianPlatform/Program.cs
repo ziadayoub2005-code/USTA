@@ -73,6 +73,7 @@ if (!string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(goo
 
 // Session (server-side state, like the course demo): keeps the customer's last search and last location.
 // Ends after 30 minutes without activity.
+builder.Services.AddMemoryCache(); // per-IP limits (forgot password)
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30);

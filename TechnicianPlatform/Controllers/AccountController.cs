@@ -1,9 +1,10 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.WebUtilities;
 using TechnicianPlatform.BLL.Interfaces;
@@ -65,12 +66,35 @@ namespace TechnicianPlatform.Controllers
             IAccountService accountService,
             SignInManager<User> signInManager,
             IProfileService profileService,
-            IEmailService emailService)
+            IEmailService emailService,
+            IMemoryCache cache)
         {
+            _cache = cache;
             _accountService = accountService;
             _signInManager = signInManager;
             _profileService = profileService;
             _emailService = emailService;
+        }
+
+        private readonly IMemoryCache _cache;
+
+        // The Session limit can be skipped by clearing cookies, so the same limit is also kept per IP address
+        // (in memory, one-hour window from the first try).
+        private bool TryCountForIp(string action, int maxPerHour)
+        {
+            var key = $"limit:{action}:{HttpContext.Connection.RemoteIpAddress}";
+            var count = _cache.GetOrCreate(key, entry =>
+            {
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1);
+                return new int[1];
+            })!;
+            lock (count)
+            {
+                if (count[0] >= maxPerHour)
+                    return false;
+                count[0]++;
+                return true;
+            }
         }
 
         private IActionResult RedirectToLocal(string? returnUrl)
@@ -340,7 +364,7 @@ namespace TechnicianPlatform.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            if (!TryCountEmail(ResetHourKey, ResetCountKey, 5))
+            if (!TryCountEmail(ResetHourKey, ResetCountKey, 5) || !TryCountForIp("forgot-password", 5))
             {
                 TempData["ErrorMessage"] = "Too many attempts. Please wait a little and try again.";
                 return RedirectToAction(nameof(ForgotPassword));

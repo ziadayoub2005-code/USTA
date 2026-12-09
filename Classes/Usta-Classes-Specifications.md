@@ -72,7 +72,7 @@ FR-10. `Name` required, max 150; `Price` decimal. No review needed.
 
 ## PortfolioPhoto
 
-FR-11. `FilePath` required, max 500 (`wwwroot/uploads/portfolio`, jpg/png/webp, 5 MB).
+FR-11. `FilePath` required, max 500 (`App_Data/portfolio`, jpg/png/webp, 1 MB, shown only to the technician, Admins and his customers).
 
 ## WorkingHour
 

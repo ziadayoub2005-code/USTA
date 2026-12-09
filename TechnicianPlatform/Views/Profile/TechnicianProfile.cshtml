@@ -90,6 +90,7 @@
         <!-- National ID and certificates: visible only to the owner and Admins -->
         <div class="tk-card mb-4">
             <h2 class="tk-section-title"><i data-lucide="file-lock-2"></i> @L["Verification Documents"]</h2>
+            <p class="tk-muted small">@L["Upload a clear photo or PDF of your national ID (front and back) and your certificates. Only you and the Admins can see them."]</p>
             @if (Model.Documents.Any())
             {
                 foreach (var doc in Model.Documents)
@@ -114,15 +115,16 @@
                             <option value="Certificate">@L["Certificate"]</option>
                         </select>
                     </div>
-                    <div class="col-7"><input type="file" name="File" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required /></div>
+                    <div class="col-7"><input type="file" name="File" class="form-control" accept=".pdf,.jpg,.jpeg,.png" data-shrink-image required /></div>
                 </div>
                 <button type="submit" class="btn-tk w-100 mt-2"><i data-lucide="upload"></i> @L["Upload Document"]</button>
-                <p class="tk-muted small mt-2 mb-0">@L["PDF, JPG or PNG, up to 5 MB."]</p>
+                <p class="tk-muted small mt-2 mb-0">@L["PDF, JPG or PNG, up to 1 MB. Photos are made smaller automatically."]</p>
             </form>
         </div>
 
         <div class="tk-card">
             <h2 class="tk-section-title"><i data-lucide="images"></i> @L["Work Photos"]</h2>
+            <p class="tk-muted small">@L["Photos of jobs you have finished. Customers who send you a request can see them. Do not upload your ID or any personal papers here."]</p>
             @if (Model.PortfolioPhotos.Any())
             {
                 <div class="row g-2 mb-3">
@@ -140,9 +142,9 @@
             }
             <form asp-action="UploadPortfolioPhoto" method="post" enctype="multipart/form-data"
                   onsubmit="return confirm('@L["Work photos are shown to every customer. Do not upload your national ID here. Upload this photo?"]');">
-                <input type="file" name="File" class="form-control" accept=".jpg,.jpeg,.png,.webp" required />
+                <input type="file" name="File" class="form-control" accept=".jpg,.jpeg,.png,.webp" data-shrink-image required />
                 <button type="submit" class="btn-tk-outline w-100 mt-2"><i data-lucide="image-plus"></i> @L["Add Photo"]</button>
-                <p class="tk-muted small mt-2 mb-0">@L["JPG, PNG or WEBP, up to 5 MB."]</p>
+                <p class="tk-muted small mt-2 mb-0">@L["JPG, PNG or WEBP, up to 1 MB. Photos are made smaller automatically."]</p>
             </form>
         </div>
     </div>
