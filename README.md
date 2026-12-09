@@ -33,7 +33,18 @@ ASP.NET Core MVC (.NET 8) · SQL Server · Entity Framework Core 8 (Code First) 
 
 N-Tier: `TechnicianPlatform` (Web), `TechnicianPlatform.BLL` (business rules), `TechnicianPlatform.DAL` (data access), `TechnicianPlatform.Tests` (103 unit tests).
 
+## Requirements
+
+- .NET 8 SDK
+- SQL Server or SQL Server LocalDB (comes with Visual Studio 2022)
+- Visual Studio 2022 (or the `dotnet` CLI) and the EF Core tools: `dotnet tool install --global dotnet-ef`
+- Optional: Stripe CLI to test card payments locally
+
 ## Run it
+
+1. Clone the repository and open `TechnicianPlatformSolution.slnx`; the startup project is `TechnicianPlatform`.
+2. Create the database (LocalDB `TechnicianServicesPlatform`, from `ConnectionStrings:DefaultConnection` in `TechnicianPlatform/appsettings.json`), either with the migrations below or by running [Database/usta-database.sql](Database/usta-database.sql).
+3. Run the site, then the tests:
 
 ```
 dotnet ef database update --project TechnicianPlatform.DAL --startup-project TechnicianPlatform
@@ -47,6 +58,10 @@ Secrets (Gmail, Google, Stripe) go in User Secrets, never in Git. Full setup: [R
 
 | Document | Link |
 | --- | --- |
+| Project documentation (idea, problem, goals, features, architecture) | [Documentation/Usta-Project-Documentation.pdf](Documentation/Usta-Project-Documentation.pdf) |
+| API and endpoints | [Documentation/API-Documentation.md](Documentation/API-Documentation.md) |
+| Database: ERD and SQL script | [Database/ERD.png](Database/ERD.png) · [Database/usta-database.sql](Database/usta-database.sql) · migrations in `TechnicianPlatform.DAL/Migrations` |
+| Presentation | [Presentation/Usta-Presentation.pptx](Presentation/Usta-Presentation.pptx) |
 | Requirements (SRS) | [SRS/Usta-SRS-MVP.md](SRS/Usta-SRS-MVP.md) ([PDF](SRS/Usta-SRS-MVP.pdf)) |
 | Classes specifications | [Classes/Usta-Classes-Specifications.md](Classes/Usta-Classes-Specifications.md) ([PDF](Classes/Usta-Classes-Specifications.pdf)) |
 | UI / UX, sitemap, user flows | [UI-UX](UI-UX/UI-UX.md) |
