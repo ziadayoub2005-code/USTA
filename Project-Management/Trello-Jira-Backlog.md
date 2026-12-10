@@ -99,7 +99,7 @@ Arabic RTL and English, light and dark themes, Usta rebrand.
 | --- | --- | --- | --- | --- | --- | --- |
 | UST-901 | Arabic RTL and English interface | Web | High | Done | Everything translated; user content stays as typed | None |
 | UST-902 | Light and dark themes | Web | Low | Done | CSS variables; choice kept in localStorage | None |
-| UST-903 | Rebrand from Taska to Usta | Web | Medium | Done | New logo, navy and yellow, Alexandria font, name from resx | UST-901 |
+| UST-903 | Rebrand to Usta | Web | Medium | Done | New logo, navy and yellow, Alexandria font, name from resx | UST-901 |
 
 ## EPC-10 · Quality and delivery (High)
 

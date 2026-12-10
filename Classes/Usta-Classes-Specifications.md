@@ -1,6 +1,6 @@
 # Usta (أسطى) — Classes Specifications
 
-Version 2.0 · 9 December 2026 · taken from the code in `TechnicianPlatform.DAL` (Entities, Enums, Configurations). Replaces the Taska version of 10 November 2026.
+Version 2.0 · 9 December 2026 · taken from the code in `TechnicianPlatform.DAL` (Entities, Enums, Configurations).
 
 Every entity has `Id` (int, primary key) and `CreatedAt` (DateTime, UTC) from `BaseEntity`, except `User`, which extends `IdentityUser<int>` and has its own `CreatedAt`. Mapping is Fluent API, one configuration class per entity. Dates are stored in UTC and shown in Egypt time. Collections are `ICollection<T>`.
 

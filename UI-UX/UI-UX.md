@@ -1,6 +1,6 @@
 # Usta (أسطى) — UI / UX
 
-Version 2.0 · 9 December 2026 · rebrand from Taska to Usta (team decision, December 2026).
+Version 2.0 · 9 December 2026 · Usta brand (team decision, December 2026).
 
 ## Brand
 

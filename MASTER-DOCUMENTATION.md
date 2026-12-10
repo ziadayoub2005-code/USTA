@@ -1,6 +1,6 @@
 # Usta (أسطى) — Master Documentation Index
 
-Version 2.0 · 9 December 2026 · replaces the Taska documentation set.
+Version 2.0 · 9 December 2026
 
 | # | Deliverable | Files |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Version 2.0 · 9 December 2026 · replaces the Taska documentation set.
 
 ## Summary
 
-- Product: Usta / أسطى, a platform that connects customers with verified technicians near them (was Taska).
+- Product: Usta / أسطى, a platform that connects customers with verified technicians near them.
 - Stack: ASP.NET Core MVC on .NET 8, SQL Server, EF Core 8 Code First, Identity, Stripe (test mode), N-Tier.
 - Roles: Customer, Technician, Admin.
 - Quality: 103 xUnit tests, CI on every push and pull request, CD to MonsterASP.NET after CI passes on `main`.

@@ -43,7 +43,7 @@ Task,"Manage categories, customers, requests, reviews, payments","Administration
 Task,Admin decisions log,Administration: Admin decisions log,Medium,Done,Web / BLL / DAL,,Administration,UST-803,"Every decision saved with Admin, target and time; read only",UST-204
 Task,Arabic RTL and English interface,Localization and brand: Arabic RTL and English interface,High,Done,Web,,Localization and brand,UST-901,Everything translated; user content stays as typed,None
 Task,Light and dark themes,Localization and brand: Light and dark themes,Low,Done,Web,,Localization and brand,UST-902,CSS variables; choice kept in localStorage,None
-Task,Rebrand from Taska to Usta,Localization and brand: Rebrand from Taska to Usta,Medium,Done,Web,,Localization and brand,UST-903,"New logo, navy and yellow, Alexandria font, name from resx",UST-901
+Task,Rebrand to Usta,Localization and brand: Rebrand to Usta,Medium,Done,Web,,Localization and brand,UST-903,"New logo, navy and yellow, Alexandria font, name from resx",UST-901
 Task,Unit tests for business rules,Quality and delivery: Unit tests for business rules,High,Done,Tests,,Quality and delivery,UST-1001,103 xUnit tests with SQLite in memory,None
 Task,CI on GitHub Actions,Quality and delivery: CI on GitHub Actions,High,Done,DevOps,,Quality and delivery,UST-1002,Build and test on every push to main and every pull request,UST-1001
 Task,CD to MonsterASP.NET,Quality and delivery: CD to MonsterASP.NET,High,In Progress,DevOps,,Quality and delivery,UST-1003,Publish after CI passes on main; migrations applied at startup,UST-1002

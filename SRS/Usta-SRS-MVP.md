@@ -1,12 +1,12 @@
 # Usta (أسطى) — Software Requirements Specification (MVP)
 
-Version 2.0 · 9 December 2026 · replaces "Technician Services Platform — SRS (MVP)" (Taska, 10 November 2026)
+Version 2.0 · 9 December 2026
 
 Usta is a web platform where a signed-in customer picks a service category, shares his location and sees the approved technicians nearest to him, then sends a request, agrees on an appointment and a price in the chat, pays (cash or card) and rates the job. An Admin reviews every technician before he becomes visible and supervises the platform.
 
 Graduation project: 6 students, 3 weeks, built from scratch in .NET. The final demo shows the three roles (Customer, Technician, Admin) working end to end.
 
-What changed since version 1 (team decisions): the product name is Usta / أسطى (was Taska); there is no OTP; requests are agreed in the chat with an appointment and an estimated price ("Accepted" no longer exists); requests expire or become NoShow; real card payment through Stripe in test mode replaced the simulated page; a 10% commission and wallets were added; notifications, Google sign-in, two-factor sign-in, account deletion with restore and the Admin decisions log were added; phone numbers are never shown.
+What changed since version 1 (team decisions): the product name is Usta / أسطى; there is no OTP; requests are agreed in the chat with an appointment and an estimated price ("Accepted" no longer exists); requests expire or become NoShow; real card payment through Stripe in test mode replaced the simulated page; a 10% commission and wallets were added; notifications, Google sign-in, two-factor sign-in, account deletion with restore and the Admin decisions log were added; phone numbers are never shown.
 
 ## 1. Scope
 

@@ -33,7 +33,7 @@ UST-802,Task,"Manage categories, customers, requests, reviews, payments",EPC-08,
 UST-803,Task,Admin decisions log,EPC-08,Web / BLL / DAL,Medium,Done,Administration: Admin decisions log,"Every decision saved with Admin, target and time; read only",UST-204,administration
 UST-901,Task,Arabic RTL and English interface,EPC-09,Web,High,Done,Localization and brand: Arabic RTL and English interface,Everything translated; user content stays as typed,None,localization-and-brand
 UST-902,Task,Light and dark themes,EPC-09,Web,Low,Done,Localization and brand: Light and dark themes,CSS variables; choice kept in localStorage,None,localization-and-brand
-UST-903,Task,Rebrand from Taska to Usta,EPC-09,Web,Medium,Done,Localization and brand: Rebrand from Taska to Usta,"New logo, navy and yellow, Alexandria font, name from resx",UST-901,localization-and-brand
+UST-903,Task,Rebrand to Usta,EPC-09,Web,Medium,Done,Localization and brand: Rebrand to Usta,"New logo, navy and yellow, Alexandria font, name from resx",UST-901,localization-and-brand
 UST-1001,Task,Unit tests for business rules,EPC-10,Tests,High,Done,Quality and delivery: Unit tests for business rules,103 xUnit tests with SQLite in memory,None,quality-and-delivery
 UST-1002,Task,CI on GitHub Actions,EPC-10,DevOps,High,Done,Quality and delivery: CI on GitHub Actions,Build and test on every push to main and every pull request,UST-1001,quality-and-delivery
 UST-1003,Task,CD to MonsterASP.NET,EPC-10,DevOps,High,In Progress,Quality and delivery: CD to MonsterASP.NET,Publish after CI passes on main; migrations applied at startup,UST-1002,quality-and-delivery
