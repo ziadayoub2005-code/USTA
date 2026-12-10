@@ -61,7 +61,7 @@ Secrets (Gmail, Google, Stripe) go in User Secrets, never in Git. Full setup: [R
 | Project documentation (idea, problem, goals, features, architecture) | [Documentation/Usta-Project-Documentation.pdf](Documentation/Usta-Project-Documentation.pdf) |
 | API and endpoints | [Documentation/API-Documentation.md](Documentation/API-Documentation.md) |
 | Database: ERD and SQL script | [Database/ERD.png](Database/ERD.png) · [Database/usta-database.sql](Database/usta-database.sql) · migrations in `TechnicianPlatform.DAL/Migrations` |
-| Presentation | [Presentation/Usta-Presentation.pptx](Presentation/Usta-Presentation.pptx) |
+| Presentation | [Presentation/Usta-Presentation.pptx](Presentation/Usta-Presentation.pptx) · roadmap infographic: [PNG](Presentation/Roadmap/usta-roadmap.png) ([HTML](Presentation/Roadmap/usta-roadmap.html)) |
 | Requirements (SRS) | [SRS/Usta-SRS-MVP.md](SRS/Usta-SRS-MVP.md) ([PDF](SRS/Usta-SRS-MVP.pdf)) |
 | Classes specifications | [Classes/Usta-Classes-Specifications.md](Classes/Usta-Classes-Specifications.md) ([PDF](Classes/Usta-Classes-Specifications.pdf)) |
 | UI / UX, sitemap, user flows | [UI-UX](UI-UX/UI-UX.md) |
